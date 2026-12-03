@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generateur fichier unique — Guide Calais</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#0d0d0d;color:#e8e8e8;padding:18px}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:21px;font-weight:800;margin:0 0 4px}.sub{color:#888;font-size:13px;margin:0 0 20px}
+.box{background:#181818;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#888;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:700;color:#aaa;margin:10px 0 4px}
+input[type=file]{width:100%;background:#0d0d0d;border:1px solid #333;border-radius:8px;color:#e8e8e8;padding:9px}
+.f{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #222;border-radius:9px;margin-bottom:6px;font-size:14px}
+.f .s{margin-inline-start:auto;font-size:12px;font-weight:700}
+.f .ok{color:#3DDC84}.f .no{color:#ff6b6b}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:13px 22px;border-radius:10px;border:none;cursor:pointer;font:800 15px system-ui,sans-serif;margin:4px 6px 0 0}
+.bp{background:#6B3FE7;color:#fff}.br{background:#0a7d33;color:#fff}.bg{background:#1e1e1e;color:#e8e8e8;border:1px solid #333}
+.ok{background:#0a2b15;border:1px solid #1a5c30;border-radius:10px;padding:13px;margin:12px 0;color:#3DDC84;font-weight:700}
+.er{background:#2b0000;border:1px solid #800;border-radius:10px;padding:13px;margin:12px 0;color:#ff9a9a}
+.sz{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sz div{flex:1;min-width:120px;background:#111;border:1px solid #222;border-radius:10px;padding:12px;text-align:center}
+.sz b{display:block;font-size:22px;font-weight:800}.sz small{color:#777;font-size:12px}
+.sz .warn b{color:#F5C542}.sz .good b{color:#3DDC84}
+iframe{width:100%;height:520px;border:1px solid #333;border-radius:12px;background:#000;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Fichier unique pour WhatsApp</h1>
+<p class="sub">Assemble un seul .html hors ligne a partir de vos fichiers. Ouvrez cette page depuis le site publie pour un chargement automatique, ou chargez les fichiers a la main.</p>
+
+<div class="box">
+<h2>Sources</h2>
+<div id="auto"></div>
+<label>Charger manuellement (si besoin)</label>
+<input type="file" id="files" accept=".css,.js" multiple onchange="manual(this)">
+<p class="sub" style="margin:8px 0 0">Attendu : style.css, data.js, alerts.js, app.js</p>
+</div>
+
+<div class="box">
+<h2>Resultat</h2>
+<div class="sz">
+<div id="szTotal"><b>—</b><small>poids total</small></div>
+<div><b id="szName" style="font-size:13px;word-break:break-all">—</b><small>nom du fichier</small></div>
+</div>
+<div id="out"></div>
+<button class="btn br" id="dl" onclick="download()" disabled>&#8595; Telecharger le fichier unique</button>
+<button class="btn bg" onclick="preview()" disabled id="pv">Apercu</button>
+<button class="btn bg" onclick="share()" disabled id="sh">Partager</button>
+<div id="pvWrap"></div>
+</div>
+</div>
+
+<script>
+var SRC={css:"",data:"",alerts:"",app:""};
+var RESULT="",FILENAME="";
+var NEEDED=[["style.css","css"],["data.js","data"],["alerts.js","alerts"],["app.js","app"]];
+
+function el(i){return document.getElementById(i);}
+
+// Markup du body, stable (repris de index.html, sans les <script src>)
+var BODY='<header class="top"><div class="w">'+
+'<button class="ib" data-act="theme" aria-label="Theme"><span id="thI"></span></button>'+
+'<div class="bd" id="bdT">Guide Calais</div>'+
+'<span class="pil" id="np"><i></i><span id="npT">-</span></span>'+
+'<button class="ib" data-act="lang" aria-label="Langue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></button>'+
+'</div></header>'+
+'<main class="w" id="app"></main>'+
+'<button class="sosbar" data-act="sos"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><span id="sosT">URGENCE</span></button>'+
+'<div id="ovr"></div><div id="shr"></div>';
+
+function assemble(){
+ if(!SRC.css||!SRC.data||!SRC.app){el("out").innerHTML='<div class="er">Il manque au moins style.css, data.js ou app.js.</div>';return;}
+ var version="";
+ var m=SRC.data.match(/["']?v["']?\s*:\s*["'](\d{4}-\d{2})["']/);
+ if(m)version=m[1];
+ FILENAME="NAG-Calais-"+(version||"offline")+".html";
+ var alerts=SRC.alerts||"window.NAG_ALERTS={items:[]};";
+ RESULT="<!DOCTYPE html>\n"+
+'<html lang="fr" data-theme="night" dir="ltr">\n<head>\n'+
+'<meta charset="UTF-8">\n'+
+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+
+'<meta name="theme-color" content="#000000">\n'+
+'<title>Guide Calais'+(version?" "+version:"")+'</title>\n'+
+'<style>\n'+SRC.css+'\n</style>\n</head>\n<body>\n'+
+BODY+'\n'+
+'<script>\n/* ===== DONNEES ===== */\n'+SRC.data+'\n<\/script>\n'+
+'<script>\n/* ===== ALERTES ===== */\n'+alerts+'\n<\/script>\n'+
+'<script>\n/* ===== APPLICATION ===== */\n'+SRC.app+'\n<\/script>\n'+
+'</body>\n</html>';
+ var bytes=new Blob([RESULT]).size;
+ var kb=(bytes/1024).toFixed(0);
+ var within=bytes<=150*1024;
+ el("szTotal").className=within?"good":"warn";
+ el("szTotal").innerHTML="<b>"+kb+" Ko</b><small>poids total"+(within?"":" (> 150 Ko)")+"</small>";
+ el("szName").textContent=FILENAME;
+ el("out").innerHTML='<div class="ok">&#10003; Fichier assemble'+(version?" pour "+version:"")+'. '+within?'</div>':' Poids superieur a la cible de 150 Ko.</div>';
+ ["dl","pv","sh"].forEach(function(id){el(id).disabled=false;});
+}
+
+function setSrc(name,content){
+ for(var i=0;i<NEEDED.length;i++)if(NEEDED[i][0]===name)SRC[NEEDED[i][1]]=content;
+ renderStatus();
+ if(SRC.css&&SRC.data&&SRC.app)assemble();
+}
+function renderStatus(){
+ var h="";
+ NEEDED.forEach(function(n){
+  var has=!!SRC[n[1]];
+  var kb=has?(new Blob([SRC[n[1]]]).size/1024).toFixed(0)+" Ko":"absent";
+  h+='<div class="f">'+n[0]+'<span class="s '+(has?"ok":"no")+'">'+kb+"</span></div>";
+ });
+ el("auto").innerHTML=h;
+}
+function manual(input){
+ var files=Array.prototype.slice.call(input.files);
+ var pending=files.length;
+ files.forEach(function(f){
+  var r=new FileReader();
+  r.onload=function(){setSrc(f.name,r.result);if(--pending===0&&(SRC.css&&SRC.data&&SRC.app))assemble();};
+  r.readAsText(f,"UTF-8");
+ });
+}
+function autoFetch(){
+ if(location.protocol==="file:"){renderStatus();return;}
+ var pending=NEEDED.length;
+ NEEDED.forEach(function(n){
+  fetch(n[0]+"?t="+Date.now(),{cache:"no-store"})
+   .then(function(r){return r.ok?r.text():Promise.reject();})
+   .then(function(t){SRC[n[1]]=t;})
+   .catch(function(){})
+   .then(function(){if(--pending===0){renderStatus();if(SRC.css&&SRC.data&&SRC.app)assemble();}});
+ });
+}
+function download(){
+ var b=new Blob([RESULT],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=FILENAME;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function preview(){
+ var wrap=el("pvWrap");
+ if(wrap.innerHTML){wrap.innerHTML="";return;}
+ var f=document.createElement("iframe");
+ f.srcdoc=RESULT;wrap.appendChild(f);
+}
+function share(){
+ if(navigator.canShare){
+  var file=new File([RESULT],FILENAME,{type:"text/html"});
+  if(navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:"Guide Calais"}).catch(function(){download();});
+   return;
+  }
+ }
+ download();
+}
+autoFetch();
+</script>
+</body>
+</html>

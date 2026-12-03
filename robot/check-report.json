@@ -1,0 +1,49 @@
+{
+  "version": "2026-12",
+  "services": 2,
+  "places": 2,
+  "errors": [],
+  "warnings": [],
+  "changes": {
+    "emergencyChanged": [
+      "La liste des numeros d'urgence a change."
+    ],
+    "added": [
+      "hu|water|Secours Populaire|Distribution d'eau",
+      "shelter|sleep|Mairie|Refuge de nuit"
+    ],
+    "removed": [
+      "r1|food|La Vie Active|brk",
+      "r1|food|La Vie Active|meal",
+      "et|food|RCK|hot",
+      "me|food|RCK|meal",
+      "au|food|La Vie Active|meal",
+      "mu|food|Salam|brk",
+      "r1|water|La Vie Active|wat",
+      "hu|water|La Vie Active|wat",
+      "et|water|CFC|tank",
+      "r2|shower|La Vie Active|shw",
+      "hu|shower|La Vie Active|shw",
+      "sc|shower|La Vie Active|shw",
+      "et|charge|CHIP|chg",
+      "et|charge|Care4Calais|chair",
+      "et|cloth|Care4Calais|clo",
+      "sc|cloth|La Capuche|tent",
+      "pa|health|PASS|med",
+      "pa|health|PASS|dent",
+      "et|health|FAST|aid",
+      "hu|sleep|CAES (Etat)|caes",
+      "sc|sleep|SAMU 115|night",
+      "sc|legal|La Cimade|law",
+      "co|legal|Coallia (SPADA)|asyl",
+      "re|legal|La Ressourcerie|seiz",
+      "sc|women|Refugee Women's Centre|rwc",
+      "sc|women|Kaleidoscope|teen",
+      "sc|women|MSF|minor"
+    ],
+    "modified": []
+  },
+  "totalChanges": 29,
+  "blocking": false,
+  "needsDoubleCheck": true
+}

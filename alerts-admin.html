@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alertes — Guide Calais</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0d0d0d;color:#e8e8e8;padding:18px}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:21px;font-weight:800;margin:0 0 4px}
+.sub{color:#888;font-size:13px;margin:0 0 20px}
+.box{background:#181818;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:700;color:#aaa;margin:10px 0 4px}
+input,textarea,select{width:100%;background:#0d0d0d;border:1px solid #333;border-radius:8px;color:#e8e8e8;font:15px system-ui,sans-serif;padding:9px 11px}
+textarea{min-height:52px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sevs{display:flex;gap:8px;flex-wrap:wrap}
+.sevs button{flex:1;min-width:90px;padding:11px;border-radius:10px;border:2px solid #333;background:#111;color:#ccc;font-weight:800;cursor:pointer}
+.sevs button.on[data-s=stop]{border-color:#FF3B30;background:rgba(255,59,48,.15);color:#ff6b6b}
+.sevs button.on[data-s=warn]{border-color:#F5C542;background:rgba(245,197,66,.15);color:#F5C542}
+.sevs button.on[data-s=info]{border-color:#6B3FE7;background:rgba(107,63,231,.18);color:#a07af0}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.quick button{padding:7px 12px;border-radius:8px;border:1px solid #333;background:#111;color:#ccc;font-size:13px;font-weight:700;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:10px;border:none;cursor:pointer;font:800 15px system-ui,sans-serif}
+.bp{background:#6B3FE7;color:#fff}.bg{background:#1e1e1e;color:#e8e8e8;border:1px solid #333}.br{background:#0a7d33;color:#fff}.bd{background:#c40000;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+.item{border:1px solid #222;border-radius:10px;padding:11px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.item .dot{width:12px;height:12px;border-radius:3px;flex:0 0 auto;margin-top:5px}
+.item .x{margin-inline-start:auto;background:#2b0000;color:#ff6b6b;border:1px solid #550000;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.item small{color:#777;display:block;font-size:12px}
+.ok{background:#0a2b15;border:1px solid #1a5c30;border-radius:10px;padding:12px;margin:10px 0;color:#3DDC84;font-weight:700}
+.er{background:#2b0000;border:1px solid #800;border-radius:10px;padding:12px;margin:10px 0;color:#ff9a9a}
+pre{background:#0a0a0a;border:1px solid #222;border-radius:10px;padding:14px;overflow:auto;font-size:12px;color:#a0d0a0;max-height:260px;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Alertes du jour — Calais</h1>
+<p class="sub">Publiez une annulation ou une info en 20 secondes. Exportez <code>alerts.js</code> et deposez-le a cote de <code>data.js</code>.</p>
+
+<div class="box">
+<label>Charger data.js (optionnel, pour choisir le lieu / service dans une liste)</label>
+<input type="file" id="dataFile" accept=".js" onchange="loadData(this)">
+<div id="dataRes"></div>
+</div>
+
+<div class="box">
+<h2 style="margin:0 0 12px;font-size:15px">Nouvelle alerte</h2>
+<label>Niveau</label>
+<div class="sevs" id="sevs">
+<button data-s="stop" class="on" onclick="setSev('stop')">Annule</button>
+<button data-s="warn" onclick="setSev('warn')">Attention</button>
+<button data-s="info" onclick="setSev('info')">Info</button>
+</div>
+<div class="row">
+<div><label>Portee</label><select id="scope" onchange="renderTargets()">
+<option value="all">Tout le site (bandeau accueil)</option>
+<option value="place">Un lieu precis</option>
+<option value="svc">Un service precis</option>
+</select></div>
+<div id="targetWrap"><label>Cible</label><input id="target" placeholder="id du lieu / service"></div>
+</div>
+<label>Message (francais) *</label>
+<textarea id="tfr" placeholder="Distribution annulee aujourd'hui..."></textarea>
+<div class="row">
+<div><label>English (optionnel)</label><textarea id="ten"></textarea></div>
+<div><label>العربية (optionnel)</label><textarea id="tar" dir="rtl"></textarea></div>
+</div>
+<label>Expire le</label>
+<input type="date" id="until">
+<div class="quick">
+<button onclick="setUntil(0)">Aujourd'hui</button>
+<button onclick="setUntil(1)">Demain</button>
+<button onclick="setUntil(7)">Dans 7 jours</button>
+</div>
+<div class="btns"><button class="btn bp" onclick="addAlert()">+ Ajouter l'alerte</button></div>
+<div id="formRes"></div>
+</div>
+
+<div class="box">
+<h2 style="margin:0 0 12px;font-size:15px">Alertes actives (<span id="count">0</span>)</h2>
+<div id="list"></div>
+</div>
+
+<div class="btns">
+<button class="btn br" onclick="exportJS()">&#8595; Exporter alerts.js</button>
+<button class="btn bg" onclick="copyJS()">Copier</button>
+<button class="btn bd" onclick="clearAll()">Tout effacer</button>
+</div>
+<div id="out"></div>
+<pre id="prev" style="display:none"></pre>
+</div>
+
+<script>
+var ITEMS=[],PLACES={},SERVICES=[],sev="stop",nid=1;
+function el(i){return document.getElementById(i);}
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function setSev(s){sev=s;var b=el("sevs").children;for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute("data-s")===s?"on":"";}
+function setUntil(days){var d=new Date();d.setDate(d.getDate()+days);el("until").value=d.toISOString().slice(0,10);}
+setUntil(0);
+function loadData(input){
+var f=input.files&&input.files[0];if(!f)return;
+var rd=new FileReader();
+rd.onload=function(){
+try{var sb={};new Function("window",rd.result)(sb);
+if(!sb.NAG_DATA)throw new Error("NAG_DATA introuvable");
+PLACES=sb.NAG_DATA.P||{};SERVICES=sb.NAG_DATA.S||[];
+el("dataRes").innerHTML='<div class="ok">&#10003; '+Object.keys(PLACES).length+" lieux, "+SERVICES.length+" services charges.</div>";
+renderTargets();
+}catch(e){el("dataRes").innerHTML='<div class="er">Erreur : '+esc(e.message)+"</div>";}
+};
+rd.readAsText(f,"UTF-8");
+}
+function renderTargets(){
+var sc=el("scope").value,w=el("targetWrap");
+if(sc==="all"){w.style.display="none";return;}
+w.style.display="block";
+var opts="";
+if(sc==="place"&&Object.keys(PLACES).length){
+Object.keys(PLACES).forEach(function(id){opts+='<option value="'+esc(id)+'">'+esc(id)+" - "+esc(PLACES[id].n)+"</option>";});
+w.innerHTML='<label>Lieu</label><select id="target">'+opts+"</select>";
+}else if(sc==="svc"&&SERVICES.length){
+SERVICES.forEach(function(s){opts+='<option value="'+s.i+'">#'+s.i+" "+esc(s.o)+" ("+esc(s.c)+")</option>";});
+w.innerHTML='<label>Service</label><select id="target">'+opts+"</select>";
+}else{
+w.innerHTML='<label>Cible (id)</label><input id="target" placeholder="ex: hu ou 14">';
+}
+}
+function addAlert(){
+var fr=el("tfr").value.trim();
+if(!fr){el("formRes").innerHTML='<div class="er">Le message en francais est obligatoire.</div>';return;}
+var a={id:"a"+(nid++),sev:sev,until:el("until").value};
+var sc=el("scope").value;
+if(sc==="all")a.scope="all";
+else if(sc==="place")a.place=el("target").value.trim();
+else a.svc=el("target").value.trim();
+a.t={fr:fr};
+if(el("ten").value.trim())a.t.en=el("ten").value.trim();
+if(el("tar").value.trim())a.t.ar=el("tar").value.trim();
+ITEMS.push(a);
+el("tfr").value="";el("ten").value="";el("tar").value="";
+el("formRes").innerHTML='<div class="ok">&#10003; Alerte ajoutee.</div>';
+renderList();
+}
+function renderList(){
+el("count").textContent=ITEMS.length;
+var h="";
+for(var i=0;i<ITEMS.length;i++){
+var a=ITEMS[i];
+var col=a.sev==="stop"?"#FF3B30":a.sev==="info"?"#6B3FE7":"#F5C542";
+var tgt=a.scope==="all"?"Tout le site":a.place?"Lieu : "+a.place:"Service #"+a.svc;
+h+='<div class="item"><span class="dot" style="background:'+col+'"></span><div><b>'+esc(a.t.fr)+"</b><small>"+esc(tgt)+" &middot; jusqu'au "+esc(a.until||"-")+(a.t.en?" &middot; EN":"")+(a.t.ar?" &middot; AR":"")+'</small></div><button class="x" onclick="ITEMS.splice('+i+',1);renderList()">X</button></div>';
+}
+el("list").innerHTML=h||'<p class="sub">Aucune alerte.</p>';
+}
+function buildJS(){
+var d={updated:new Date().toISOString().slice(0,16),items:ITEMS};
+return "/* GUIDE CALAIS - ALERTES DU JOUR. Regenere par alerts-admin.html. */\nwindow.NAG_ALERTS="+JSON.stringify(d,null,1)+";\n";
+}
+function exportJS(){
+var code=buildJS();
+var blob=new Blob([code],{type:"text/javascript;charset=utf-8"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alerts.js";a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+el("out").innerHTML='<div class="ok">&#10003; alerts.js telecharge. Remplacez le fichier a cote de data.js.</div>';
+el("prev").style.display="block";el("prev").textContent=code;
+}
+function copyJS(){
+var code=buildJS();
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){el("out").innerHTML='<div class="ok">&#10003; Copie.</div>';});
+else{el("prev").style.display="block";el("prev").textContent=code;}
+}
+function clearAll(){if(confirm("Effacer toutes les alertes ?")){ITEMS=[];renderList();}}
+renderTargets();renderList();
+</script>
+</body>
+</html>

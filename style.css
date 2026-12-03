@@ -1,0 +1,281 @@
+/* ── Variables & Thèmes ─────────────────────────────────────── */
+:root {
+  --bg:#000;--fg:#f1f5f9;--mut:#6b7280;--card:#0e0f14;
+  --line:rgba(255,255,255,.07);--line-hi:rgba(255,255,255,.12);
+  --open:#06d6a0;--soon:#ffd166;--clo:#4b5563;
+  --sos:#ef4444;--acc:#818cf8;--accent-glow:rgba(129,140,248,.25);
+  --pill:rgba(255,255,255,.06);
+  --r-sm:10px;--r-md:16px;--r-lg:24px;
+  --shadow:0 2px 24px rgba(0,0,0,.45);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html[data-theme="sun"]{
+  --bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;
+  --line:rgba(0,0,0,.08);--line-hi:rgba(0,0,0,.13);
+  --open:#059669;--soon:#d97706;--clo:#9ca3af;
+  --sos:#dc2626;--acc:#4f46e5;--accent-glow:rgba(79,70,229,.12);
+  --pill:rgba(0,0,0,.05);
+  --shadow:0 2px 20px rgba(0,0,0,.08);
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--font);
+  font-size:16px;line-height:1.45;padding-bottom:88px;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:inherit;padding:0}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#fff}
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.w{max-width:600px;margin:0 auto;padding:0 16px}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:30;
+  background:linear-gradient(180deg,rgba(0,0,0,.92) 60%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html[data-theme="sun"] .top{background:rgba(248,250,252,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .w{display:flex;align-items:center;gap:10px;height:58px}
+.bd{font-weight:800;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  letter-spacing:-.01em}
+.ib{width:40px;height:40px;border-radius:12px;
+  background:var(--pill);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  transition:background .2s,border-color .2s}
+.ib:hover{background:var(--line-hi)}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;pointer-events:none}
+
+/* ── Online pill ─────────────────────────────────────────────── */
+.pil{display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;padding:4px 10px;
+  border-radius:99px;border:1px solid var(--line);color:var(--mut);
+  letter-spacing:.03em;text-transform:uppercase}
+.pil i{width:6px;height:6px;border-radius:50%;background:var(--clo);transition:background .3s}
+.pil.on i{background:var(--open);box-shadow:0 0 6px var(--open)}
+
+/* ── Section titles ──────────────────────────────────────────── */
+h2.s{font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--mut);margin:24px 0 12px;font-weight:800;
+  padding-inline-start:2px}
+
+/* ── Alert banners ───────────────────────────────────────────── */
+.ban{margin:12px 0;padding:12px 14px;border-radius:var(--r-md);
+  font-size:14px;font-weight:600;display:flex;gap:10px;align-items:flex-start;
+  box-shadow:var(--shadow)}
+.ban svg{width:20px;height:20px;flex:0 0 auto;margin-top:1px;stroke:currentColor;fill:none;stroke-width:2}
+.ban.wn{background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.28);color:var(--soon)}
+.ban.nf{background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.28);color:var(--acc)}
+
+/* ── Service cards ───────────────────────────────────────────── */
+.c{background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:15px 16px;margin-bottom:10px;
+  display:block;width:100%;text-align:start;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  box-shadow:0 1px 4px rgba(0,0,0,.2)}
+html[data-theme="sun"] .c{box-shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}
+.c:active{transform:scale(.985);box-shadow:none}
+.c:hover{border-color:var(--line-hi)}
+
+/* Status badge */
+.bg{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;
+  display:inline-block;letter-spacing:.02em;vertical-align:middle}
+.bo{background:rgba(6,214,160,.15);color:var(--open);
+  box-shadow:0 0 0 1px rgba(6,214,160,.2)}
+.bs{background:rgba(255,209,102,.15);color:var(--soon);
+  box-shadow:0 0 0 1px rgba(255,209,102,.2)}
+.bc{background:var(--pill);color:var(--clo);
+  border:1px solid var(--line)}
+
+.ti{font-weight:800;font-size:16px;margin-top:10px;
+  line-height:1.3;letter-spacing:-.01em}
+.su{color:var(--mut);font-size:13px;margin-top:3px;
+  line-height:1.4}
+.mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* ── Tags / chips ────────────────────────────────────────────── */
+.ch{font-size:11px;font-weight:700;padding:3px 8px;
+  border-radius:7px;border:1px solid var(--line);color:var(--mut);
+  background:var(--pill);letter-spacing:.01em}
+.ch.d{color:var(--acc);border-color:rgba(129,140,248,.3);
+  background:var(--accent-glow)}
+
+/* ── Back button ─────────────────────────────────────────────── */
+.bk{display:inline-flex;align-items:center;gap:6px;
+  color:var(--mut);font-weight:700;margin:14px 0 10px;font-size:15px;
+  padding:6px 0;transition:color .15s}
+.bk:hover{color:var(--fg)}
+.bk svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;pointer-events:none}
+
+/* ── Day timeline pills ──────────────────────────────────────── */
+.band{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.band::-webkit-scrollbar{display:none}
+.bp{flex:0 0 auto;padding:10px 14px;border-radius:var(--r-md);
+  border:1px solid var(--line);background:var(--card);
+  max-width:138px;transition:background .15s,border-color .15s}
+.bp:hover{border-color:var(--line-hi);background:var(--pill)}
+.bp u{display:block;font-size:15px;font-weight:800;text-decoration:none;
+  letter-spacing:-.01em;white-space:nowrap}
+.bp s{display:block;font-size:11px;font-weight:600;color:var(--mut);
+  text-decoration:none;margin-top:3px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.bp.pa{opacity:.38;filter:grayscale(.6)}
+
+/* ── Category tiles ──────────────────────────────────────────── */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{aspect-ratio:1;border-radius:var(--r-lg);
+  border:1px solid var(--line);background:var(--card);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:6px;text-align:center;width:100%;
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.tile:active{transform:scale(.95)}
+.tile:hover{border-color:var(--line-hi)}
+.tile .ic{width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tile .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;pointer-events:none}
+.tile b{font-size:12px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+
+/* ── Schedule rows ───────────────────────────────────────────── */
+.sr{display:flex;justify-content:space-between;gap:10px;
+  padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sr:last-child{border-bottom:none}
+.sr.t .dy{color:var(--open);font-weight:900}
+.sr .dy{font-weight:800;color:var(--mut);min-width:64px;letter-spacing:.01em}
+.sr .hr{font-weight:600;text-align:end;color:var(--fg);
+  font-variant-numeric:tabular-nums}
+
+/* ── Action buttons ──────────────────────────────────────────── */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.a{border:1px solid var(--line);background:var(--card);
+  border-radius:var(--r-md);padding:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14px;transition:background .15s,border-color .15s,transform .12s;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme="sun"] .a{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.a:active{transform:scale(.97)}
+.a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;pointer-events:none}
+.a.p{background:linear-gradient(135deg,var(--acc) 0%,#6366f1 100%);
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 16px rgba(99,102,241,.35)}
+.a.f{grid-column:1/-1}
+.a[disabled]{opacity:.35;pointer-events:none}
+
+/* ── Note boxes ──────────────────────────────────────────────── */
+.nb{background:var(--pill);border:1px solid var(--line);
+  border-radius:var(--r-sm);padding:11px 13px;font-size:13.5px;
+  color:var(--mut);margin-top:12px;line-height:1.5}
+
+/* ── SOS emergency bar ───────────────────────────────────────── */
+.sosbar{position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%);
+  color:#fff;height:64px;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  font-size:17px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
+  box-shadow:0 -4px 30px rgba(239,68,68,.35);
+  transition:transform .25s cubic-bezier(.4,0,.2,1)}
+.sosbar svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;
+  pointer-events:none;animation:pulse-sos 2s ease-in-out infinite}
+@keyframes pulse-sos{0%,100%{opacity:1}50%{opacity:.7}}
+
+/* ── Overlays (emergency, bilingual) ─────────────────────────── */
+.ov{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto}
+.ovt{display:flex;align-items:center;gap:10px;height:58px;
+  position:sticky;top:0;border-bottom:1px solid var(--line);
+  padding:0 16px;z-index:5;
+  background:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 100%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme="sun"] .ovt{background:rgba(248,250,252,.9)}
+.ovt b{flex:1;font-weight:800;font-size:17px;color:#fff;letter-spacing:-.01em}
+html[data-theme="sun"] .ovt b{color:var(--fg)}
+.ovt .ib{border-color:rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.1)}
+html[data-theme="sun"] .ovt .ib{border-color:var(--line);color:var(--fg);background:var(--pill)}
+
+/* ── Emergency items ─────────────────────────────────────────── */
+.eb{width:100%;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:15px 16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:14px;
+  transition:border-color .15s,box-shadow .15s}
+.eb:hover{border-color:var(--line-hi);box-shadow:var(--shadow)}
+.eb .n{width:54px;height:54px;border-radius:14px;
+  background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:17px;flex:0 0 auto;
+  box-shadow:0 4px 14px rgba(239,68,68,.3)}
+.eb .l{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.eb .g{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.4}
+
+/* ── GPS panel in emergency overlay ──────────────────────────── */
+.gps{background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:18px;text-align:center;margin-top:6px}
+.gps .co{font-size:20px;font-weight:800;margin:10px 0;word-break:break-all;
+  font-variant-numeric:tabular-nums;color:var(--acc);
+  letter-spacing:-.02em}
+
+/* ── Bilingual modal ─────────────────────────────────────────── */
+.mw{display:grid;grid-template-columns:1fr 1fr}
+.mc{padding:22px 18px}
+.mc+.mc{border-inline-start:1px solid var(--line)}
+.ml{font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;
+  letter-spacing:.09em;margin-bottom:8px}
+.mt2{font-size:22px;font-weight:900;line-height:1.2;margin:6px 0;
+  letter-spacing:-.02em}
+.mp{font-size:15px;font-weight:700;color:var(--mut);line-height:1.4}
+.mh{font-size:24px;font-weight:900;margin-top:14px;letter-spacing:-.02em}
+@media(max-width:430px){.mw{grid-template-columns:1fr}.mc+.mc{border-inline-start:0;border-top:1px solid var(--line)}}
+
+/* ── Language picker sheet ───────────────────────────────────── */
+.sh{position:fixed;inset:0;z-index:70;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center}
+.sh .in{background:var(--card);width:100%;max-width:600px;
+  margin:0 auto;border-radius:var(--r-lg) var(--r-lg) 0 0;
+  padding:20px 18px 32px;max-height:82vh;overflow-y:auto;
+  box-shadow:0 -8px 40px rgba(0,0,0,.4)}
+html[data-theme="sun"] .sh .in{background:var(--bg);
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.lo{border:1px solid var(--line);background:var(--pill);
+  border-radius:var(--r-md);padding:18px 10px;font-size:16px;font-weight:700;
+  text-align:center;transition:all .15s}
+.lo:hover{border-color:var(--line-hi);background:var(--line-hi)}
+.lo.on{border-color:var(--acc);background:var(--accent-glow);
+  color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+
+/* ── Footer / source credit ──────────────────────────────────── */
+.src{font-size:11px;color:var(--mut);text-align:center;
+  margin:28px 0 10px;line-height:1.5;letter-spacing:.02em}
+.fr{font-size:13px;font-weight:700;text-align:center;color:var(--mut);
+  padding:12px;border:1px dashed var(--line);border-radius:var(--r-md);margin-top:18px}
+
+/* ── Error box ───────────────────────────────────────────────── */
+.err{background:rgba(239,68,68,.1);color:#fca5a5;
+  border:1px solid rgba(239,68,68,.3);border-radius:var(--r-md);
+  padding:14px;font:13px/1.5 monospace;white-space:pre-wrap;margin:12px 0}
+
+/* ── Alert blocks (partner alerts) ───────────────────────────── */
+.alert{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;
+  padding:13px 14px;border-radius:var(--r-md);margin-bottom:10px;
+  font-size:14px;font-weight:600;line-height:1.45;
+  border:1px solid transparent;transition:border-color .15s}
+.alert:hover{border-color:var(--line-hi)}
+.alert svg{width:19px;height:19px;flex:0 0 auto;margin-top:1px;
+  stroke:currentColor;fill:none;stroke-width:2}
+.alert .tm{display:block;font-size:11px;font-weight:700;opacity:.7;margin-top:5px}
+.al-stop{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#fca5a5}
+.al-warn{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.3);color:#fde68a}
+.al-info{background:rgba(129,140,248,.1);border-color:rgba(129,140,248,.3);color:var(--acc)}
+
+/* ── Update banner ───────────────────────────────────────────── */
+#updB{width:100%;text-align:start;cursor:pointer}
+#updB span b{color:var(--acc)}
+
+/* ── Scrollbar polish ────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line-hi);border-radius:4px}
+
+/* ── Focus outlines (accessibility) ──────────────────────────── */
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
