@@ -1,0 +1,95 @@
+name: Surveillance NAG Calais
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Installer pdfjs
+        run: npm install pdfjs-dist@4 --no-save
+
+      - name: Surveiller le dossier
+        env:
+          GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
+        run: node robot/watch.mjs
+
+      - name: Lire le rapport
+        id: report
+        run: |
+          echo "new=$(jq -r '.isNewMonth' robot/report.json)" >> $GITHUB_OUTPUT
+          echo "month=$(jq -r '.latestMonth' robot/report.json)" >> $GITHUB_OUTPUT
+          echo "pdf=$(jq -r '.downloaded // \"\"' robot/report.json)" >> $GITHUB_OUTPUT
+
+      - name: Extraire le PDF
+        if: steps.report.outputs.new == 'true'
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_URL: ${{ vars.LLM_API_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+        run: node robot/extract.mjs "${{ steps.report.outputs.pdf }}"
+
+      - name: Controler et comparer
+        if: steps.report.outputs.new == 'true'
+        continue-on-error: true
+        run: node robot/check.mjs
+
+      - name: Publier la proposition
+        if: steps.report.outputs.new == 'true'
+        run: |
+          git config user.name "robot-nag"
+          git config user.email "robot@users.noreply.github.com"
+          git checkout -B "proposition/${{ steps.report.outputs.month }}"
+          git add robot/ && git commit -m "Guide ${{ steps.report.outputs.month }} a valider" || exit 0
+          git push -f origin "proposition/${{ steps.report.outputs.month }}"
+
+      - name: Generer le fichier unique WhatsApp
+        if: steps.report.outputs.new == 'true'
+        run: |
+          node robot/bundle.mjs
+          mkdir -p dist
+          mv NAG-Calais-*.html dist/ 2>/dev/null || true
+
+      - name: Joindre le fichier unique a la proposition
+        if: steps.report.outputs.new == 'true'
+        run: |
+          git add dist/ && git commit -m "Fichier unique ${{ steps.report.outputs.month }}" || exit 0
+          git push -f origin "proposition/${{ steps.report.outputs.month }}"
+
+      - name: Ouvrir l'issue de validation
+        if: steps.report.outputs.new == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = "Nouveau guide detecte.";
+            try { body = fs.readFileSync('robot/summary.md', 'utf8'); } catch {}
+            body += `\n\nBranche : \`proposition/${{ steps.report.outputs.month }}\``;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Guide ${{ steps.report.outputs.month }} a valider`,
+              body
+            });
+
+      - name: Sauvegarder le manifeste
+        run: |
+          git config user.name "robot-nag"
+          git config user.email "robot@users.noreply.github.com"
+          git checkout main
+          git add robot/manifest.json robot/report.json
+          git commit -m "Surveillance ${{ steps.report.outputs.month }}" || exit 0
+          git push origin main

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Guide Calais">
+  <g fill="#000">
+    <circle cx="256" cy="100" r="10"/>
+    <path d="M256 111 296 160H216Z"/>
+    <rect x="230" y="160" width="52" height="44" rx="8"/>
+    <rect x="204" y="201" width="104" height="18" rx="9"/>
+    <path d="M222 219h68l24 153H198Z"/>
+    <rect x="182" y="372" width="148" height="20" rx="10"/>
+  </g>
+  <path d="M124 422c22-15 44-15 66 0s44 15 66 0 44-15 66 0 44 15 66 0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+</svg>

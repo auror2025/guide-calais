@@ -4,6 +4,9 @@ Application web du Guide des Nouveaux Arrivants de Calais.
 Hors ligne par défaut, enrichie quand il y a du réseau.
 HTML, CSS et JavaScript purs. Aucune dépendance, aucun build.
 
+Version en cours : décembre 2026 (`data.v = "2026-12"`).
+Source de vérité : le PDF de décembre 2026. Les données de mai/juin sont périmées.
+
 ## Démarrer en local
 
 Double-cliquer sur index.html suffit pour tester l'interface.
@@ -12,19 +15,22 @@ déposer le dossier sur app.netlify.com/drop.
 
 ## Fichiers
 
-- index.html  : coquille, relie tout
-- style.css   : apparence, thèmes Nuit et Soleil
-- data.js     : données du mois (À METTRE À JOUR CHAQUE MOIS)
-- alerts.js   : alertes du jour (annulations, info)
-- app.js      : logique complète
-- sw.js       : cache hors ligne
-- manifest.json, icon.svg : installation PWA
+- index.html : coquille, relie tout
+- style.css : apparence, thèmes Nuit et Soleil
+- data.js : données du mois (À METTRE À JOUR CHAQUE MOIS)
+- alerts.js : alertes du jour (annulations, info)
+- app.js : logique complète
+- sw.js : cache hors ligne (version actuelle : calais-v4)
+- NAG-Calais-2026-12.html : fichier unique hors ligne, à jour
+- manifest.json, icon.svg, icon-maskable.svg, icon-mono.svg, icon-192.png,
+  icon-512.png, apple-touch-icon.png : installation PWA
 
 Outils, à ouvrir dans un navigateur :
-- admin.html        : éditer les données du mois
+
+- admin.html : éditer les données du mois
 - alerts-admin.html : publier une alerte du jour
-- review.html       : valider une extraction du robot
-- build.html        : générer le fichier unique WhatsApp
+- review.html : valider une extraction du robot
+- build.html : générer le fichier unique WhatsApp
 
 ## Ordre de chargement, à ne pas modifier
 
@@ -39,9 +45,32 @@ app.js lit les variables définies par les deux autres.
 4. Corriger ce qui a changé dans le PDF source (lc.cx/calais)
 5. Cliquer "Vérifier", corriger les erreurs
 6. Cliquer "Exporter data.js", remplacer le fichier
-7. IMPORTANT : dans sw.js, incrémenter CACHE (calais-v1 vers calais-v2)
+7. IMPORTANT : dans sw.js, incrémenter CACHE (calais-v4 vers calais-v5)
 8. Redéployer
 9. Ouvrir build.html, télécharger le fichier WhatsApp, le diffuser
+
+## Accueil « Ma journée »
+
+L'accueil ne répète plus l'heure dans chaque ligne. Il affiche :
+
+- Matin, Après-midi, Soir : une entrée par libellé, moment et horaire.
+  Un même service présent à plusieurs lieux ouvre une vue groupe.
+- À tout moment : services sans horaire fixe mais avec un lieu.
+- Un champ `grp` commun regroupe plusieurs lieux sous une seule carte
+  (ex. toilettes). La vue groupe garde chaque lieu et son descriptif.
+- Ressources & contacts : aide à distance (email, site, téléphone).
+- Tout voir : liste complète des services, sans exception.
+
+Les entrées passées restent visibles, en style discret avec la mention « passé ».
+Aucune information du guide n'est supprimée.
+
+## Champs de data.js
+
+- `d` description, `g` étiquettes, `x` fermetures exceptionnelles
+- `em` email, `url` site web, `wa` WhatsApp
+- `u` public (m, w, c, min), `t` téléphone, `w` WiFi
+- `res` force la rubrique « Ressources & contacts »
+- horaire `na` : sans horaire fixe (affiché dans « À tout moment »)
 
 ## Règles non négociables
 

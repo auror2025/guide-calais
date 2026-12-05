@@ -1,0 +1,8 @@
+node_modules/
+.ruff_cache/
+.claude/
+*.bak
+guide-calais/
+robot/downloads/
+Thumbs.db
+.DS_Store

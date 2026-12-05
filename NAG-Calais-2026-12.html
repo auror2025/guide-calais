@@ -1,0 +1,4608 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="night" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Guide hors ligne et gratuit pour les nouveaux arrivants a Calais : nourriture, eau, douches, sante, hebergement, droits et urgences.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Guide Calais 2026-12</title>
+<style>
+/* ── Variables & Thèmes ─────────────────────────────────────── */
+:root {
+  --bg: #000;
+  --fg: #f1f5f9;
+  --mut: #94a3b8;
+  --card: #0e0f14;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-hi: rgba(255, 255, 255, 0.12);
+  --open: #06d6a0;
+  --soon: #ffd166;
+  --clo: #7c8798;
+  --sos: #ef4444;
+  --acc: #818cf8;
+  --accent-glow: rgba(129, 140, 248, 0.25);
+  --pill: rgba(255, 255, 255, 0.06);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  --font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}
+html[data-theme="sun"] {
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --mut: #475569;
+  --card: #fff;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-hi: rgba(0, 0, 0, 0.13);
+  --open: #047857;
+  --soon: #b45309;
+  --clo: #475569;
+  --sos: #dc2626;
+  --acc: #4f46e5;
+  --accent-glow: rgba(79, 70, 229, 0.12);
+  --pill: rgba(0, 0, 0, 0.05);
+  --shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Color scheme ────────────────────────────────────────────── */
+html[data-theme="night"] {
+  color-scheme: dark;
+}
+html[data-theme="sun"] {
+  color-scheme: light;
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: inherit;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+::selection {
+  background: var(--acc);
+  color: #fff;
+}
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.w {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 60%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-theme="sun"] .top {
+  background: rgba(248, 250, 252, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.top .w {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 62px;
+}
+.bd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  font-weight: 800;
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+}
+.bd span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bd img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: block;
+  flex: 0 0 auto;
+}
+.ib {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--pill);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.ib:hover {
+  background: var(--line-hi);
+}
+.ib svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* ── Online pill ─────────────────────────────────────────────── */
+.pil {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.pil i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clo);
+  transition: background 0.3s;
+}
+.pil.on i {
+  background: var(--open);
+  box-shadow: 0 0 6px var(--open);
+}
+@media (max-width: 430px) {
+  .pil {
+    padding: 8px;
+    gap: 0;
+  }
+  .pil #npT {
+    display: none;
+  }
+  .bd {
+    font-size: 17px;
+  }
+}
+
+/* ── Section titles ──────────────────────────────────────────── */
+h2.s,
+h1.s {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin: 26px 0 12px;
+  font-weight: 800;
+  padding-inline-start: 2px;
+}
+h2.s .ss {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mut);
+  margin-top: 3px;
+}
+
+/* ── Page header (category / all) ───────────────────────────── */
+.ph {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 20px;
+}
+.ph .ci {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+.ph .ci svg {
+  width: 28px;
+  height: 28px;
+}
+.ph h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.ph .cnt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-top: 3px;
+}
+
+/* ── Alert banners ───────────────────────────────────────────── */
+.ban {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+}
+.ban svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+.ban.wn {
+  background: rgba(255, 209, 102, 0.1);
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  color: var(--soon);
+}
+.ban.nf {
+  background: rgba(129, 140, 248, 0.1);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  color: var(--acc);
+}
+
+/* ── Service cards ───────────────────────────────────────────── */
+.c {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 15px 16px;
+  margin-bottom: 10px;
+  display: block;
+  width: 100%;
+  text-align: start;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+html[data-theme="sun"] .c {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.c:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+.c:hover {
+  border-color: var(--line-hi);
+}
+
+/* Status badge */
+.bg {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  display: inline-block;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.bo {
+  background: rgba(6, 214, 160, 0.15);
+  color: var(--open);
+  box-shadow: 0 0 0 1px rgba(6, 214, 160, 0.2);
+}
+.bs {
+  background: rgba(255, 209, 102, 0.15);
+  color: var(--soon);
+  box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.2);
+}
+.bc {
+  background: var(--pill);
+  color: var(--clo);
+  border: 1px solid var(--line);
+}
+
+.ti {
+  font-weight: 800;
+  font-size: 17px;
+  margin-top: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.su {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.gd {
+  color: var(--mut);
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.mt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* ── Tags / chips ────────────────────────────────────────────── */
+.ch {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  background: var(--pill);
+  letter-spacing: 0.01em;
+}
+.ch.d {
+  color: var(--acc);
+  border-color: rgba(129, 140, 248, 0.3);
+  background: var(--accent-glow);
+}
+
+/* ── Back button ─────────────────────────────────────────────── */
+.bk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mut);
+  font-weight: 700;
+  margin: 12px 0 8px;
+  min-height: 44px;
+  font-size: 15px;
+  padding: 8px 0;
+  transition: color 0.15s;
+}
+.bk:hover {
+  color: var(--fg);
+}
+.bk svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.4;
+  pointer-events: none;
+}
+
+/* ── Day timeline pills ──────────────────────────────────────── */
+.band {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+}
+html[dir="rtl"] .band {
+  -webkit-mask-image: linear-gradient(
+    270deg,
+    #000 calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(270deg, #000 calc(100% - 24px), transparent);
+}
+.band::-webkit-scrollbar {
+  display: none;
+}
+.bp {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  max-width: 156px;
+  scroll-snap-align: start;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.bp:hover {
+  border-color: var(--line-hi);
+  background: var(--pill);
+}
+.bp u {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bp s {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+  text-decoration: none;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bp.pa {
+  opacity: 0.38;
+  filter: grayscale(0.6);
+}
+
+/* ── Day timeline ────────────────────────────────────────────── */
+.day-g {
+  margin-bottom: 16px;
+}
+.day-h {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--acc);
+  margin: 0 0 8px;
+}
+.day-l {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.day-i {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: start;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.day-i:hover {
+  border-color: var(--line-hi);
+  background: var(--pill);
+}
+.day-i.pa {
+  border-style: dashed;
+  background: transparent;
+}
+.day-n {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.day-m {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+/* ── Quick service list (anytime / resources) ────────────────── */
+.quick {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 520px) {
+  .quick {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.q {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: start;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  min-height: 56px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.q:hover {
+  border-color: var(--line-hi);
+  background: var(--pill);
+}
+.q .ci {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.q .ci svg {
+  width: 18px;
+  height: 18px;
+}
+.qb {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.qb b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.qb s {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+  text-decoration: none;
+}
+.qx {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--acc);
+  border: 1px solid var(--line-hi);
+  border-radius: 999px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+/* ── Detail extras ───────────────────────────────────────────── */
+.desc {
+  margin: 14px 0 6px;
+}
+.desc p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+  background: var(--pill);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.ex {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-hi);
+  background: var(--pill);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.ex svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--sos);
+  margin-top: 1px;
+}
+
+/* ── Category tiles ──────────────────────────────────────────── */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.tile {
+  min-height: 112px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  text-align: center;
+  width: 100%;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.tile:active {
+  transform: scale(0.95);
+}
+.tile:hover {
+  border-color: var(--line-hi);
+}
+.tile .ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.tile .ic svg {
+  width: 26px;
+  height: 26px;
+  stroke: #fff;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.tile b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ── Schedule rows ───────────────────────────────────────────── */
+.sr {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.sr:last-child {
+  border-bottom: none;
+}
+.sr.t .dy {
+  color: var(--open);
+  font-weight: 900;
+}
+.sr .dy {
+  font-weight: 800;
+  color: var(--mut);
+  min-width: 78px;
+  letter-spacing: 0.01em;
+}
+.sr .hr {
+  font-weight: 600;
+  text-align: end;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Action buttons ──────────────────────────────────────────── */
+.acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 16px 0;
+}
+.a {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: var(--r-md);
+  padding: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  font-size: 15px;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.12s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+html[data-theme="sun"] .a {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.a:active {
+  transform: scale(0.97);
+}
+.a svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.a.p {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+}
+.a.f {
+  grid-column: auto;
+}
+.a.p {
+  grid-column: 1/-1;
+}
+.a[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ── Note boxes ──────────────────────────────────────────────── */
+.nb {
+  background: var(--pill);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 11px 13px;
+  font-size: 14px;
+  color: var(--mut);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* ── SOS emergency bar ───────────────────────────────────────── */
+.sosbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: #fff;
+  height: calc(64px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 -4px 30px rgba(239, 68, 68, 0.35);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sosbar svg {
+  width: 24px;
+  height: 24px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2.2;
+  pointer-events: none;
+  animation: pulse-sos 2s ease-in-out infinite;
+}
+html[data-theme="sun"] .sosbar {
+  box-shadow: 0 -4px 24px rgba(220, 38, 38, 0.18);
+}
+@keyframes pulse-sos {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ── Overlays (emergency, bilingual) ─────────────────────────── */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg);
+  overflow-y: auto;
+}
+.ovt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0 16px;
+  z-index: 5;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-theme="sun"] .ovt {
+  background: rgba(248, 250, 252, 0.9);
+}
+.ovt b {
+  flex: 1;
+  font-weight: 800;
+  font-size: 17px;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+html[data-theme="sun"] .ovt b {
+  color: var(--fg);
+}
+.ovt .ib {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+html[data-theme="sun"] .ovt .ib {
+  border-color: var(--line);
+  color: var(--fg);
+  background: var(--pill);
+}
+
+/* ── Emergency items ─────────────────────────────────────────── */
+.eb {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 15px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.eb:hover {
+  border-color: var(--line-hi);
+  box-shadow: var(--shadow);
+}
+.eb .n {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 17px;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+}
+.eb .l {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.eb .g {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* ── GPS panel in emergency overlay ──────────────────────────── */
+.gps {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px;
+  text-align: center;
+  margin-top: 6px;
+}
+.gps .co {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 10px 0;
+  word-break: break-all;
+  font-variant-numeric: tabular-nums;
+  color: var(--acc);
+  letter-spacing: -0.02em;
+}
+
+/* ── Bilingual modal ─────────────────────────────────────────── */
+.mw {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.mc {
+  padding: 22px 18px;
+}
+.mc + .mc {
+  border-inline-start: 1px solid var(--line);
+}
+.ml {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 8px;
+}
+.mt2 {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 6px 0;
+  letter-spacing: -0.02em;
+}
+.mp {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mut);
+  line-height: 1.4;
+}
+.mh {
+  font-size: 24px;
+  font-weight: 900;
+  margin-top: 14px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 430px) {
+  .mw {
+    grid-template-columns: 1fr;
+  }
+  .mc + .mc {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ── Language picker sheet ───────────────────────────────────── */
+.sh {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sh .in {
+  background: var(--card);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 20px 18px 32px;
+  max-height: 82vh;
+  overflow-y: auto;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="sun"] .sh .in {
+  background: var(--bg);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.lo {
+  border: 1px solid var(--line);
+  background: var(--pill);
+  border-radius: var(--r-md);
+  padding: 18px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.15s;
+}
+.lo:hover {
+  border-color: var(--line-hi);
+  background: var(--line-hi);
+}
+.lo.on {
+  border-color: var(--acc);
+  background: var(--accent-glow);
+  color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+
+/* ── Footer / source credit ──────────────────────────────────── */
+.src {
+  font-size: 12px;
+  color: var(--mut);
+  text-align: center;
+  margin: 28px 0 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+.fr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--fg);
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  background: var(--pill);
+  border-radius: var(--r-md);
+  margin-top: 18px;
+}
+.fr::before {
+  content: "\2713";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: rgba(6, 214, 160, 0.16);
+  color: var(--open);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* ── Error box ───────────────────────────────────────────────── */
+.err {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--r-md);
+  padding: 14px;
+  font: 13px/1.5 monospace;
+  white-space: pre-wrap;
+  margin: 12px 0;
+}
+
+/* ── Alert blocks (partner alerts) ───────────────────────────── */
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: start;
+  padding: 13px 14px;
+  border-radius: var(--r-md);
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+.alert:hover {
+  border-color: var(--line-hi);
+}
+.alert svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+.alert .tm {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+.al-stop {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+.al-warn {
+  background: rgba(255, 209, 102, 0.1);
+  border-color: rgba(255, 209, 102, 0.3);
+  color: #fde68a;
+}
+.al-info {
+  background: rgba(129, 140, 248, 0.1);
+  border-color: rgba(129, 140, 248, 0.3);
+  color: var(--acc);
+}
+
+/* ── Update banner ───────────────────────────────────────────── */
+#updB {
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+#updB span b {
+  color: var(--acc);
+}
+
+/* ── Service cards with category mark ────────────────────────── */
+.c.svc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 13px;
+}
+.c.svc > .alert {
+  flex: 0 0 100%;
+}
+.c.svc .cb {
+  flex: 1;
+  min-width: 0;
+}
+.ci {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.ci svg {
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.c.svc.det .ci {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+.c.svc.det .ci svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ── Transient status message ────────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 90;
+  width: max-content;
+  max-width: min(92vw, 460px);
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line-hi);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: toast-in 0.2s ease-out;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Responsive tile proportions ─────────────────────────────── */
+@media (min-width: 560px) {
+  .tile {
+    min-height: 126px;
+    gap: 12px;
+  }
+  .tile .ic {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+  }
+  .tile .ic svg {
+    width: 30px;
+    height: 30px;
+  }
+  .tile b {
+    font-size: 14px;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .sosbar svg {
+    animation: none;
+  }
+}
+
+/* ── Scrollbar polish ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-hi);
+  border-radius: 4px;
+}
+
+/* ── Focus outlines (accessibility) ──────────────────────────── */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><div class="bd" id="bdT"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikd1aWRlIENhbGFpcyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iNzIiIHkxPSI0OCIgeDI9IjQ0OCIgeTI9IjQ3MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4MThjZjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM2MzY2ZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDMzOGNhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2IDE3Mikgcm90YXRlKDkwKSBzY2FsZSgxMjApIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjM4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJ0b3dlciI+PHBhdGggZD0iTTIyNCAyMDRoNjRsMjIgMTQ4SDIwMloiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMTcyIiByPSIxMjAiIGZpbGw9InVybCgjaGFsbykiLz4KCiAgPGcgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE2Ij4KICAgIDxwYXRoIGQ9Ik0yNDggMTc2IDY0IDEwNHYxNDRsMTg0LTQwWiIvPgogICAgPHBhdGggZD0iTTI2NCAxNzZsMTg0LTcydjE0NGwtMTg0LTQwWiIvPgogIDwvZz4KCiAgPGcgZmlsbD0iI2ZmZiI+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSI5MiIgcj0iOSIvPgogICAgPHBhdGggZD0iTTI1NiAxMDEgMjkyIDE0NkgyMjBaIi8+CiAgICA8cmVjdCB4PSIyMzAiIHk9IjE0NiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjQ2IiByeD0iOSIvPgogICAgPHJlY3QgeD0iMjA2IiB5PSIxODgiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTYiIHJ4PSI4Ii8+CiAgICA8cGF0aCBkPSJNMjI0IDIwNGg2NGwyMiAxNDhIMjAyWiIvPgogIDwvZz4KCiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3Rvd2VyKSIgZmlsbD0iIzQzMzhjYSIgb3BhY2l0eT0iLjI2Ij4KICAgIDxyZWN0IHg9IjE4OCIgeT0iMjQ0IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjE4Ii8+CiAgICA8cmVjdCB4PSIxODgiIHk9IjI5OCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIxOCIvPgogIDwvZz4KCiAgPHBhdGggZD0iTTI0MyAzNTJ2LTI3YTEzIDEzIDAgMCAxIDI2IDB2MjdaIiBmaWxsPSIjNDMzOGNhIiBvcGFjaXR5PSIuNjIiLz4KICA8cmVjdCB4PSIxODgiIHk9IjM1MiIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9IiNmZmYiLz4KCiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii40NSI+CiAgICA8cGF0aCBkPSJNMTI4IDQwMmMyMS0xNCA0My0xNCA2NCAwczQzIDE0IDY0IDAgNDMtMTQgNjQgMCA0MyAxNCA2NCAwIiBzdHJva2Utd2lkdGg9IjE0Ii8+CiAgPC9nPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuMjYiPgogICAgPHBhdGggZD0iTTE2MCA0MzhjMTgtMTIgMzYtMTIgNTQgMHMzNiAxMiA1NCAwIDM2LTEyIDU0IDAgMzYgMTIgNTQgMCIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDwvZz4KPC9zdmc+Cg==" width="26" height="26" alt=""><span id="bdTxt">Guide Calais</span></div><span class="pil" id="np" role="status"><i></i><span id="npT">-</span></span><button class="ib" data-act="theme" aria-label="Changer de theme"><span id="thI"></span></button><button class="ib" data-act="lang" aria-label="Langue"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></button></div></header><main class="w" id="app"></main><button class="sosbar" data-act="sos"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><span id="sosT">URGENCE</span></button><div id="ovr"></div><div id="shr"></div>
+<script>
+/* ===== DONNEES ===== */
+/* GUIDE CALAIS - DONNEES DU MOIS. Seul fichier a mettre a jour.
+   Source : New Arrival Guide (NAG) Calais, decembre 2026.
+   Les traductions FR/AR sont provisoires : a relire par un locuteur natif. */
+window.NAG_LANGS = ["fr", "en", "ar"];
+window.NAG_DATA = {
+  v: "2026-12",
+  until: "2026-12-31",
+  src: "Guide des Nouveaux Arrivants - Calais - decembre 2026",
+  P: {
+    et: {
+      n: "BD des Justes (English Toilets)",
+      ad: "36B Rue du Beau Marais, 62100 Calais",
+      la: 50.943076,
+      lo: 1.899636,
+    },
+    me: {
+      n: "Quai de la Meuse",
+      ad: "Centre-ville, 62100 Calais",
+      la: 50.955764,
+      lo: 1.857071,
+    },
+    mo: {
+      n: "Quai de la Moselle",
+      ad: "4 Rue Mollien, 62100 Calais",
+      la: 50.954868,
+      lo: 1.857705,
+    },
+    r1: {
+      n: "Roundabout 1",
+      ad: "Cliniques du Virval, 62100 Calais",
+      la: 50.941293,
+      lo: 1.898737,
+    },
+    r2: {
+      n: "Roundabout 2 (Hopital)",
+      ad: "Calais",
+      la: 50.939998,
+      lo: 1.895815,
+    },
+    au: {
+      n: "Auchan (Coquelles)",
+      ad: "135 Rue de Bergnieulles, 62231 Sangatte",
+      la: 50.9455,
+      lo: 1.805917,
+      far: 1,
+    },
+    hu: {
+      n: "Rue des Huttes",
+      ad: "222 Rte de Gravelines, 62100 Calais",
+      la: 50.966028,
+      lo: 1.894917,
+    },
+    mu: {
+      n: "Rue des Mouettes",
+      ad: "224-428 Rue des Mouettes, 62100 Calais",
+      la: 50.965902,
+      lo: 1.899407,
+    },
+    gare: {
+      n: "Gare de Calais Ville",
+      ad: "46 Av. du President Wilson, 62100 Calais",
+      la: 50.953446,
+      lo: 1.851006,
+    },
+    fo: { n: "Fontinettes", ad: "Calais" },
+    sc: {
+      n: "Secours Catholique",
+      ad: "39 Rue de Moscou, 62100 Calais",
+      la: 50.958656,
+      lo: 1.857728,
+    },
+    pa: { n: "PASS", ad: "1601 Bd des Justes, 62100 Calais" },
+    re: {
+      n: "La Ressourcerie",
+      ad: "262 Rue des Huttes, 62100 Calais",
+      la: 50.967166,
+      lo: 1.894401,
+    },
+    co: {
+      n: "Coallia (SPADA)",
+      ad: "1 All. du Chargement, 59660 Villeneuve-d'Ascq",
+    },
+    caes: {
+      n: "CAES",
+      ad: "224 Rte de Gravelines, 62100 Calais",
+      la: 50.964452,
+      lo: 1.896131,
+    },
+    mer: {
+      n: "Maison d'Entraide et de Ressources",
+      ad: "3 Rue de Croy, 62100 Calais",
+      la: 50.959301,
+      lo: 1.853367,
+    },
+    cfc: {
+      n: "Conteneurs CFC",
+      ad: "Plusieurs sites a Calais",
+      la: 50.955111,
+      lo: 1.856258,
+    },
+    hro: { n: "Equipe HRO (maraudes)" },
+    rwc: { n: "Refugee Women's Centre (mobile)" },
+    msfdc: { n: "MSF Day Center" },
+    out: { n: "Maraudes / sites de vie" },
+    off: { n: "Service sans adresse fixe" },
+    bus: { n: "Reseau SITAC" },
+    s115: { n: "SAMU 115 (telephone)" },
+  },
+  S: [
+    /* ── NOURRITURE ─────────────────────────────────────────────── */
+    {
+      i: 1,
+      p: "r1",
+      c: "food",
+      o: "Salam",
+      l: ["Petit-dejeuner (Salam)", "Breakfast (Salam)", "فطور (سلام)"],
+      d: [
+        "Petit-dejeuner distribue par Salam. Ordre de passage 1. Couvertures et produits d'hygiene sur demande.",
+        "Breakfast by Salam. Queue number 1. Blankets and hygiene products on request.",
+        "فطور من منظمة سلام. رقم الدور 1. بطانيات ومستلزمات نظافة عند الطلب.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], ap: 1 }],
+    },
+    {
+      i: 2,
+      p: "r1",
+      c: "food",
+      o: "La Vie Active",
+      l: ["Petit-dejeuner", "Breakfast", "فطور"],
+      d: [
+        "Petit-dejeuner de La Vie Active.",
+        "Breakfast by La Vie Active.",
+        "فطور من لا في أكتيف.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "10:15" }],
+    },
+    {
+      i: 3,
+      p: "r1",
+      c: "food",
+      o: "La Vie Active",
+      l: ["Repas", "Meal", "وجبة"],
+      d: [
+        "Repas de La Vie Active.",
+        "Meal by La Vie Active.",
+        "وجبة من لا في أكتيف.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "14:00" }],
+    },
+    {
+      i: 4,
+      p: "au",
+      c: "food",
+      o: "La Vie Active",
+      l: ["Petit-dejeuner", "Breakfast", "فطور"],
+      d: [
+        "Petit-dejeuner de La Vie Active. Auchan est loin du centre-ville.",
+        "Breakfast by La Vie Active. Auchan is far from the town centre.",
+        "فطور من لا في أكتيف. أوشان بعيد عن وسط المدينة.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "09:00", b: "11:00" }],
+    },
+    {
+      i: 5,
+      p: "au",
+      c: "food",
+      o: "La Vie Active",
+      l: ["Dejeuner", "Lunch", "غداء"],
+      d: [
+        "Dejeuner de La Vie Active.",
+        "Lunch by La Vie Active.",
+        "غداء من لا في أكتيف.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "16:30" }],
+    },
+    {
+      i: 6,
+      p: "mu",
+      c: "food",
+      o: "Salam",
+      l: ["Petit-dejeuner (Salam)", "Breakfast (Salam)", "فطور (سلام)"],
+      d: [
+        "Petit-dejeuner Salam. Ordre de passage 4. Couvertures et hygiene sur demande.",
+        "Salam breakfast. Queue number 4. Blankets and hygiene on request.",
+        "فطور سلام. رقم الدور 4. بطانيات ومستلزمات نظافة عند الطلب.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], ap: 1 }],
+    },
+    {
+      i: 7,
+      p: "mu",
+      c: "food",
+      o: "La Vie Active",
+      l: ["Petit-dejeuner", "Breakfast", "فطور"],
+      d: [
+        "Petit-dejeuner de La Vie Active.",
+        "Breakfast by La Vie Active.",
+        "فطور من لا في أكتيف.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "09:00", b: "11:00" }],
+    },
+    {
+      i: 8,
+      p: "mu",
+      c: "food",
+      o: "La Vie Active",
+      l: ["Dejeuner", "Lunch", "غداء"],
+      d: [
+        "Dejeuner de La Vie Active.",
+        "Lunch by La Vie Active.",
+        "غداء من لا في أكتيف.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "16:00" }],
+    },
+    {
+      i: 9,
+      p: "hu",
+      c: "food",
+      o: "Salam",
+      l: ["Petit-dejeuner (Salam)", "Breakfast (Salam)", "فطور (سلام)"],
+      d: [
+        "Petit-dejeuner Salam. Ordre de passage 3.",
+        "Salam breakfast. Queue number 3.",
+        "فطور سلام. رقم الدور 3.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], ap: 1 }],
+    },
+    {
+      i: 10,
+      p: "gare",
+      c: "food",
+      o: "Salam",
+      l: ["Petit-dejeuner (Salam)", "Breakfast (Salam)", "فطور (سلام)"],
+      d: [
+        "Petit-dejeuner Salam a la gare. Ordre de passage 1.",
+        "Salam breakfast at the station. Queue number 1.",
+        "فطور سلام في المحطة. رقم الدور 1.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], ap: 1 }],
+    },
+    {
+      i: 11,
+      p: "et",
+      c: "food",
+      o: "RCK",
+      l: ["Repas chaud", "Hot meal", "وجبة ساخنة"],
+      d: [
+        "Repas chaud de RCK, du lundi au vendredi.",
+        "Hot meal by RCK, Monday to Friday.",
+        "وجبة ساخنة من RCK من الاثنين إلى الجمعة.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "15:45", b: "17:00" }],
+    },
+    {
+      i: 12,
+      p: "mo",
+      c: "food",
+      o: "Salam",
+      l: ["Petit-dejeuner (Salam)", "Breakfast (Salam)", "فطور (سلام)"],
+      d: [
+        "Petit-dejeuner Salam au Quai de la Moselle. Ordre de passage 2.",
+        "Salam breakfast at Quai de la Moselle. Queue number 2.",
+        "فطور سلام في رصيف موسيل. رقم الدور 2.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], ap: 1 }],
+    },
+    {
+      i: 13,
+      p: "me",
+      c: "food",
+      o: "RCK",
+      l: ["Repas chaud", "Hot meal", "وجبة ساخنة"],
+      d: [
+        "Repas chaud RCK. Pas de distribution les 21, 23 et 25 decembre.",
+        "RCK hot meal. No distribution on 21, 23 and 25 December.",
+        "وجبة ساخنة من RCK. لا توزيع في 21 و23 et 25 décembre.",
+      ],
+      x: ["2026-12-21", "2026-12-23", "2026-12-25"],
+      s: [{ d: [1, 3, 5], a: "12:45", b: "13:45" }],
+    },
+    {
+      i: 14,
+      p: "fo",
+      c: "food",
+      o: "Salam",
+      l: ["Petit-dejeuner (Salam)", "Breakfast (Salam)", "فطور (سلام)"],
+      d: [
+        "Petit-dejeuner Salam aux Fontinettes. Ordre de passage 6.",
+        "Salam breakfast at Fontinettes. Queue number 6.",
+        "فطور سلام في فونتينيت. رقم الدور 6.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], ap: 1 }],
+    },
+
+    /* ── EAU ────────────────────────────────────────────────────── */
+    {
+      i: 15,
+      p: "r2",
+      c: "water",
+      o: "La Vie Active",
+      l: ["Jerricans d'eau", "Jerry cans", "جركانات ماء"],
+      d: [
+        "Distribution d'eau. Apportez votre jerrican.",
+        "Water distribution. Bring your own jerry can.",
+        "توزيع ماء. أحضر جركان الماء الخاص بك.",
+      ],
+      s: [
+        { d: [1, 2, 3, 4, 5, 6, 7], a: "09:00", b: "11:30" },
+        { d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "18:00" },
+      ],
+    },
+    {
+      i: 16,
+      p: "au",
+      c: "water",
+      o: "La Vie Active",
+      l: ["Jerricans d'eau", "Jerry cans", "جركانات ماء"],
+      d: [
+        "Distribution d'eau a Auchan. Apportez votre jerrican.",
+        "Water distribution at Auchan. Bring your own jerry can.",
+        "توزيع ماء في أوشان. أحضر جركان الماء الخاص بك.",
+      ],
+      s: [
+        { d: [1, 2, 3, 4, 5, 6, 7], a: "09:00", b: "11:30" },
+        { d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "16:00" },
+      ],
+    },
+    {
+      i: 17,
+      p: "hu",
+      c: "water",
+      o: "La Vie Active",
+      l: ["Jerricans d'eau", "Jerry cans", "جركانات ماء"],
+      d: [
+        "Distribution d'eau a Rue des Huttes. Apportez votre jerrican.",
+        "Water distribution at Rue des Huttes. Bring your own jerry can.",
+        "توزيع ماء في شارع هوت. أحضر جركان الماء الخاص بك.",
+      ],
+      s: [
+        { d: [1, 2, 3, 4, 5, 6, 7], a: "09:00", b: "11:00" },
+        { d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "16:00" },
+      ],
+    },
+    {
+      i: 18,
+      p: "cfc",
+      c: "water",
+      o: "CFC",
+      l: ["Conteneurs d'eau", "Water containers", "خزانات ماء"],
+      d: [
+        "Conteneurs CFC sur plusieurs sites : Pegasus, Hyppogriffe, BMX, Jean Bouin, centre-ville, Bd des Justes, H3, H2. Appelez le +33 6 05 88 38 19 si le conteneur est vide. Savon, sacs-poubelle et ruban disponibles. Apportez votre jerrican.",
+        "CFC containers at several sites: Pegasus, Hyppogriffe, BMX, Jean Bouin, town centre, Bd des Justes, H3, H2. Call +33 6 05 88 38 19 if the container is empty. Soap, bin bags and tape available. Bring your own jerry can.",
+        "خزانات CFC في عدة مواقع: بيغاسوس، هيبوغريف، BMX، جان بوان، وسط المدينة، بولفار دي جوست، H3، H2. اتصل بـ +33 6 05 88 38 19 إذا كان الخزان فارغا. صابون وأكياس قمامة وشريط لاصق متوفرة. أحضر جركان الماء الخاص بك.",
+      ],
+      t: "+33605883819",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+
+    /* ── TOILETTES ──────────────────────────────────────────────── */
+    {
+      i: 19,
+      p: "hu",
+      c: "toilet",
+      o: "Ville de Calais",
+      grp: "toilets",
+      l: ["Toilettes", "Toilets", "مراحيض"],
+      d: [
+        "Toilettes a Rue des Huttes, 222 Rte de Gravelines. Horaires non precises.",
+        "Toilets at Rue des Huttes, 222 Rte de Gravelines. Times not specified.",
+        "مراحيض في شارع هوت، 222 طريق غرافلين. الأوقات غير محددة.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 20,
+      p: "et",
+      c: "toilet",
+      o: "Ville de Calais",
+      grp: "toilets",
+      l: [
+        "Toilettes (English Toilets)",
+        "Toilets (English Toilets)",
+        "مراحيض (English Toilets)",
+      ],
+      d: [
+        "Toilettes au 36B Rue du Beau Marais. Horaires non precises.",
+        "Toilets at 36B Rue du Beau Marais. Times not specified.",
+        "مراحيض في 36B شارع بو ماريه. الأوقات غير محددة.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    /* ── DOUCHES ────────────────────────────────────────────────── */
+    {
+      i: 21,
+      p: "au",
+      c: "shower",
+      o: "La Vie Active",
+      u: "m",
+      l: ["Bus douches (hommes)", "Shower bus (men)", "حافلة استحمام (رجال)"],
+      d: [
+        "Douches pour les hommes. Bus gratuit depuis les sites.",
+        "Showers for men. Free bus from the living sites.",
+        "حمامات للرجال. حافلة مجانية من مواقع السكن.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "08:30", b: "12:00" }],
+    },
+    {
+      i: 22,
+      p: "hu",
+      c: "shower",
+      o: "La Vie Active",
+      u: "m",
+      l: ["Bus douches (hommes)", "Shower bus (men)", "حافلة استحمام (رجال)"],
+      d: [
+        "Douches pour les hommes. Bus gratuit.",
+        "Showers for men. Free bus.",
+        "حمامات للرجال. حافلة مجانية.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "08:30", b: "12:00" }],
+    },
+    {
+      i: 23,
+      p: "r2",
+      c: "shower",
+      o: "La Vie Active",
+      u: "m",
+      l: ["Bus douches (hommes)", "Shower bus (men)", "حافلة استحمام (رجال)"],
+      d: [
+        "Douches pour les hommes au Roundabout 2.",
+        "Showers for men at Roundabout 2.",
+        "حمامات للرجال في دوار 2.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "08:30", b: "12:00" }],
+    },
+    {
+      i: 24,
+      p: "sc",
+      c: "shower",
+      o: "La Vie Active",
+      u: "w",
+      l: [
+        "Douches femmes & enfants",
+        "Showers women & children",
+        "حمامات نساء وأطفال",
+      ],
+      d: [
+        "Douches femmes et enfants. Tous les sites La Vie Active l'apres-midi. Un van peut venir vous chercher au Secours Catholique avant 14h30. Savon, shampooing, sous-vetements et nourriture sur place.",
+        "Showers for women and children. All La Vie Active sites in the afternoon. A van can pick you up at Secours Catholique before 14:30. Soap, shampoo, underwear and food available.",
+        "حمامات للنساء والأطفال. جميع مواقع لا في أكتيف بعد الظهر. يمكن لحافلة أن تقلكم من سوكور كاتوليك قبل 14:30. صابون وشامبو وملابس داخلية وطعام في المكان.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "14:00" }],
+    },
+
+    /* ── RECHARGE TELEPHONE ─────────────────────────────────────── */
+    {
+      i: 25,
+      p: "et",
+      c: "charge",
+      o: "CHIP",
+      w: 1,
+      l: [
+        "Recharge & informations (CHIP)",
+        "Charging & information (CHIP)",
+        "شحن ومعلومات (CHIP)",
+      ],
+      d: [
+        "Recharge telephone, informations et WiFi avec CHIP.",
+        "Phone charging, information and WiFi with CHIP.",
+        "شحن الهاتف ومعلومات وواي فاي avec CHIP.",
+      ],
+      g: ["wifi", "chargeTag"],
+      s: [
+        { d: [1], a: "10:30", b: "13:00" },
+        { d: [3], a: "14:30", b: "16:30" },
+        { d: [4], a: "10:30", b: "16:30" },
+        { d: [5], a: "10:30", b: "13:00" },
+      ],
+    },
+    {
+      i: 26,
+      p: "et",
+      c: "charge",
+      o: "Secours Catholique",
+      l: ["Recharge telephone", "Phone charging", "شحن الهاتف"],
+      d: [
+        "Recharge telephone avec le Secours Catholique.",
+        "Phone charging with Secours Catholique.",
+        "شحن الهاتف مع سوكور كاتوليك.",
+      ],
+      g: ["chargeTag"],
+      s: [{ d: [2], a: "10:00", b: "12:00" }],
+    },
+    {
+      i: 27,
+      p: "et",
+      c: "charge",
+      o: "Care4Calais",
+      w: 1,
+      l: [
+        "Recharge, coiffure, anglais",
+        "Charging, haircut, English",
+        "شحن، حلاقة، إنجليزية",
+      ],
+      d: [
+        "Recharge, coiffure, boissons chaudes, WiFi et cours d'anglais avec Care4Calais.",
+        "Charging, haircut, hot drinks, WiFi and English classes with Care4Calais.",
+        "شحن وحلاقة ومشروبات ساخنة وواي فاي ودروس إنجليزية avec Care4Calais.",
+      ],
+      g: ["wifi", "hair", "tea", "english"],
+      s: [
+        { d: [2], a: "14:00", b: "17:00" },
+        { d: [4], a: "14:00", b: "17:00" },
+        { d: [6], a: "14:00", b: "17:00" },
+      ],
+    },
+    {
+      i: 28,
+      p: "et",
+      c: "charge",
+      o: "Croix-Rouge",
+      l: ["Recharge telephone", "Phone charging", "شحن الهاتف"],
+      d: [
+        "Recharge telephone avec la Croix-Rouge.",
+        "Phone charging with the Red Cross.",
+        "شحن الهاتف avec la Croix-Rouge.",
+      ],
+      g: ["chargeTag"],
+      s: [{ d: [3], a: "10:45", b: "12:45" }],
+    },
+    {
+      i: 29,
+      p: "me",
+      c: "charge",
+      o: "Care4Calais",
+      w: 1,
+      l: [
+        "Recharge, coiffure, boissons",
+        "Charging, haircut, drinks",
+        "شحن، حلاقة، مشروبات",
+      ],
+      d: [
+        "Recharge, coiffure, boissons chaudes et WiFi avec Care4Calais.",
+        "Charging, haircut, hot drinks and WiFi with Care4Calais.",
+        "شحن وحلاقة ومشروبات ساخنة وواي فاي avec Care4Calais.",
+      ],
+      g: ["wifi", "hair", "tea"],
+      s: [{ d: [7], a: "14:00", b: "17:00" }],
+    },
+    {
+      i: 30,
+      p: "sc",
+      c: "charge",
+      o: "Secours Catholique",
+      w: 1,
+      l: ["Recharge telephone", "Phone charging", "شحن الهاتف"],
+      d: [
+        "Recharge telephone au centre de jour.",
+        "Phone charging at the day centre.",
+        "شحن الهاتف في المركز النهاري.",
+      ],
+      g: ["wifi", "chargeTag"],
+      s: [{ d: [1, 3, 5], a: "13:30", b: "17:00" }],
+    },
+
+    /* ── SANTE ──────────────────────────────────────────────────── */
+    {
+      i: 31,
+      p: "pa",
+      c: "health",
+      o: "PASS",
+      l: ["Consultation medicale", "Medical consultation", "استشارة طبية"],
+      d: [
+        "Consultations medicales gratuites. Ni argent ni papiers necessaires.",
+        "Free medical appointments. No money or documents needed.",
+        "استشارات طبية مجانية. لا حاجة الى مال ou papiers.",
+      ],
+      g: ["free", "noDocs"],
+      s: [
+        { d: [1, 2, 3, 4, 5], a: "09:00", b: "12:00" },
+        { d: [1, 2, 3, 4, 5], a: "13:30", b: "16:30" },
+      ],
+    },
+    {
+      i: 32,
+      p: "pa",
+      c: "health",
+      o: "PASS",
+      l: ["Dentiste", "Dentist", "طبيب أسنان"],
+      d: [
+        "Dentiste. 10 patients par jour, arrivez tot. Le PDF indique les 3, 10, 17 et 24 novembre : dates a confirmer.",
+        "Dentist. 10 patients per day, arrive early. The PDF lists 3, 10, 17 and 24 November: dates to confirm.",
+        "طبيب أسنان. 10 patients par jour, arrivez tot. Le PDF indique les 3, 10, 17 et 24 novembre : dates a confirmer.",
+      ],
+      s: [
+        { d: [2], a: "08:30", b: "12:00" },
+        { d: [2], a: "13:30", b: "16:00" },
+      ],
+    },
+    {
+      i: 33,
+      p: "pa",
+      c: "health",
+      o: "PASS",
+      l: ["Gynecologue", "Gynaecologist", "طبيب نساء"],
+      d: [
+        "Consultations gynecologiques, contraception, depistage IST, frottis, pose et retrait de sterilet et implant, traitement post-exposition. Pas d'echographie.",
+        "Gynaecological check-ups, contraception, STI screening, smear tests, IUD and implant insertion and removal, post-exposure treatment. No ultrasound scans.",
+        "فحوص نسائية، منع حمل، فحص الأمراض المنقولة جنسيا، مسحة، تركيب وإزالة اللولب والغرسة،治疗 post-exposition. Pas d'echographie.",
+      ],
+      s: [{ d: [4], a: "13:30", b: "16:30" }],
+    },
+    {
+      i: 34,
+      p: "pa",
+      c: "health",
+      o: "PASS",
+      l: ["Assistante sociale", "Social worker", "مساعدة اجتماعية"],
+      d: [
+        "Permanence de l'assistante sociale du PASS.",
+        "PASS social worker.",
+        "مسistance sociale du PASS.",
+      ],
+      s: [{ d: [1, 3, 4], a: "14:00", b: "16:00" }],
+    },
+    {
+      i: 35,
+      p: "pa",
+      c: "health",
+      o: "PASS",
+      l: ["Psychologue", "Psychologist", "طبيب نفسي"],
+      d: [
+        "Psychologue au PASS. 6 rendez-vous par jour. Arabe, anglais, francais.",
+        "Psychologist at PASS. 6 appointments per day. Arabic, English, French.",
+        "طبيب نفسي au PASS. 6 rendez-vous par jour. Arabe, anglais, francais.",
+      ],
+      s: [{ d: [4, 5], a: "09:30", b: "16:30" }],
+    },
+    {
+      i: 36,
+      p: "sc",
+      c: "health",
+      o: "MSF",
+      l: ["Psychologue (MSF)", "Psychologist (MSF)", "طبيب نفسي (MSF)"],
+      d: [
+        "Permanence psychologue MSF au Secours Catholique, cote femmes et familles.",
+        "MSF psychologist at Secours Catholique, women and families side.",
+        "طبيب نفسي من MSF au Secours Catholique, côté femmes et familles.",
+      ],
+      s: [{ d: [3], a: "13:30", b: "16:30" }],
+    },
+    {
+      i: 37,
+      p: "et",
+      c: "health",
+      o: "MSF",
+      l: ["Atelier sante mentale", "Mental health workshop", "ورشة صحة نفسية"],
+      d: [
+        "Atelier sante mentale de MSF.",
+        "MSF mental health workshop.",
+        "ورشة santé mentale de MSF.",
+      ],
+      s: [{ d: [2], a: "10:30", b: "12:00" }],
+    },
+    {
+      i: 38,
+      p: "et",
+      c: "health",
+      o: "FAST",
+      l: ["Premiers soins", "First aid", "إسعافات أولية"],
+      d: [
+        "Premiers soins : plaies, brulures, blessures et maladies legeres. Orientation vers le PASS si necessaire.",
+        "Basic medical treatment: wounds, burns, injuries and minor illnesses. Referral to PASS if needed.",
+        "إسعافات أولية: plaies, brulures, blessures et maladies legeres. Orientation vers le PASS si nécessaire.",
+      ],
+      s: [
+        { d: [2], a: "14:00", b: "16:30" },
+        { d: [6], a: "14:00", b: "16:30" },
+      ],
+    },
+    {
+      i: 39,
+      p: "mo",
+      c: "health",
+      o: "FAST",
+      l: ["Premiers soins", "First aid", "إسعافات أولية"],
+      d: [
+        "Premiers soins le dimanche au Quai de la Moselle.",
+        "First aid on Sunday at Quai de la Moselle.",
+        "إسعافات أولية يوم الأحد في رصيف موسيل.",
+      ],
+      s: [{ d: [7], a: "14:00", b: "16:30" }],
+    },
+    {
+      i: 40,
+      p: "out",
+      c: "health",
+      o: "FAST",
+      l: ["Maraude premiers soins", "First aid outreach", "جولة إسعافات أولية"],
+      d: [
+        "Maraude FAST autour de Hyppogriffe, Fontinettes, Pegasus, BMX et Rue des Huttes.",
+        "FAST outreach around Hyppogriffe, Fontinettes, Pegasus, BMX and Rue des Huttes.",
+        "جولة FAST autour de Hyppogriffe, Fontinettes, Pegasus, BMX et Rue des Huttes.",
+      ],
+      s: [{ d: [4], a: "10:00", b: "16:30" }],
+    },
+    {
+      i: 41,
+      p: "out",
+      c: "health",
+      o: "Croix-Rouge",
+      l: ["Maraude infirmiere", "Nurse outreach", "جولة تمريض"],
+      d: [
+        "Maraude infirmiere de la Croix-Rouge a BMX, Hyppogriffe et Jean Bouin.",
+        "Red Cross nurse outreach at BMX, Hyppogriffe and Jean Bouin.",
+        "جولة تمريض من الصليب الأحمر في BMX et Hyppogriffe et Jean Bouin.",
+      ],
+      s: [{ d: [2], ap: 1 }],
+    },
+    {
+      i: 42,
+      p: "sc",
+      c: "health",
+      o: "FAST",
+      l: ["Permanence infirmiere", "Nurse service", "خدمة تمريض"],
+      d: [
+        "Permanence infirmiere FAST au Secours Catholique, cote hommes.",
+        "FAST nurse at Secours Catholique, men side.",
+        "خدمة تمريض FAST au Secours Catholique, côté hommes.",
+      ],
+      s: [{ d: [1, 3], a: "13:30", b: "17:00" }],
+    },
+    {
+      i: 43,
+      p: "sc",
+      c: "health",
+      o: "MSF",
+      l: [
+        "Information & soutien MSF",
+        "MSF information & support",
+        "معلومات ودعم MSF",
+      ],
+      d: [
+        "Information, accompagnement vers les structures medicales et sociales, consultations psychologiques et groupes de parole. MSF oriente aussi vers le PASS.",
+        "Information, support to medical and social services, psychological consultations and talking groups. MSF also refers to PASS.",
+        "معلومات ومرافقة الى les services médicaux et sociaux, consultations psychologiques et groupes de parole. MSF oriente aussi vers le PASS.",
+      ],
+      t: "+33761338046",
+      s: [{ d: [1, 2, 3, 4, 5], na: 1 }],
+    },
+
+    /* ── VETEMENTS ──────────────────────────────────────────────── */
+    {
+      i: 44,
+      p: "et",
+      c: "cloth",
+      o: "Care4Calais",
+      u: "c",
+      l: [
+        "Vetements femmes & enfants",
+        "Clothes women & children",
+        "ملابس نساء وأطفال",
+      ],
+      d: [
+        "Ensembles de vetements complets pour femmes et enfants, par cycles. Pas de commande specifique.",
+        "Full clothing sets for women and children, in cycles. No specific requests.",
+        "مجموعات ملابس كاملة للنساء والأطفال، على دفعات. لا طلبات خاصة.",
+      ],
+      s: [{ d: [2], a: "14:00", b: "17:00" }],
+    },
+    {
+      i: 45,
+      p: "et",
+      c: "cloth",
+      o: "Care4Calais",
+      u: "m",
+      l: ["Vetements hommes", "Clothes men", "ملابس رجال"],
+      d: [
+        "Ensembles de vetements complets pour hommes, par cycles. Pas de commande specifique.",
+        "Full clothing sets for men, in cycles. No specific requests.",
+        "مجموعات ملابس كاملة للرجال، على دفعات. لا طلبات خاصة.",
+      ],
+      s: [{ d: [6], a: "14:00", b: "17:00" }],
+    },
+    {
+      i: 46,
+      p: "mo",
+      c: "cloth",
+      o: "Care4Calais",
+      l: ["Vetements pour tous", "Clothes for everyone", "ملابس للجميع"],
+      d: [
+        "Distribution de vetements pour tous. Boissons chaudes, coiffure, couture, reparation de velos, jeux et cours d'anglais.",
+        "Clothing distribution for everyone. Hot drinks, haircuts, sewing, bike repairs, games and English classes.",
+        "توزيع ملابس للجميع. مشروبات ساخنة وحلاقة وخياطة وإصلاح دراجات وألعاب ودروس إنجليزية.",
+      ],
+      g: ["tea", "hair", "sewing", "bike", "english", "games"],
+      s: [{ d: [7], a: "14:00", b: "17:00" }],
+    },
+    {
+      i: 47,
+      p: "sc",
+      c: "cloth",
+      o: "La Capuche",
+      l: ["Tentes (WhatsApp)", "Tents (WhatsApp)", "خيام (واتساب)"],
+      d: [
+        "Tentes via WhatsApp. Telephone disponible lundi, mercredi et vendredi. Liste d'attente. L'equipe La Capuche est au Secours Catholique pour les questions.",
+        "Tents via WhatsApp. Phone available Monday, Wednesday and Friday. Waiting list. The La Capuche team is at Secours Catholique for questions.",
+        "خيام عبر واتساب. الهاتف متاح الاثنين والأربعاء والجمعة. liste d'attente. Équipe La Capuche au Secours Catholique pour les questions.",
+      ],
+      t: "+33620355250",
+      s: [{ d: [1, 3, 5], a: "13:30", b: "17:00" }],
+    },
+
+    /* ── DORMIR ─────────────────────────────────────────────────── */
+    {
+      i: 48,
+      p: "caes",
+      c: "sleep",
+      o: "CAES (Etat)",
+      l: ["Bus hebergement CAES", "CAES shelter bus", "حافلة إيواء CAES"],
+      d: [
+        "Bus pour le centre CAES. Depart Rue des Huttes, arret ZI des Dunes. Sejour jusqu'a 2 semaines. Apres 2 semaines, demande d'asile necessaire. Places tres limitees ; parfois moins de 2 semaines.",
+        "Bus to the CAES centre. Departs Rue des Huttes, stop ZI des Dunes. Stay up to 2 weeks. After 2 weeks you must claim asylum. Very limited places; sometimes less than 2 weeks.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "08:30" }],
+    },
+    {
+      i: 49,
+      p: "s115",
+      c: "sleep",
+      o: "SAMU 115",
+      l: ["Hebergement d'urgence", "Emergency shelter", "إيواء طارئ"],
+      d: [
+        "Hebergement d'urgence pour une nuit. Appelez le 115 apres 14h. Gratuit, 24h/24. Places limitees. Utopia 56 peut aider.",
+        "Emergency shelter for one night. Call 115 after 14:00. Free, 24/7. Limited places. Utopia 56 can help.",
+        "إيواء طارئ لليلة واحدة. اتصل بـ115 بعد الساعة 14. مجاني، 24/24.Places Limited.可以 لـUtopia 56 المساعدة.",
+      ],
+      t: "115",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "00:00", b: "23:59" }],
+    },
+
+    /* ── DROITS & ASILE ─────────────────────────────────────────── */
+    {
+      i: 50,
+      p: "sc",
+      c: "legal",
+      o: "La Cimade",
+      l: [
+        "Conseil juridique & asile",
+        "Legal advice & asylum",
+        "استشارة قانونية ولجوء",
+      ],
+      d: [
+        "Conseil juridique et aide a la demande d'asile. Uniquement les 7 et 21 decembre, 14h-15h.",
+        "Legal advice and asylum application support. Only 7 and 21 December, 14:00-15:00.",
+        "استشارة قانونية ودعم طلب اللجوء. فقط 7 و21 décembre، 14:00-15:00.",
+      ],
+      s: [{ dt: ["2026-12-07", "2026-12-21"], a: "14:00", b: "15:00" }],
+    },
+    {
+      i: 51,
+      p: "sc",
+      c: "legal",
+      o: "CNB",
+      l: ["Avocats (CNB)", "Lawyers (CNB)", "محامون (CNB)"],
+      d: [
+        "Consultations gratuites avec des avocats pour l'asile et le sejour en France. Les 4 et 18 decembre, 14h-17h.",
+        "Free consultations with lawyers for asylum and residence in France. 4 and 18 December, 14:00-17:00.",
+        "استشارات مجانية مع محامين للجوء والإقامة في فرنسا. 4 et 18 décembre، 14:00-17:00.",
+      ],
+      s: [{ dt: ["2026-12-04", "2026-12-18"], a: "14:00", b: "17:00" }],
+    },
+    {
+      i: 52,
+      p: "co",
+      c: "legal",
+      o: "Coallia (SPADA)",
+      l: [
+        "Demande d'asile (France)",
+        "Asylum claim (France)",
+        "طلب لجوء (فرنسا)",
+      ],
+      d: [
+        "Rendez-vous avant l'enregistrement de la demande d'asile. Allez directement sur place le matin.",
+        "Appointments before registering an asylum claim. Go directly in the morning.",
+        "مواعيد قبل تسجيل طلب اللجوء. اذهب directement صباحا.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "09:00", b: "11:30" }],
+    },
+    {
+      i: 53,
+      p: "r2",
+      c: "legal",
+      o: "OFII",
+      l: ["OFII (asile)", "OFII (asylum)", "OFII (لجوء)"],
+      d: [
+        "OFII a Calais. Present a cote de la recharge du Secours Catholique le mardi matin, au Roundabout 2. Ecrivez a maraudes@ofii.fr ou asile.lille@ofii.fr.",
+        "OFII in Calais. Next to the Secours Catholique charging session on Tuesday morning, at Roundabout 2. Email maraudes@ofii.fr or asile.lille@ofii.fr.",
+        "OFII à Calais. à côté de la session de chargement de SOKor le mardi matin, au Dwar 2. Rassel maraudes@ofii.fr ou asile.lille@ofii.fr.",
+      ],
+      em: "maraudes@ofii.fr",
+      s: [{ d: [2], ap: 1 }],
+    },
+    {
+      i: 54,
+      p: "re",
+      c: "legal",
+      o: "La Ressourcerie",
+      l: ["Recuperer ses affaires", "Retrieve belongings", "استرجاع الأغراض"],
+      d: [
+        "Si la police a pris vos affaires, essayez de les retrouver le lendemain.",
+        "If the police took your belongings, try to find them the next day.",
+        "إذا أخذت الشرطة أغراضك، حاول استرجاعها في اليوم التالي.",
+      ],
+      s: [{ d: [1, 2, 3, 4, 5], a: "13:30", b: "15:30" }],
+    },
+    {
+      i: 55,
+      p: "hro",
+      c: "legal",
+      o: "Human Rights Observers",
+      l: [
+        "HRO : evictions & police",
+        "HRO: evictions & police",
+        "HRO: الإخلاء والشرطة",
+      ],
+      d: [
+        "Observateurs des droits humains. Expulsions, violences policieres, alertes WhatsApp « Police is Coming ». Appel, message ou WhatsApp.",
+        "Human rights observers. Evictions, police violence, « Police is Coming » WhatsApp alerts. Call, message or WhatsApp.",
+        "مراقبو حقوق الإنسان. الإخلاء والعنف الشرطي وتنبيهات واتساب « Police is Coming ». اتصال أو رسالة او واتساب.",
+      ],
+      t: "+33651466881",
+      wa: 1,
+      s: [{ d: [1, 2, 3, 4, 5], a: "05:30", b: "18:00" }],
+    },
+    {
+      i: 56,
+      p: "off",
+      c: "legal",
+      o: "Captain Support",
+      l: [
+        "Soutien aux personnes detenues",
+        "Support for detainees",
+        "دعم المحتجزين",
+      ],
+      d: [
+        "Soutien aux personnes detenues, notamment apres une tentative de traversee. Contact par email.",
+        "Support for detainees, especially after a crossing attempt. Contact by email.",
+        "دعم المحتجزين، خاصة efter en crossing attempt. Contact per email.",
+      ],
+      em: "captainsupportfrance@riseup.net",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 57,
+      p: "off",
+      c: "legal",
+      o: "Calais Anti-CRA",
+      l: [
+        "Personne au CRA de Coquelles",
+        "Person at Coquelles CRA",
+        "شخص في مركز احتجاز كوكل",
+      ],
+      d: [
+        "Aide pour retrouver et contacter une personne detenue au CRA de Coquelles.",
+        "Help to find and contact someone detained at the Coquelles CRA.",
+        "مساعدة في العثور على شخص محتجز في Centro de Coquelles et le contacter.",
+      ],
+      em: "calaisanticra@anche.no",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 58,
+      p: "off",
+      c: "legal",
+      o: "Care4Calais UK",
+      l: [
+        "Soutien et detention au Royaume-Uni",
+        "Support and detention in the UK",
+        "\u0627\u0644\u062f\u0639\u0645 \u0648\u0627\u0644\u0627\u062d\u062a\u062c\u0627\u0632 \u0641\u064a \u0627\u0644\u0645\u0645\u0644\u0643\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629",
+      ],
+      d: [
+        "Soutien a distance au Royaume-Uni : WhatsApp et formulaire en ligne. Si vous etes detenu au Royaume-Uni et menace d'un retour en France, envoyez un SMS avec votre nom et votre langue au +44 7482 847775.",
+        "Remote support in the UK: WhatsApp and online form. If you are detained in the UK and told you will be returned to France, send an SMS with your name and language to +44 7482 847775.",
+        "\u062f\u0639\u0645 \u0639\u0646 \u0628\u0639\u062f \u0641\u064a \u0627\u0644\u0645\u0645\u0644\u0643\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629: \u0648\u0627\u062a\u0633\u0627\u0628 \u0648\u0646\u0645\u0648\u0630\u062c \u0639\u0628\u0631 \u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a. \u0625\u0630\u0627 \u0643\u0646\u062a \u0645\u062d\u062a\u062c\u0632\u0627 \u0641\u064a \u0627\u0644\u0645\u0645\u0644\u0643\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629 \u0648\u0647\u062f\u062f\u062a \u0628\u0627\u0644\u062a\u0631\u062d\u064a\u0644 \u0625\u0644\u0649 \u0641\u0631\u0646\u0633\u0627\u060c \u0623\u0631\u0633\u0644 \u0631\u0633\u0627\u0644\u0629 \u0646\u0635\u064a\u0629 \u0628\u0627\u0633\u0645\u0643 \u0648\u0644\u063a\u062a\u0643 \u0625\u0644\u0649 +44 7482 847775.",
+      ],
+      t: "+447519773268",
+      url: "https://care4calais.org/",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 59,
+      p: "sc",
+      c: "legal",
+      o: "Refugee Legal Support",
+      l: [
+        "Asile au Royaume-Uni (RLS)",
+        "UK asylum (RLS)",
+        "اللجوء في المملكة المتحدة (RLS)",
+      ],
+      d: [
+        "Conseil juridique pour les nouveaux arrivants au Royaume-Uni. Les 7 et 14 decembre au Secours Catholique. Horaire non precise.",
+        "Legal advice for new arrivals to the UK. 7 and 14 December at Secours Catholique. Time not specified.",
+        "استشارة قانونية للقادمين الجدد الى le Royaume-Uni. 7 et 14 décembre، time non précis.",
+      ],
+      s: [{ dt: ["2026-12-07", "2026-12-14"], na: 1 }],
+    },
+    {
+      i: 60,
+      p: "off",
+      c: "legal",
+      o: "Right to Remain",
+      l: [
+        "Guide asile UK",
+        "UK asylum guide",
+        "دليل اللجوء في المملكة المتحدة",
+      ],
+      d: [
+        "Guide gratuit et progressif du systeme d'asile britannique, en plusieurs langues.",
+        "Free step-by-step guide to the UK asylum system, in several languages.",
+        "دليل مجاني خطوة بخطوة لنظام اللجوء البريطاني، بعدة لغات.",
+      ],
+      url: "https://www.righttoremain.org.uk/toolkit/",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 62,
+      p: "off",
+      c: "legal",
+      o: "Welcome to Europe",
+      l: ["Informations Europe", "Europe information", "معلومات أوروبا"],
+      d: [
+        "Informations gratuites et impartiales pour les refugies en Europe : anglais, francais, arabe, farsi.",
+        "Free, impartial information for refugees in Europe: English, French, Arabic, Farsi.",
+        "معلومات مجانية ومحايدة للاجئين في أوروبا: الإنجليزية والفرنسية والعربية والفارسية.",
+      ],
+      url: "https://w2eu.info/",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 63,
+      p: "off",
+      c: "legal",
+      o: "Watizat",
+      l: [
+        "Informations asile France",
+        "France asylum information",
+        "معلومات اللجوء في فرنسا",
+      ],
+      d: [
+        "Informations generales sur l'asile en France.",
+        "General information on asylum in France.",
+        "معلومات عامة sur اللجوء en France.",
+      ],
+      url: "https://watizat.org/en/",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 64,
+      p: "off",
+      c: "legal",
+      o: "Alarm Phone",
+      l: ["Risques en mer", "Risks at sea", "مخاطر البحر"],
+      d: [
+        "Reduction des risques en mer et conseils de securite dans la Manche.",
+        "Risk reduction at sea and safety advice in the Channel.",
+        "تقليل المخاطر في البحر ونصائح السلامة dans la Manche.",
+      ],
+      url: "https://alarmphone.org/en/safety-at-sea/channel/",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+
+    /* ── FEMMES ─────────────────────────────────────────────────── */
+    {
+      i: 65,
+      p: "sc",
+      c: "women",
+      o: "Refugee Women's Centre",
+      u: "w",
+      l: [
+        "Permanence femmes & familles",
+        "Women & families service",
+        "خدمة النساء والعائلات",
+      ],
+      d: [
+        "Permanence du Refugee Women's Centre au Secours Catholique. Soutien, distribution materielle, accompagnement social et medical. WhatsApp pour les changements.",
+        "Refugee Women's Centre at Secours Catholique. Support, material distribution, social and medical accompaniment. WhatsApp for changes.",
+        "مكتب Refugee Women's Centre au Secours Catholique. دعم وتوزيع مواد et accompagnement social et médical. واتساب pour les changements.",
+      ],
+      t: "+33671511815",
+      wa: 1,
+      s: [
+        { d: [1], a: "13:30", b: "17:00" },
+        { d: [2], a: "13:30", b: "17:00" },
+        { d: [5], a: "13:30", b: "17:00" },
+      ],
+    },
+    {
+      i: 66,
+      p: "out",
+      c: "women",
+      o: "Refugee Women's Centre",
+      u: "w",
+      l: [
+        "Passages dans les sites",
+        "Visits to living sites",
+        "زيارات مواقع السكن",
+      ],
+      d: [
+        "Passages du Refugee Women's Centre dans les sites de vie. Produits d'hygiene, aide et informations. Ferme les 24, 25 et 31 decembre et le 1er janvier.",
+        "Refugee Women's Centre visits to living sites. Hygiene products, support and information. Closed 24, 25 and 31 December and 1 January.",
+        "زيارات Refugee Women's Centre لمواقع السكن. منتجات النظافة et aide et informations. Fermé 24, 25 et 31 décembre et 1 janvier.",
+      ],
+      x: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
+      s: [
+        { d: [2], a: "11:00", b: "12:00" },
+        { d: [4], a: "11:00", b: "12:00" },
+        { d: [4], a: "13:30", b: "17:00" },
+        { d: [5], a: "11:00", b: "12:00" },
+      ],
+    },
+    {
+      i: 67,
+      p: "sc",
+      c: "women",
+      o: "Secours Catholique",
+      u: "w",
+      l: [
+        "Espace femmes & enfants",
+        "Women & children space",
+        "مساحة النساء والأطفال",
+      ],
+      d: [
+        "Espace femmes et enfants : activites creatives, cuisine, couture. Douches possibles via La Vie Active. Le 25 decembre : ferme. Pour le 21 et le 23, le PDF se contredit : verifiez sur place.",
+        "Women and children space: creative activities, cooking, sewing. Showers possible via La Vie Active. 25 December: closed. For 21 and 23 the PDF contradicts itself: check on site.",
+        "مساحة للنساء والأطفال: أنشطة إبداعية et cuisine, couture. حمامات possibles via La Vie Active. 25 décembre: Fermé. بخصوص 21 et 23 le PDF se contredit : vérifiez sur place.",
+      ],
+      x: ["2026-12-25"],
+      s: [{ d: [1, 3, 5], a: "13:30", b: "17:00" }],
+    },
+
+    /* ── CENTRES DE JOUR ────────────────────────────────────────── */
+    {
+      i: 68,
+      p: "sc",
+      c: "day",
+      o: "Secours Catholique",
+      w: 1,
+      l: ["Centre de jour", "Day centre", "مركز نهاري"],
+      d: [
+        "The, cafe, recharge, information et soutien pour l'asile, soutien medical. Couture le mercredi. Ferme le 25 decembre. Pour le 21 et le 23, le PDF se contredit : verifiez sur place.",
+        "Tea, coffee, charging, information and asylum support, medical support. Sewing on Wednesdays. Closed 25 December. For 21 and 23 the PDF contradicts itself: check on site.",
+        "شاي et café, chargement, informations et soutien pour l'asile, soutien médical. Couture le mercredi. Fermé 25 déc. Pour le 21 et le 23 le PDF se contredit : vérifiez sur place.",
+      ],
+      g: ["wifi", "tea", "sewing", "chargeTag"],
+      x: ["2026-12-25"],
+      s: [{ d: [1, 3, 5], a: "13:30", b: "17:00" }],
+    },
+    {
+      i: 69,
+      p: "sc",
+      c: "day",
+      o: "Secours Catholique",
+      u: "c",
+      l: [
+        "Mardi femmes & familles",
+        "Tuesday women & families",
+        "ثلاثاء النساء والعائلات",
+      ],
+      d: [
+        "Le centre de jour est reserve aux femmes et aux familles le mardi apres-midi.",
+        "The day centre is for women and families only on Tuesday afternoons.",
+        "المركز النهاري مخصص للنساء والعائلات بعد ظهر الثلاثاء.",
+      ],
+      s: [{ d: [2], a: "13:30", b: "17:00" }],
+    },
+    {
+      i: 70,
+      p: "mer",
+      c: "day",
+      o: "MER",
+      l: [
+        "Domiciliation & aide administrative",
+        "Address setup & admin help",
+        "عنوان ومساعدة إدارية",
+      ],
+      d: [
+        "Domiciliation et aide a la redaction de CV, lettres et documents administratifs. Peut etre annule si les benevoles manquent ; un panneau l'indique sur place.",
+        "Address setup and help writing CVs, letters and administrative documents. May be cancelled if volunteers are short; a sign is posted on site.",
+        "تثبيت العنوان et aide à la rédaction de CV, lettres et documents administratifs. Peut être annulé si les bénévoles manquent ; un panneau l'indique sur place.",
+      ],
+      s: [{ d: [2, 4], a: "14:30", b: "16:00" }],
+    },
+
+    /* ── TRANSPORT ──────────────────────────────────────────────── */
+    {
+      i: 71,
+      p: "bus",
+      c: "travel",
+      o: "SITAC",
+      res: 1,
+      l: [
+        "Bus gratuit dans Calais",
+        "Free bus in Calais",
+        "حافلة مجانية dans كاليه",
+      ],
+      d: [
+        "Les bus de Calais sont gratuits. Cartes et horaires sur le site du reseau.",
+        "Buses in Calais are free. Maps and timings on the network website.",
+        "حافلات كاليه مجانية. الخرائط et les horaires sur le site du réseau.",
+      ],
+      url: "https://www.sitac-calais-opale-bus.fr/horaires.php",
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+
+    /* ── FAMILLE ────────────────────────────────────────────────── */
+    {
+      i: 72,
+      p: "out",
+      c: "family",
+      o: "Croix-Rouge",
+      l: ["Liens familiaux", "Family links", "روابط عائلية"],
+      d: [
+        "Appels internationaux et WiFi pour garder le contact. Si vous avez perdu contact avec un proche, appelez. Presence a BMX, Hyppogriffe et Jean Bouin le mardi 11h-13h ; English Toilets le mercredi 10h45-12h45 ; Secours Catholique le mercredi 13h30-16h30.",
+        "International calls and WiFi to stay in touch. If you have lost contact with a loved one, call. At BMX, Hyppogriffe and Jean Bouin Tuesday 11:00-13:00; English Toilets Wednesday 10:45-12:45; Secours Catholique Wednesday 13:30-16:30.",
+        "مكالمات دولiale et WiFi pour garder le contact. Si vous avez perdu le contact avec une personne aimée, appelez. At BMX, Hyppogriffe et Jean Bouin mardi 11:00-13:00 ; English Toilets mercredi 10:45-12:45 ; SOKor Catholique mercredi 13:30-16:30.",
+      ],
+      t: "+33645463993",
+      s: [
+        { d: [2], a: "11:00", b: "13:00" },
+        { d: [3], a: "10:45", b: "12:45" },
+        { d: [3], a: "13:30", b: "16:30" },
+      ],
+    },
+
+    /* ── MINEURS ────────────────────────────────────────────────── */
+    {
+      i: 73,
+      p: "off",
+      c: "minor",
+      o: "FTDA",
+      u: "min",
+      l: ["Hebergement mineurs", "Shelter for minors", "إيواء القاصرين"],
+      d: [
+        "Hebergement pour mineurs uniquement, jusqu'a 5 nuits a Arras ou Saint-Martin-Boulogne. Contact WhatsApp.",
+        "Housing for minors only, up to 5 nights in Arras or Saint-Martin-Boulogne. Contact by WhatsApp.",
+        "إيواء للقاصرين seulement، حتى 5 nuits à Arras ou Saint-Martin-Boulogne. Contact per WhatsApp.",
+      ],
+      t: "+33761447929",
+      wa: 1,
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+    {
+      i: 74,
+      p: "sc",
+      c: "minor",
+      o: "ECPAT",
+      u: "min",
+      l: ["Protection des mineurs", "Child protection", "حماية القاصرين"],
+      d: [
+        "Protection des enfants et adolescents : activites, informations sur les droits, soutien individuel, acces a l'aide a l'enfance. Mercredi et vendredi apres-midi au Secours Catholique. Indisponible la semaine du 21 decembre.",
+        "Protection for children and adolescents: activities, rights information, individual support, access to child protection services. Wednesday and Friday afternoons at Secours Catholique. Not available the week of 21 December.",
+        "حماية الأطفال والمراهقين: أنشطة ومعلومات sur les droits et soutien individuel, accès à l'aide à l'enfance. Mercredi et vendredi après-midi au Secours Catholique. Non disponible la semaine du 21 décembre.",
+      ],
+      x: ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"],
+      s: [{ d: [3, 5], na: 1 }],
+    },
+    {
+      i: 75,
+      p: "off",
+      c: "minor",
+      o: "MSF",
+      u: "min",
+      l: ["MSF Day Center", "MSF Day Center", "مركز MSF النهاري"],
+      d: [
+        "Accueil de jour MSF reserve aux moins de 18 ans. Adultes non admis. Repos, activites, information et soutien. Pas de distribution de tentes, telephones, SIM ou vetements.",
+        "MSF day centre for under-18s only. Adults not admitted. Rest, activities, information and support. No tents, phones, SIM cards or clothes distributed.",
+        "مركز MSF النهاري مخصص لمن هم دون 18 عاما. لا يسمح للبالغين. راحة et activités, information et soutien. Pas de distribution de tentes, téléphones, cartes SIM ou vêtements.",
+      ],
+      t: "+33761338046",
+      s: [{ d: [1, 2, 3, 4, 5], na: 1 }],
+    },
+    {
+      i: 76,
+      p: "sc",
+      c: "minor",
+      o: "Kaleidoscope",
+      u: "min",
+      l: [
+        "Kaleidoscope (mercredi)",
+        "Kaleidoscope (Wednesday)",
+        "Kaleidoscope (الأربعاء)",
+      ],
+      d: [
+        "Activites et ateliers pour les moins de 18 ans : bois, musique, sport, design. Soutien et information.",
+        "Activities and workshops for under-18s: woodwork, music, sports, design. Support and information.",
+        "أنشطة وورشات لمن هم دون 18 عاما: خشب et musique, sport, design. Soutien et information.",
+      ],
+      s: [{ d: [3], a: "13:30", b: "16:30" }],
+    },
+    {
+      i: 77,
+      p: "et",
+      c: "minor",
+      o: "Kaleidoscope",
+      u: "min",
+      l: [
+        "Kaleidoscope (vendredi)",
+        "Kaleidoscope (Friday)",
+        "Kaleidoscope (الجمعة)",
+      ],
+      d: [
+        "Kaleidoscope avec CHIP aux English Toilets.",
+        "Kaleidoscope with CHIP at English Toilets.",
+        "Kaleidoscope avec CHIP aux English Toilets.",
+      ],
+      s: [{ d: [5], a: "11:00", b: "13:00" }],
+    },
+    {
+      i: 78,
+      p: "msfdc",
+      c: "minor",
+      o: "Kaleidoscope",
+      u: "min",
+      l: [
+        "Kaleidoscope (lundi)",
+        "Kaleidoscope (Monday)",
+        "Kaleidoscope (lundi)",
+      ],
+      d: [
+        "Kaleidoscope au MSF Day Center.",
+        "Kaleidoscope au MSF Day Center.",
+        "Kaleidoscope au MSF Day Center.",
+      ],
+      s: [{ d: [1], a: "14:30", b: "16:30" }],
+    },
+    {
+      i: 79,
+      p: "off",
+      c: "minor",
+      o: "Project Play",
+      u: "c",
+      l: ["Jeux pour enfants", "Play for children", "ألعاب للأطفال"],
+      d: [
+        "Sessions de jeu pour les enfants et leurs familles. Sur WhatsApp. Indisponible du 21 decembre au 3 janvier.",
+        "Play sessions for children and their families. On WhatsApp. Not available from 21 December to 3 January.",
+        "جلسات لعب للأطفال et leurs familles. Sur WhatsApp. Non disponible du 21 décembre au 3 janvier.",
+      ],
+      t: "+33745409765",
+      wa: 1,
+      s: [{ d: [1, 2, 3, 4, 5, 6, 7], na: 1 }],
+    },
+  ],
+  CL: [],
+  EM: [
+    { k: "e1", n: "112", t: "112" },
+    { k: "e2", n: "15", t: "15" },
+    { k: "e3", n: "115", t: "115" },
+    { k: "e4", n: "U56", t: "+33753918596" },
+    { k: "e5", n: "AP", t: "+33486517161" },
+    { k: "e6", n: "RWC", t: "+33671511815" },
+  ],
+};
+/* Libelles historiques : [fr, en, ar] */
+window.NAG_L = {
+  brk: ["Petit-dejeuner", "Breakfast", "فطور"],
+  meal: ["Repas", "Meal", "وجبة"],
+  hot: ["Repas chaud", "Hot meal", "وجبة ساخنة"],
+  wat: ["Point d'eau", "Water point", "نقطة ماء"],
+  tank: ["Conteneur d'eau", "Water container", "خزان ماء"],
+  shw: ["Bus douches", "Shower bus", "حافلة استحمام"],
+  chg: ["Recharge telephone", "Phone charging", "شحن الهاتف"],
+  chair: [
+    "Recharge, coiffure, boissons",
+    "Charging, haircut, drinks",
+    "شحن، حلاقة، مشروبات",
+  ],
+  clo: ["Vetements", "Clothes", "ملابس"],
+  tent: ["Tentes (WhatsApp)", "Tents (WhatsApp)", "خيام (واتساب)"],
+  med: ["Consultation medicale", "Medical consultation", "استشارة طبية"],
+  dent: ["Dentiste", "Dentist", "طبيب أسنان"],
+  aid: ["Premiers soins", "First aid", "إسعافات أولية"],
+  caes: ["Bus hebergement CAES", "CAES shelter bus", "حافلة إيواء CAES"],
+  night: ["Hebergement d'urgence", "Emergency shelter", "إيواء طارئ"],
+  law: [
+    "Conseil juridique & asile",
+    "Legal advice & asylum",
+    "استشارة قانونية ولجوء",
+  ],
+  asyl: [
+    "Demande d'asile (France)",
+    "Asylum claim (France)",
+    "طلب لجوء (فرنسا)",
+  ],
+  seiz: ["Recuperer ses affaires", "Retrieve belongings", "استرجاع الأغراض"],
+  rwc: [
+    "Soutien femmes & familles",
+    "Women & families support",
+    "دعم النساء والعائلات",
+  ],
+  teen: ["Jeunes 12-18 ans", "Youth 12-18", "الشباب 12-18"],
+  minor: [
+    "Accueil mineurs non accompagnes",
+    "Unaccompanied minors",
+    "مركز القاصرين",
+  ],
+};
+/* Notes historiques : [fr, en, ar] */
+window.NAG_N = {
+  blk: [
+    "Couvertures et hygiene sur demande.",
+    "Blankets and hygiene on request.",
+    "بطانيات ومستلزمات النظافة عند الطلب.",
+  ],
+  jer: [
+    "Apportez vos propres jerricanes.",
+    "Bring your own jerrycans.",
+    "أحضر أوعية الماء الخاصة بك.",
+  ],
+  bus: [
+    "Bus gratuit vers les douches. Savon et sous-vetements sur place.",
+    "Free bus to showers. Soap and underwear provided.",
+    "حافلة مجانية vers les douches. Savon et vêtements de dessous dans le lieu.",
+  ],
+  shw2: [
+    "Des 14h sur les sites La Vie Active. Au Secours Catholique avant 14h30.",
+    "From 14:00 at La Vie Active sites. At Secours Catholique before 14:30.",
+    "من الساعة 14 sur les sites La Vie Active. Au Secours Catholique avant 14h30.",
+  ],
+  c4c: [
+    "Ensembles de vetements par cycles. Pas de commande specifique.",
+    "Full clothing sets, in cycles. No specific requests.",
+    "مجموعات ملابس كاملة على دفعات. لا طلبات خاصة.",
+  ],
+  tent: [
+    "Message WhatsApp. Telephone lundi, mercredi, vendredi. Liste d'attente.",
+    "WhatsApp message. Phone Mon, Wed, Fri. Waiting list.",
+    "رسالة واتساب. الهاتف الاثنين والأربعاء والجمعة. liste d'attente.",
+  ],
+  pass: [
+    "Gratuit. Ni argent ni papiers necessaires.",
+    "Free. No money or documents needed.",
+    "مجاني. لا حاجة au'argent ou papiers.",
+  ],
+  dent: [
+    "10 patients par jour. Arrivez tot.",
+    "10 patients per day. Arrive early.",
+    "10 مرضى يومياً. احضر مبكراً.",
+  ],
+  caes: [
+    "Places tres limitees. Hors de Calais, jusqu'a 2 semaines. Depart Rue des Huttes.",
+    "Very limited places. Outside Calais, up to 2 weeks. Departs Rue des Huttes.",
+    "أماكن محدودة جداً. Hors de Calais, jusqu'à 2 semaines. départ de Rue des Huttes.",
+  ],
+  n115: [
+    "Appelez le 115 apres 14h. Gratuit, 24h/24.",
+    "Call 115 after 14:00. Free, 24/7.",
+    "اتصل بـ115 après 14:00. gratuit, 24/24.",
+  ],
+  cim: [
+    "Uniquement les 7 et 21 decembre.",
+    "Only 7 and 21 December.",
+    "فقط 7 et 21 décembre.",
+  ],
+  seiz: [
+    "Affaires saisies lors d'une expulsion : a recuperer le lendemain.",
+    "Belongings seized during eviction: collect next day.",
+    "استرجع أغراضك في lendemain le lendemain.",
+  ],
+  rwc: [
+    "WhatsApp lun-ven sauf mercredi, 9h30-18h.",
+    "WhatsApp Mon-Fri except Wed, 09:30-18:00.",
+    "واتساب الاثنين-الجمعة باستثناء الأربعاء، 9:30-18:00.",
+  ],
+  teen: [
+    "Aussi au MSF le lundi et English Toilets le vendredi 11h-13h.",
+    "Also MSF Monday and English Toilets Friday 11:00-13:00.",
+    "أيضا au MSF lundi et English Toilets vendredi 11:00-13:00.",
+  ],
+  minor: [
+    "Moins de 18 ans sans parents. Adultes non admis.",
+    "Under-18s without parents. No adults.",
+    "لمن هم دون 18 sans parents. لا يسمح للبالغين.",
+  ],
+};
+
+</script>
+<script>
+/* ===== ALERTES ===== */
+/* GUIDE CALAIS - ALERTES DU JOUR. Regenere par alerts-admin.html. */
+window.NAG_ALERTS={
+updated:"2026-12-03T18:30",
+items:[
+{id:"a1",sev:"stop",place:"hu",until:"2026-12-15",
+ t:{fr:"Distribution d'eau annulee aujourd'hui Rue des Huttes.",
+    en:"Water distribution cancelled today at Rue des Huttes.",
+    ar:"إلغاء توزيع الماء اليوم في Rue des Huttes."}},
+{id:"a2",sev:"info",scope:"all",until:"2026-12-10",
+ t:{fr:"Plan Grand Froid active : places d'hebergement supplementaires, appelez le 115.",
+    en:"Cold weather plan active: extra shelter places, call 115.",
+    ar:"خطة الطقس البارد مفعلة: أماكن إيواء إضافية، اتصل بـ115."}}
+]};
+
+</script>
+<script>
+/* ===== APPLICATION ===== */
+var LANGS = window.NAG_LANGS,
+  DATA = window.NAG_DATA,
+  L = window.NAG_L,
+  N = window.NAG_N;
+var T = {
+  fr: {
+    nm: "Fran\u00e7ais",
+    dir: "ltr",
+    bd: "Guide Calais",
+    open: "Ouvert maintenant",
+    soon: "Bient\u00f4t",
+    upc: "Prochainement",
+    myday: "Ma journ\u00e9e",
+    day: "Centres de jour",
+    toilet: "Toilettes",
+    travel: "Transport",
+    family: "Famille",
+    minor: "Mineurs",
+    matin: "Matin",
+    apresmidi: "Apr\u00e8s-midi",
+    soir: "Soir",
+    anytime: "\u00c0 tout moment",
+    anytimeSub: "Sans horaire fixe",
+    resources: "Ressources & contacts",
+    resourcesSub: "Aide \u00e0 distance et sites externes",
+    ext: "Site externe",
+    email: "Email",
+    site: "Site web",
+    desc: "\u00c0 savoir",
+    tags: "Services",
+    exceptions: "Fermetures exceptionnelles",
+    tba: "Horaires non pr\u00e9cis\u00e9s",
+    tbaShort: "horaire non pr\u00e9cis\u00e9",
+    children: "Enfants",
+    minorsLbl: "Mineurs",
+    noDay: "Rien de programm\u00e9 aujourd'hui.",
+    past: "pass\u00e9",
+    seePlaces: "Voir les lieux",
+    freeTag: "Gratuit",
+    noDocs: "Sans papiers",
+    chargeTag: "Recharge",
+    hair: "Coupe de cheveux",
+    tea: "Th\u00e9 / caf\u00e9",
+    english: "Cours d'anglais",
+    sewing: "Couture",
+    bike: "R\u00e9paration v\u00e9lo",
+    games: "Jeux",
+    need: "De quoi avez-vous besoin ?",
+    none: "Rien d'ouvert en ce moment.",
+    all: "Tous les services",
+    seeAll: "Tout voir",
+    food: "Nourriture",
+    water: "Eau",
+    shower: "Douches",
+    charge: "Recharge",
+    health: "Sant\u00e9",
+    cloth: "V\u00eatements",
+    sleep: "Dormir",
+    legal: "Droits & asile",
+    women: "Femmes & enfants",
+    isOpen: "Ouvert",
+    closes: "Ferme \u00e0",
+    inn: "Jusqu'au",
+    closed: "Ferm\u00e9",
+    next: "Prochain",
+    tdy: "auj.",
+    tmr: "demain",
+    mrn: "le matin",
+    route: "Itin\u00e9raire",
+    call: "Appeler",
+    wa: "WhatsApp",
+    show: "Montrer",
+    share: "Partager",
+    loc: "Me localiser",
+    back: "Retour",
+    men: "Hommes",
+    wmn: "Femmes / enfants",
+    evry: "Tout le monde",
+    wifi: "WiFi",
+    sched: "Horaires de la semaine",
+    dOnly: "Dates pr\u00e9cises",
+    sos: "URGENCE",
+    sosT: "Urgences",
+    e1: "Urgence / en mer",
+    e1s: "112 - anglais & fran\u00e7ais. Donnez votre position.",
+    e2: "Urgence m\u00e9dicale",
+    e2s: "15 - SAMU, gratuit, 24h/24.",
+    e3: "Dormir ce soir",
+    e3s: "115 - apr\u00e8s 14h. Places limit\u00e9es.",
+    e4: "Utopia 56 - 24h/24",
+    e4s: "H\u00e9bergement, v\u00eatements secs apr\u00e8s une travers\u00e9e.",
+    e5: "Alarm Phone - en mer",
+    e5s: "Si les garde-c\u00f4tes ne r\u00e9pondent pas.",
+    e6: "Refugee Women's Centre",
+    e6s: "Femmes & familles. Lun-ven sauf mercredi.",
+    gpsT: "Ma position GPS",
+    gpsB: "Obtenir ma position",
+    gpsS: "Envoyer par SMS",
+    gpsN: "Activez le GPS et placez-vous \u00e0 l'air libre.",
+    lang: "Choisir la langue",
+    old: "Guide de d\u00e9cembre 2026. Les horaires ont pu changer, v\u00e9rifiez sur place.",
+    on: "En ligne",
+    off: "Hors ligne",
+    copied: "Copi\u00e9",
+    gpsDenied: "Autorisez la localisation dans les r\u00e9glages.",
+    gpsTimeout: "La recherche a pris trop de temps.",
+    theme: "Changer de th\u00e8me",
+    places: "lieux",
+    far: "Bus gratuit",
+    free: "Tous les services sont gratuits. Pas besoin d'argent ni de papiers.",
+    hint: "Montrez cet \u00e9cran au b\u00e9n\u00e9vole.",
+    D: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+  },
+  en: {
+    nm: "English",
+    dir: "ltr",
+    bd: "Calais Guide",
+    open: "Open now",
+    soon: "Soon",
+    upc: "Coming up",
+    myday: "My day",
+    day: "Day centres",
+    toilet: "Toilets",
+    travel: "Transport",
+    family: "Family",
+    minor: "Minors",
+    matin: "Morning",
+    apresmidi: "Afternoon",
+    soir: "Evening",
+    anytime: "Anytime",
+    anytimeSub: "No fixed time",
+    resources: "Resources & contacts",
+    resourcesSub: "Remote help and external sites",
+    ext: "External site",
+    email: "Email",
+    site: "Website",
+    desc: "Good to know",
+    tags: "Services",
+    exceptions: "Exceptional closures",
+    tba: "Times not specified",
+    tbaShort: "time not specified",
+    children: "Children",
+    minorsLbl: "Minors",
+    noDay: "Nothing scheduled today.",
+    past: "past",
+    seePlaces: "See places",
+    freeTag: "Free",
+    noDocs: "No documents",
+    chargeTag: "Charging",
+    hair: "Haircut",
+    tea: "Tea / coffee",
+    english: "English class",
+    sewing: "Sewing",
+    bike: "Bike repair",
+    games: "Games",
+    need: "What do you need?",
+    none: "Nothing open right now.",
+    all: "All services",
+    seeAll: "See all",
+    food: "Food",
+    water: "Water",
+    shower: "Showers",
+    charge: "Charging",
+    health: "Health",
+    cloth: "Clothes",
+    sleep: "Sleep",
+    legal: "Rights & asylum",
+    women: "Women & children",
+    isOpen: "Open",
+    closes: "Closes at",
+    inn: "Until",
+    closed: "Closed",
+    next: "Next",
+    tdy: "today",
+    tmr: "tomorrow",
+    mrn: "morning",
+    route: "Directions",
+    call: "Call",
+    wa: "WhatsApp",
+    show: "Show",
+    share: "Share",
+    loc: "Locate me",
+    back: "Back",
+    men: "Men",
+    wmn: "Women / children",
+    evry: "Everyone",
+    wifi: "WiFi",
+    sched: "Weekly schedule",
+    dOnly: "Specific dates",
+    sos: "EMERGENCY",
+    sosT: "Emergencies",
+    e1: "Emergency / at sea",
+    e1s: "112 - English & French. Give your location.",
+    e2: "Medical emergency",
+    e2s: "15 - ambulance, free, 24/7.",
+    e3: "Sleep tonight",
+    e3s: "115 - after 14:00. Limited places.",
+    e4: "Utopia 56 - 24/7",
+    e4s: "Shelter, dry clothes after a crossing.",
+    e5: "Alarm Phone - at sea",
+    e5s: "If the coastguard does not answer.",
+    e6: "Refugee Women's Centre",
+    e6s: "Women & families. Mon-Fri except Wed.",
+    gpsT: "My GPS position",
+    gpsB: "Get my position",
+    gpsS: "Send by SMS",
+    gpsN: "Turn on GPS and move into the open.",
+    lang: "Choose language",
+    old: "December 2026 guide. Times may have changed, check on site.",
+    on: "Online",
+    off: "Offline",
+    copied: "Copied",
+    gpsDenied: "Allow location access in your settings.",
+    gpsTimeout: "Location took too long.",
+    theme: "Change theme",
+    places: "places",
+    far: "Free bus",
+    free: "All services are free. No money or documents needed.",
+    hint: "Show this screen to the volunteer.",
+    D: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  },
+  ar: {
+    nm: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+    dir: "rtl",
+    bd: "\u062f\u0644\u064a\u0644 \u0643\u0627\u0644\u064a\u0647",
+    open: "\u0645\u0641\u062a\u0648\u062d \u0627\u0644\u0622\u0646",
+    soon: "\u0642\u0631\u064a\u0628\u0627",
+    upc: "\u0642\u0627\u062f\u0645",
+    myday: "\u064a\u0648\u0645\u064a",
+    day: "\u0645\u0631\u0627\u0643\u0632 \u0646\u0647\u0627\u0631\u064a\u0629",
+    toilet: "\u0645\u0631\u0627\u062d\u064a\u0636",
+    travel: "\u0646\u0642\u0644",
+    family: "\u0639\u0627\u0626\u0644\u0629",
+    minor: "\u0627\u0644\u0642\u0627\u0635\u0631\u0648\u0646",
+    matin: "\u0627\u0644\u0635\u0628\u0627\u062d",
+    apresmidi: "\u0628\u0639\u062f \u0627\u0644\u0638\u0647\u0631",
+    soir: "\u0627\u0644\u0645\u0633\u0627\u0621",
+    anytime: "\u0641\u064a \u0623\u064a \u0648\u0642\u062a",
+    anytimeSub:
+      "\u0628\u062f\u0648\u0646 \u0648\u0642\u062a \u0645\u062d\u062f\u062f",
+    resources:
+      "\u0645\u0648\u0627\u0631\u062f \u0648\u062c\u0647\u0627\u062a \u0627\u062a\u0635\u0627\u0644",
+    resourcesSub:
+      "\u0645\u0633\u0627\u0639\u062f\u0629 \u0639\u0646 \u0628\u0639\u062f \u0648\u0645\u0648\u0627\u0642\u0639 \u062e\u0627\u0631\u062c\u064a\u0629",
+    ext: "\u0645\u0648\u0642\u0639 \u062e\u0627\u0631\u062c\u064a",
+    email:
+      "\u0628\u0631\u064a\u062f \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a",
+    site: "\u0645\u0648\u0642\u0639 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a",
+    desc: "\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0645\u0641\u064a\u062f\u0629",
+    tags: "\u062e\u062f\u0645\u0627\u062a",
+    exceptions:
+      "\u0625\u063a\u0644\u0627\u0642\u0627\u062a \u0627\u0633\u062a\u062b\u0646\u0627\u0626\u064a\u0629",
+    tba: "\u0627\u0644\u0623\u0648\u0642\u0627\u062a \u063a\u064a\u0631 \u0645\u062d\u062f\u062f\u0629",
+    tbaShort:
+      "\u0627\u0644\u0648\u0642\u062a \u063a\u064a\u0631 \u0645\u062d\u062f\u062f",
+    children: "\u0623\u0637\u0641\u0627\u0644",
+    minorsLbl: "\u0642\u0627\u0635\u0631\u0648\u0646",
+    noDay:
+      "\u0644\u0627 \u0634\u064a\u0621 \u0645\u0628\u0631\u0645\u062c \u0627\u0644\u064a\u0648\u0645.",
+    past: "\u0627\u0646\u062a\u0647\u0649",
+    seePlaces: "\u0639\u0631\u0636 \u0627\u0644\u0623\u0645\u0627\u0643\u0646",
+    freeTag: "\u0645\u062c\u0627\u0646\u064a",
+    noDocs: "\u0628\u062f\u0648\u0646 \u0623\u0648\u0631\u0627\u0642",
+    chargeTag: "\u0634\u062d\u0646",
+    hair: "\u062d\u0644\u0627\u0642\u0629",
+    tea: "\u0634\u0627\u064a / \u0642\u0647\u0648\u0629",
+    english: "\u062f\u0631\u0633 \u0625\u0646\u062c\u0644\u064a\u0632\u064a",
+    sewing: "\u062e\u064a\u0627\u0637\u0629",
+    bike: "\u0625\u0635\u0644\u0627\u062d \u062f\u0631\u0627\u062c\u0627\u062a",
+    games: "\u0623\u0644\u0639\u0627\u0628",
+    need: "\u0645\u0627\u0630\u0627 \u062a\u062d\u062a\u0627\u062c\u061f",
+    none: "\u0644\u0627 \u0634\u064a\u0621 \u0645\u0641\u062a\u0648\u062d \u0627\u0644\u0622\u0646.",
+    all: "\u0643\u0644 \u0627\u0644\u062e\u062f\u0645\u0627\u062a",
+    seeAll: "\u0639\u0631\u0636 \u0627\u0644\u0643\u0644",
+    food: "\u0637\u0639\u0627\u0645",
+    water: "\u0645\u0627\u0621",
+    shower: "\u062d\u0645\u0627\u0645\u0627\u062a",
+    charge: "\u0634\u062d\u0646",
+    health: "\u0635\u062d\u0629",
+    cloth: "\u0645\u0644\u0627\u0628\u0633",
+    sleep: "\u0645\u0628\u064a\u062a",
+    legal: "\u062d\u0642\u0648\u0642 \u0648\u0644\u062c\u0648\u0621",
+    women: "\u0646\u0633\u0627\u0621 \u0648\u0623\u0637\u0641\u0627\u0644",
+    isOpen: "\u0645\u0641\u062a\u0648\u062d",
+    closes: "\u064a\u063a\u0644\u0642 \u0641\u064a",
+    inn: "\u062d\u062a\u0649",
+    closed: "\u0645\u063a\u0644\u0642",
+    next: "\u0627\u0644\u0642\u0627\u062f\u0645",
+    tdy: "\u0627\u0644\u064a\u0648\u0645",
+    tmr: "\u063a\u062f\u0627",
+    mrn: "\u0627\u0644\u0635\u0628\u0627\u062d",
+    route: "\u0627\u0644\u0627\u062a\u062c\u0627\u0647\u0627\u062a",
+    call: "\u0627\u062a\u0635\u0627\u0644",
+    wa: "\u0648\u0627\u062a\u0633\u0627\u0628",
+    show: "\u0627\u0639\u0631\u0636",
+    share: "\u0645\u0634\u0627\u0631\u0643\u0629",
+    loc: "\u0645\u0648\u0642\u0639\u064a",
+    back: "\u0631\u062c\u0648\u0639",
+    men: "\u0631\u062c\u0627\u0644",
+    wmn: "\u0646\u0633\u0627\u0621 / \u0623\u0637\u0641\u0627\u0644",
+    evry: "\u0627\u0644\u062c\u0645\u064a\u0639",
+    wifi: "\u0648\u0627\u064a \u0641\u0627\u064a",
+    sched:
+      "\u062c\u062f\u0648\u0644 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+    dOnly:
+      "\u062a\u0648\u0627\u0631\u064a\u062e \u0645\u062d\u062f\u062f\u0629",
+    sos: "\u0637\u0648\u0627\u0631\u0626",
+    sosT: "\u0627\u0644\u0637\u0648\u0627\u0631\u0626",
+    e1: "\u0637\u0648\u0627\u0631\u0626 / \u0641\u064a \u0627\u0644\u0628\u062d\u0631",
+    e1s: "112 - \u0625\u0646\u062c\u0644\u064a\u0632\u064a \u0648\u0641\u0631\u0646\u0633\u064a. \u0623\u0639\u0637 \u0645\u0648\u0642\u0639\u0643.",
+    e2: "\u0637\u0648\u0627\u0631\u0626 \u0637\u0628\u064a\u0629",
+    e2s: "15 - \u0625\u0633\u0639\u0627\u0641\u060c \u0645\u062c\u0627\u0646\u064a.",
+    e3: "\u0645\u0628\u064a\u062a \u0627\u0644\u0644\u064a\u0644\u0629",
+    e3s: "115 - \u0628\u0639\u062f \u0627\u0644\u0633\u0627\u0639\u0629 14.",
+    e4: "\u064a\u0648\u062a\u0648\u0628\u064a\u0627 56",
+    e4s: "\u0625\u064a\u0648\u0627\u0621 \u0648\u0645\u0644\u0627\u0628\u0633 \u062c\u0627\u0641\u0629.",
+    e5: "Alarm Phone",
+    e5s: "\u0625\u0630\u0627 \u0644\u0645 \u064a\u0631\u062f \u062e\u0641\u0631 \u0627\u0644\u0633\u0648\u0627\u062d\u0644.",
+    e6: "\u0645\u0631\u0643\u0632 \u0646\u0633\u0627\u0621 \u0627\u0644\u0644\u0627\u062c\u0626\u064a\u0646",
+    e6s: "\u0646\u0633\u0627\u0621 \u0648\u0639\u0627\u0626\u0644\u0627\u062a.",
+    gpsT: "\u0645\u0648\u0642\u0639\u064a GPS",
+    gpsB: "\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u064a",
+    gpsS: "\u0623\u0631\u0633\u0644 \u0628\u0631\u0633\u0627\u0644\u0629",
+    gpsN: "\u0634\u063a\u0644 GPS \u0648\u0627\u062e\u0631\u062c \u0625\u0644\u0649 \u0627\u0644\u0639\u0631\u0627\u0621.",
+    lang: "\u0627\u062e\u062a\u0631 \u0627\u0644\u0644\u063a\u0629",
+    old: "\u062f\u0644\u064a\u0644 \u062f\u064a\u0633\u0645\u0628\u0631 2026. \u0642\u062f \u062a\u062a\u063a\u064a\u0631 \u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f\u060c \u062a\u062d\u0642\u0642 \u0641\u064a \u0627\u0644\u0645\u0643\u0627\u0646.",
+    on: "\u0645\u062a\u0635\u0644",
+    off: "\u063a\u064a\u0631 \u0645\u062a\u0635\u0644",
+    copied: "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e",
+    gpsDenied:
+      "\u0627\u0633\u0645\u062d \u0628\u0627\u0644\u0645\u0648\u0642\u0639 \u0641\u064a \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a.",
+    gpsTimeout:
+      "\u0627\u0633\u062a\u063a\u0631\u0642 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0642\u062a\u064b\u0627 \u0637\u0648\u064a\u0644\u0627\u064b.",
+    theme:
+      "\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0645\u0638\u0647\u0631",
+    places: "\u0623\u0645\u0627\u0643\u0646",
+    far: "\u062d\u0627\u0641\u0644\u0629 \u0645\u062c\u0627\u0646\u064a\u0629",
+    free: "\u0643\u0644 \u0627\u0644\u062e\u062f\u0645\u0627\u062a \u0645\u062c\u0627\u0646\u064a\u0629.",
+    hint: "\u0627\u0639\u0631\u0636 \u0647\u0630\u0647 \u0627\u0644\u0634\u0627\u0634\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u062a\u0637\u0648\u0639.",
+    D: [
+      "\u0625\u062b\u0646",
+      "\u062b\u0644\u0627",
+      "\u0623\u0631\u0628",
+      "\u062e\u0645\u064a",
+      "\u062c\u0645\u0639",
+      "\u0633\u0628\u062a",
+      "\u0623\u062d\u062f",
+    ],
+  },
+};
+var CAT = [
+  {
+    c: "food",
+    k: "#EA580C",
+    i: '<path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 8c0-1.3 1-1.7 1-2.8M12 8c0-1.3 1-1.7 1-2.8M16 8c0-1.3 1-1.7 1-2.8"/>',
+  },
+  {
+    c: "water",
+    k: "#2F7FE4",
+    i: '<path d="M12 3s-6 6.3-6 10.2a6 6 0 0 0 12 0C18 9.3 12 3 12 3Z"/>',
+  },
+  {
+    c: "shower",
+    k: "#0E9CB8",
+    i: '<path d="M12 2v5"/><path d="M5 14a7 7 0 0 1 14 0Z"/><path d="M8 18v1M12 18v3M16 18v1"/>',
+  },
+  {
+    c: "charge",
+    k: "#7C4DE0",
+    i: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M13 6 9 12h2.8l-.8 6 4-6h-2.8L13 6Z"/>',
+  },
+  { c: "health", k: "#0F9D58", i: '<path d="M3 12h4l2.5-6.5 5 13L17 12h4"/>' },
+  {
+    c: "cloth",
+    k: "#B45309",
+    i: '<path d="M8.5 3 4 5.2 2.5 9.5l3.5 1.3L7 9v12h10V9l1 1.8 3.5-1.3L20 5.2 15.5 3a3.5 3.5 0 0 1-7 0Z"/>',
+  },
+  {
+    c: "sleep",
+    k: "#4F55D6",
+    i: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+  },
+  {
+    c: "legal",
+    k: "#475569",
+    i: '<path d="M12 3v18"/><path d="M7 21h10"/><path d="M4 7h16"/><path d="M6 7 3 13a3 3 0 0 0 6 0Z"/><path d="M18 7l-3 6a3 3 0 0 0 6 0Z"/>',
+  },
+  {
+    c: "women",
+    k: "#D63C86",
+    i: '<circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="8" r="2"/><path d="M3 21v-3.5A4.5 4.5 0 0 1 7.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M17.5 14a3.5 3.5 0 0 1 3.5 3.5V20"/>',
+  },
+  {
+    c: "toilet",
+    k: "#0891B2",
+    i: '<rect x="5" y="3" width="14" height="5" rx="1.5"/><path d="M5 8h14v4a7 7 0 0 1-14 0Z"/><path d="M9 16v5"/><path d="M7 21h4"/>',
+  },
+  {
+    c: "day",
+    k: "#D97706",
+    i: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
+  },
+  {
+    c: "family",
+    k: "#C026D3",
+    i: '<circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="8" r="2"/><path d="M3 21v-4a5 5 0 0 1 10 0v4"/><path d="M14 21v-3a4 4 0 0 1 7 0v3"/>',
+  },
+  {
+    c: "minor",
+    k: "#E11D48",
+    i: '<circle cx="12" cy="7" r="3"/><path d="M8 21v-4a4 4 0 0 1 8 0v4"/><path d="M9 14l-2 3M15 14l2 3"/>',
+  },
+  {
+    c: "travel",
+    k: "#2563EB",
+    i: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 10h18"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  },
+];
+var SRC_DISPLAY = (DATA.src || "")
+  .replace(/\s*-\s*lc\.cx\/calais\s*/gi, "")
+  .trim();
+var IC = {
+  map: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  shr: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>',
+  gps: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg>',
+  x: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  bkL: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="15 18 9 12 15 6"/></svg>',
+  bkR: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="9 18 15 12 9 6"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg>',
+  info: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12" y2="8.1"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>',
+  web: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>',
+  list: '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>',
+};
+function sg(k, f) {
+  try {
+    var v = localStorage.getItem(k);
+    return v === null ? f : v;
+  } catch (e) {
+    return f;
+  }
+}
+function ss(k, v) {
+  try {
+    localStorage.setItem(k, v);
+  } catch (e) {}
+}
+function toast(msg) {
+  var el = document.createElement("div");
+  el.className = "toast";
+  el.setAttribute("role", "status");
+  el.setAttribute("aria-live", "polite");
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(function () {
+    el.remove();
+  }, 3600);
+}
+var lang = sg("cal_lang", "");
+if (!lang) {
+  var bl = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  lang = LANGS.indexOf(bl) >= 0 ? bl : "fr";
+}
+if (LANGS.indexOf(lang) < 0) lang = "fr";
+var theme = sg("cal_theme", "");
+if (theme !== "night" && theme !== "sun")
+  theme =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "sun"
+      : "night";
+var pos = null,
+  view = "home",
+  cat = null,
+  cur = null,
+  grpIds = [];
+function x(k) {
+  return T[lang] && typeof T[lang][k] !== "undefined"
+    ? T[lang][k]
+    : T.fr[k] || k;
+}
+function aud(u) {
+  return u === "m"
+    ? x("men")
+    : u === "w"
+      ? x("wmn")
+      : u === "c"
+        ? x("children")
+        : u === "min"
+          ? x("minorsLbl")
+          : x("evry");
+}
+function li(v) {
+  if (!v) return "";
+  return v[LANGS.indexOf(lang)] || v[0] || "";
+}
+function viL(v, c) {
+  if (!v) return "";
+  return v[LANGS.indexOf(c)] || v[0] || "";
+}
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+function pad(v) {
+  return v < 10 ? "0" + v : String(v);
+}
+function hm(v) {
+  var p = String(v).split(":");
+  return +p[0] * 60 + +p[1];
+}
+function fm(v) {
+  v = (v + 1440) % 1440;
+  return pad(Math.floor(v / 60)) + ":" + pad(v % 60);
+}
+function dur(v) {
+  if (v >= 60) {
+    var h = Math.floor(v / 60),
+      m = v % 60;
+    return h + " h" + (m ? " " + m : "");
+  }
+  return v + " min";
+}
+function fmtDates(a) {
+  var r = [];
+  for (var i = 0; i < a.length; i++)
+    r.push(a[i].slice(8, 10) + "/" + a[i].slice(5, 7));
+  return r.join(", ");
+}
+function nowM() {
+  var d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+}
+function dayN(d) {
+  d = d || new Date();
+  return ((d.getDay() + 6) % 7) + 1;
+}
+function iso(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function stale() {
+  return new Date(DATA.until + "T23:59:59").getTime() < Date.now();
+}
+function byId(id) {
+  for (var i = 0; i < DATA.S.length; i++)
+    if (+DATA.S[i].i === +id) return DATA.S[i];
+  return null;
+}
+function catMeta(c) {
+  for (var i = 0; i < CAT.length; i++) if (CAT[i].c === c) return CAT[i];
+  return null;
+}
+function catIcon(c) {
+  var m = catMeta(c);
+  if (!m) return "";
+  return (
+    '<span class="ci" style="background:' +
+    m.k +
+    ';background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(0,0,0,.14))"><svg viewBox="0 0 24 24">' +
+    m.i +
+    "</svg></span>"
+  );
+}
+function distM(a, b, c, d) {
+  var R = 6371000,
+    r = Math.PI / 180,
+    dla = (c - a) * r,
+    dlo = (d - b) * r,
+    s =
+      Math.sin(dla / 2) * Math.sin(dla / 2) +
+      Math.cos(a * r) * Math.cos(c * r) * Math.sin(dlo / 2) * Math.sin(dlo / 2);
+  return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+}
+function brng(a, b, c, d) {
+  var r = Math.PI / 180,
+    dl = (d - b) * r,
+    y = Math.sin(dl) * Math.cos(c * r),
+    z =
+      Math.cos(a * r) * Math.sin(c * r) -
+      Math.sin(a * r) * Math.cos(c * r) * Math.cos(dl);
+  return ((Math.atan2(y, z) * 180) / Math.PI + 360) % 360;
+}
+function arrow(v) {
+  return [
+    "\u2191",
+    "\u2197",
+    "\u2192",
+    "\u2198",
+    "\u2193",
+    "\u2199",
+    "\u2190",
+    "\u2196",
+  ][Math.round(v / 45) % 8];
+}
+function distL(v) {
+  return v < 950
+    ? Math.round(v / 10) * 10 + " m"
+    : (v / 1000).toFixed(1) + " km";
+}
+function sDist(s) {
+  var p = DATA.P[s.p];
+  if (!pos || !p || typeof p.la !== "number") return null;
+  return distM(pos.lat, pos.lng, p.la, p.lo);
+}
+function closed(s, ds) {
+  if (s.x && s.x.indexOf(ds) >= 0) return true;
+  for (var i = 0; i < DATA.CL.length; i++)
+    if (DATA.CL[i].p === s.p && DATA.CL[i].dt.indexOf(ds) >= 0) return true;
+  return false;
+}
+function slotsOn(s, d, ds) {
+  if (closed(s, ds)) return [];
+  var r = [],
+    a = s.s || [];
+  for (var i = 0; i < a.length; i++) {
+    var o = a[i];
+    if ((o.d && o.d.indexOf(d) >= 0) || (o.dt && o.dt.indexOf(ds) >= 0))
+      r.push(o);
+  }
+  r.sort(function (a, b) {
+    var av = a.na ? 99999 : a.ap ? 0 : hm(a.a);
+    var bv = b.na ? 99999 : b.ap ? 0 : hm(b.a);
+    return av - bv;
+  });
+  return r;
+}
+function nextSlot(s) {
+  var m = nowM();
+  for (var o = 0; o < 8; o++) {
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + o);
+    var a = slotsOn(s, dayN(d), iso(d));
+    for (var i = 0; i < a.length; i++) {
+      var sl = a[i];
+      if (sl.na) return { offset: o, label: x("tbaShort") };
+      if (sl.ap) {
+        if (o > 0 || m < 720) return { offset: o, label: x("mrn") };
+        continue;
+      }
+      if (o === 0 && hm(sl.a) <= m) continue;
+      return { offset: o, label: sl.a };
+    }
+  }
+  return null;
+}
+function status(s) {
+  var m = nowM(),
+    a = slotsOn(s, dayN(), iso());
+  if (a.length) {
+    var onlyNa = true;
+    for (var q = 0; q < a.length; q++)
+      if (!a[q].na) {
+        onlyNa = false;
+        break;
+      }
+    if (onlyNa) return { c: "bc", l: x("tba") };
+  }
+  for (var i = 0; i < a.length; i++) {
+    var sl = a[i];
+    if (sl.na) continue;
+    if (sl.ap) {
+      if (m < 720) return { c: "bo", l: x("isOpen") + " \u00b7 " + x("mrn") };
+      continue;
+    }
+    var st = hm(sl.a),
+      en = sl.b ? hm(sl.b) : st + 45;
+    if (m >= st && m <= en) {
+      if (en - m <= 30) return { c: "bs", l: x("closes") + " " + fm(en) };
+      return { c: "bo", l: x("isOpen") + " \u2192 " + fm(en) };
+    }
+    if (m < st && st - m <= 180)
+      return { c: "bs", l: x("inn") + " " + dur(st - m) + " \u00b7 " + sl.a };
+  }
+  var n = nextSlot(s);
+  if (!n) return { c: "bc", l: x("closed") };
+  var w =
+    n.offset === 0
+      ? x("tdy")
+      : n.offset === 1
+        ? x("tmr")
+        : x("D")[(dayN() - 1 + n.offset) % 7];
+  return { c: "bc", l: x("next") + " \u00b7 " + w + " " + n.label };
+}
+function sortD(a, b) {
+  var f = sDist(a),
+    s = sDist(b);
+  return (f === null ? 9e9 : f) - (s === null ? 9e9 : s);
+}
+function subline(p, s) {
+  var a = [];
+  if (p && p.n) a.push(p.n);
+  if (p && p.ad) a.push(p.ad);
+  if (s.o) {
+    var seen = false;
+    for (var i = 0; i < a.length; i++)
+      if (a[i].toLowerCase().indexOf(s.o.toLowerCase()) >= 0) seen = true;
+    if (!seen) a.push(s.o);
+  }
+  return a.join(" \u00b7 ");
+}
+function card(s, withDesc) {
+  var p = DATA.P[s.p],
+    st = status(s),
+    d = sDist(s),
+    m = "";
+  if (d !== null) {
+    m +=
+      '<span class="ch d">' +
+      esc(distL(d)) +
+      " " +
+      arrow(brng(pos.lat, pos.lng, p.la, p.lo)) +
+      "</span>";
+    if (p.far) m += '<span class="ch">' + esc(x("far")) + "</span>";
+  }
+  if (s.u) m += '<span class="ch">' + esc(aud(s.u)) + "</span>";
+  if (s.w) m += '<span class="ch">' + esc(x("wifi")) + "</span>";
+  return (
+    '<button class="c svc" data-act="det" data-id="' +
+    s.i +
+    '">' +
+    (cat ? "" : catIcon(s.c)) +
+    '<div class="cb"><span class="bg ' +
+    st.c +
+    '">' +
+    esc(st.l) +
+    '</span><div class="ti">' +
+    esc(li(s.l)) +
+    '</div><div class="su">' +
+    esc(subline(p, s)) +
+    "</div>" +
+    (withDesc && li(s.d) ? '<div class="gd">' + esc(li(s.d)) + "</div>" : "") +
+    (m ? '<div class="mt">' + m + "</div>" : "") +
+    "</div></button>"
+  );
+}
+function quick(s) {
+  var p = DATA.P[s.p],
+    meta = s.p === "off" ? s.o : subline(p, s);
+  return (
+    '<button class="q" data-act="det" data-id="' +
+    s.i +
+    '">' +
+    catIcon(s.c) +
+    '<span class="qb"><b>' +
+    esc(li(s.l)) +
+    "</b><s>" +
+    esc(meta) +
+    "</s></span>" +
+    (s.url ? '<span class="qx">' + esc(x("ext")) + "</span>" : "") +
+    "</button>"
+  );
+}
+function quickGroup(arr) {
+  var s = arr[0],
+    ids = [];
+  for (var i = 0; i < arr.length; i++) ids.push(arr[i].i);
+  return (
+    '<button class="q" data-act="grp" data-id="' +
+    ids.join(",") +
+    '">' +
+    catIcon(s.c) +
+    '<span class="qb"><b>' +
+    esc(li(s.l)) +
+    "</b><s>" +
+    arr.length +
+    " " +
+    esc(x("places")) +
+    "</s></span></button>"
+  );
+}
+function quickList(arr) {
+  var order = [],
+    map = {},
+    out = "",
+    i,
+    k;
+  for (i = 0; i < arr.length; i++) {
+    k = arr[i].grp || "i" + arr[i].i;
+    if (!map[k]) {
+      map[k] = [];
+      order.push(k);
+    }
+    map[k].push(arr[i]);
+  }
+  for (i = 0; i < order.length; i++) {
+    var g = map[order[i]];
+    out += g.length > 1 ? quickGroup(g) : quick(g[0]);
+  }
+  return out;
+}
+function home() {
+  var h = "";
+  if (stale())
+    h +=
+      '<div class="ban wn">' +
+      IC.warn +
+      "<span>" +
+      esc(x("old")) +
+      "</span></div>";
+  h += '<h1 class="s">' + esc(x("need")) + '</h1><div class="tiles">';
+  for (var i = 0; i < CAT.length; i++) {
+    var ca = CAT[i];
+    h +=
+      '<button class="tile" data-act="cat" data-id="' +
+      ca.c +
+      '"><span class="ic" style="background:' +
+      ca.k +
+      ';background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(0,0,0,.14))"><svg viewBox="0 0 24 24">' +
+      ca.i +
+      "</svg></span><b>" +
+      esc(x(ca.c)) +
+      "</b></button>";
+  }
+  h += "</div>";
+  var open = [],
+    soon = [];
+  for (i = 0; i < DATA.S.length; i++) {
+    var c = status(DATA.S[i]).c;
+    if (c === "bo") open.push(DATA.S[i]);
+    else if (c === "bs") soon.push(DATA.S[i]);
+  }
+  if (pos) {
+    open.sort(sortD);
+    soon.sort(sortD);
+  }
+  if (open.length) {
+    h += '<h2 class="s">' + esc(x("open")) + " \u00b7 " + open.length + "</h2>";
+    for (i = 0; i < Math.min(open.length, 4); i++) h += card(open[i]);
+  }
+  if (soon.length) {
+    h += '<h2 class="s">' + esc(x("soon")) + "</h2>";
+    for (i = 0; i < Math.min(soon.length, 3); i++) h += card(soon[i]);
+  }
+  if (!open.length && !soon.length)
+    h +=
+      '<div class="ban nf">' +
+      IC.info +
+      "<span>" +
+      esc(x("none")) +
+      "</span></div>";
+  h += '<h2 class="s">' + esc(x("myday")) + "</h2>";
+  var moments = [
+      { k: "matin", t: x("matin") },
+      { k: "apresmidi", t: x("apresmidi") },
+      { k: "soir", t: x("soir") },
+    ],
+    groups = { matin: [], apresmidi: [], soir: [] },
+    seen = {},
+    cm = nowM();
+  for (i = 0; i < DATA.S.length; i++) {
+    var s = DATA.S[i],
+      ts = slotsOn(s, dayN(), iso());
+    for (var j = 0; j < ts.length; j++) {
+      var sl = ts[j];
+      if (sl.na || (sl.a === "00:00" && sl.b === "23:59")) continue;
+      var mk = sl.ap
+          ? "matin"
+          : hm(sl.a) < 720
+            ? "matin"
+            : hm(sl.a) < 1080
+              ? "apresmidi"
+              : "soir",
+        tl = sl.ap ? "" : sl.b ? sl.a + "\u2013" + sl.b : sl.a,
+        gk = li(s.l) + "|" + mk + "|" + tl;
+      if (seen[gk]) {
+        seen[gk].ids.push(s.i);
+        continue;
+      }
+      seen[gk] = {
+        ids: [s.i],
+        s: s,
+        tl: tl,
+        start: sl.ap ? -1 : hm(sl.a),
+        end: sl.ap ? 720 : sl.b ? hm(sl.b) : hm(sl.a) + 45,
+      };
+      groups[mk].push(seen[gk]);
+    }
+  }
+  var hasDay = false;
+  for (i = 0; i < moments.length; i++) {
+    var arr = groups[moments[i].k];
+    if (!arr.length) continue;
+    hasDay = true;
+    arr.sort(function (a, b) {
+      return a.start - b.start || li(a.s.l).localeCompare(li(b.s.l));
+    });
+    h +=
+      '<div class="day-g"><div class="day-h">' +
+      esc(moments[i].t) +
+      '</div><div class="day-l">';
+    for (j = 0; j < arr.length; j++) {
+      var g = arr[j],
+        gs = g.s,
+        gp = DATA.P[gs.p],
+        gpa = g.end < cm,
+        meta = [];
+      if (g.tl) meta.push(g.tl);
+      meta.push(
+        g.ids.length > 1 ? g.ids.length + " " + x("places") : gp ? gp.n : "",
+      );
+      if (gpa) meta.push(x("past"));
+      h +=
+        '<button class="day-i' +
+        (gpa ? " pa" : "") +
+        '" data-act="' +
+        (g.ids.length > 1 ? "grp" : "det") +
+        '" data-id="' +
+        (g.ids.length > 1 ? g.ids.join(",") : gs.i) +
+        '"><span class="day-n">' +
+        esc(li(gs.l)) +
+        '</span><span class="day-m">' +
+        esc(meta.join(" \u00b7 ")) +
+        "</span></button>";
+    }
+    h += "</div></div>";
+  }
+  if (!hasDay)
+    h +=
+      '<div class="ban nf">' +
+      IC.info +
+      "<span>" +
+      esc(x("noDay")) +
+      "</span></div>";
+  var anytime = [],
+    remote = [];
+  for (i = 0; i < DATA.S.length; i++) {
+    var s3 = DATA.S[i],
+      sl3 = s3.s || [],
+      allNa = sl3.length > 0,
+      has247 = false;
+    for (j = 0; j < sl3.length; j++) {
+      if (!sl3[j].na) allNa = false;
+      if (sl3[j].a === "00:00" && sl3[j].b === "23:59") has247 = true;
+    }
+    if (!allNa && !has247) continue;
+    if (s3.p === "off" || s3.res) {
+      if (s3.c !== "minor") remote.push(s3);
+    } else anytime.push(s3);
+  }
+  if (pos) anytime.sort(sortD);
+  if (anytime.length) {
+    h +=
+      '<h2 class="s">' +
+      esc(x("anytime")) +
+      '<small class="ss">' +
+      esc(x("anytimeSub")) +
+      '</small></h2><div class="quick">';
+    h += quickList(anytime);
+    h += "</div>";
+  }
+  if (remote.length) {
+    h +=
+      '<h2 class="s">' +
+      esc(x("resources")) +
+      '<small class="ss">' +
+      esc(x("resourcesSub")) +
+      '</small></h2><div class="quick">';
+    h += quickList(remote);
+    h += "</div>";
+  }
+  h +=
+    '<div style="margin-top:14px"><button class="a f" data-act="cat">' +
+    IC.list +
+    esc(x("seeAll")) +
+    "</button></div>";
+  h +=
+    '<div class="fr">' +
+    esc(x("free")) +
+    '</div><div class="src">' +
+    esc(SRC_DISPLAY) +
+    "</div>";
+  document.getElementById("app").innerHTML = h;
+}
+function list() {
+  var res = [];
+  for (var i = 0; i < DATA.S.length; i++)
+    if (!cat || DATA.S[i].c === cat) res.push(DATA.S[i]);
+  if (pos) res.sort(sortD);
+  else
+    res.sort(function (a, b) {
+      var o = { bo: 0, bs: 1, bc: 2 };
+      return o[status(a).c] - o[status(b).c];
+    });
+  var cm = catMeta(cat),
+    h =
+      '<button class="bk" data-act="home">' +
+      bk() +
+      esc(x("back")) +
+      '</button><div class="ph">' +
+      (cm ? catIcon(cat) : "") +
+      "<div><h1>" +
+      esc(cat ? x(cat) : x("all")) +
+      '</h1><div class="cnt">' +
+      res.length +
+      " " +
+      esc(x("places")) +
+      "</div></div></div>";
+  if (!pos)
+    h +=
+      '<button class="a f" data-act="loc" style="margin-bottom:12px">' +
+      IC.gps +
+      esc(x("loc")) +
+      "</button>";
+  for (i = 0; i < res.length; i++) h += card(res[i]);
+  h += '<div class="src">' + esc(SRC_DISPLAY) + "</div>";
+  document.getElementById("app").innerHTML = h;
+}
+function detail() {
+  var s = byId(cur);
+  if (!s) {
+    view = "home";
+    render();
+    return;
+  }
+  var p = DATA.P[s.p],
+    st = status(s),
+    d = sDist(s);
+  var h =
+    '<button class="bk" data-act="' +
+    (cat ? "cat" : "home") +
+    '" data-id="' +
+    (cat || "") +
+    '">' +
+    bk() +
+    esc(x("back")) +
+    '</button><div class="c svc det">' +
+    catIcon(s.c) +
+    '<div class="cb"><span class="bg ' +
+    st.c +
+    '">' +
+    esc(st.l) +
+    '</span><div class="ti" style="font-size:20px">' +
+    esc(li(s.l)) +
+    '</div><div class="su" style="font-size:15px">' +
+    esc(subline(p, s)) +
+    "</div>";
+  if (d !== null)
+    h +=
+      '<div class="mt"><span class="ch d">' +
+      esc(distL(d)) +
+      " " +
+      arrow(brng(pos.lat, pos.lng, p.la, p.lo)) +
+      "</span>" +
+      (p.far ? '<span class="ch">' + esc(x("far")) + "</span>" : "") +
+      "</div>";
+  h +=
+    '<div class="mt"><span class="ch">' +
+    esc(aud(s.u)) +
+    "</span>" +
+    (s.w ? '<span class="ch">' + esc(x("wifi")) + "</span>" : "") +
+    "</div></div></div>";
+  var ds = li(s.d);
+  if (ds)
+    h +=
+      '<div class="desc"><h2 class="s">' +
+      esc(x("desc")) +
+      "</h2><p>" +
+      esc(ds) +
+      "</p></div>";
+  if (s.g && s.g.length) {
+    h += '<div class="chips">';
+    for (var gi = 0; gi < s.g.length; gi++) {
+      var gt = s.g[gi];
+      h +=
+        '<span class="chip">' +
+        esc(x(gt === "free" ? "freeTag" : gt)) +
+        "</span>";
+    }
+    h += "</div>";
+  }
+  if (s.x && s.x.length)
+    h +=
+      '<div class="ex">' +
+      IC.warn +
+      "<span><b>" +
+      esc(x("exceptions")) +
+      "</b> " +
+      esc(fmtDates(s.x)) +
+      "</span></div>";
+  var sl = s.s || [],
+    sh = "",
+    naSlots = false;
+  for (var ni = 0; ni < sl.length; ni++) if (sl[ni].na) naSlots = true;
+  if (sl.length) {
+    sh += '<h2 class="s">' + esc(x("sched")) + "</h2>";
+    var bd = {},
+      dated = [];
+    for (var i = 0; i < sl.length; i++) {
+      var o = sl[i];
+      if (o.na) continue;
+      if (o.dt) {
+        dated.push(o);
+        continue;
+      }
+      if (!o.d) continue;
+      for (var j = 0; j < o.d.length; j++) {
+        if (!bd[o.d[j]]) bd[o.d[j]] = [];
+        bd[o.d[j]].push(o);
+      }
+    }
+    if (naSlots)
+      sh +=
+        '<div class="sr"><span class="dy">' +
+        esc(x("anytime")) +
+        '</span><span class="hr">' +
+        esc(x("anytimeSub")) +
+        "</span></div>";
+    var grp = [];
+    for (var dn = 1; dn <= 7; dn++) {
+      if (!bd[dn]) continue;
+      var tm = [];
+      for (j = 0; j < bd[dn].length; j++) {
+        var o2 = bd[dn][j];
+        tm.push(o2.ap ? x("mrn") : o2.a + (o2.b ? "-" + o2.b : ""));
+      }
+      var gl = tm.join(" / "),
+        lg = grp[grp.length - 1];
+      if (lg && lg.lbl === gl && lg.to === dn - 1) {
+        lg.to = dn;
+        if (dn === dayN()) lg.today = true;
+      } else grp.push({ from: dn, to: dn, lbl: gl, today: dn === dayN() });
+    }
+    for (var g2i = 0; g2i < grp.length; g2i++) {
+      var g2 = grp[g2i],
+        gn = x("D")[g2.from - 1];
+      if (g2.to > g2.from) gn += " \u2013 " + x("D")[g2.to - 1];
+      sh +=
+        '<div class="sr' +
+        (g2.today ? " t" : "") +
+        '"><span class="dy">' +
+        esc(gn) +
+        '</span><span class="hr">' +
+        esc(g2.lbl) +
+        "</span></div>";
+    }
+    if (dated.length) {
+      var dl = [];
+      for (i = 0; i < dated.length; i++)
+        for (j = 0; j < dated[i].dt.length; j++)
+          dl.push(
+            dated[i].dt[j].slice(8, 10) +
+              "/" +
+              dated[i].dt[j].slice(5, 7) +
+              " " +
+              dated[i].a,
+          );
+      sh +=
+        '<div class="sr"><span class="dy" style="color:var(--acc)">' +
+        esc(x("dOnly")) +
+        '</span><span class="hr">' +
+        esc(dl.join(" \u00b7 ")) +
+        "</span></div>";
+    }
+  }
+  var note =
+    s.n && N[s.n] ? '<div class="nb">' + esc(li(N[s.n])) + "</div>" : "";
+  var ah = '<div class="acts">';
+  if (p && typeof p.la === "number")
+    ah +=
+      '<a class="a p" href="geo:' +
+      p.la +
+      "," +
+      p.lo +
+      "?q=" +
+      p.la +
+      "," +
+      p.lo +
+      "(" +
+      encodeURIComponent(p.n) +
+      ')">' +
+      IC.map +
+      esc(x("route")) +
+      "</a>";
+  if (s.t)
+    ah +=
+      '<a class="a" href="tel:' +
+      esc(s.t) +
+      '">' +
+      IC.tel +
+      esc(x("call")) +
+      "</a>";
+  if (s.t && (s.wa || s.t.charAt(0) === "+"))
+    ah +=
+      '<a class="a" target="_blank" rel="noopener" href="https://wa.me/' +
+      s.t.replace(/\D/g, "") +
+      '">' +
+      IC.wa +
+      esc(x("wa")) +
+      "</a>";
+  if (s.em)
+    ah +=
+      '<a class="a" href="mailto:' +
+      esc(s.em) +
+      '">' +
+      IC.mail +
+      esc(x("email")) +
+      "</a>";
+  if (s.url)
+    ah +=
+      '<a class="a" target="_blank" rel="noopener" href="' +
+      esc(s.url) +
+      '">' +
+      IC.web +
+      esc(x("site")) +
+      "</a>";
+  ah +=
+    '<button class="a f" data-act="mon" data-id="' +
+    s.i +
+    '">' +
+    IC.eye +
+    esc(x("show")) +
+    '</button><button class="a f" data-act="share" data-id="' +
+    s.i +
+    '">' +
+    IC.shr +
+    esc(x("share")) +
+    "</button>";
+  if (!pos)
+    ah +=
+      '<button class="a f" data-act="loc">' +
+      IC.gps +
+      esc(x("loc")) +
+      "</button>";
+  ah += "</div>";
+  h += ah + sh + note + '<div class="src">' + esc(SRC_DISPLAY) + "</div>";
+  document.getElementById("app").innerHTML = h;
+}
+function statusIn(s, c) {
+  var o = lang;
+  lang = c;
+  var l = status(s).l;
+  lang = o;
+  return l;
+}
+function bilingual(id) {
+  var s = byId(id);
+  if (!s) return;
+  var p = DATA.P[s.p],
+    st = status(s),
+    col =
+      st.c === "bo"
+        ? "var(--open)"
+        : st.c === "bs"
+          ? "var(--soon)"
+          : "var(--clo)";
+  function pan(c, label) {
+    var d = s.d ? '<div class="nb">' + esc(viL(s.d, c)) + "</div>" : "";
+    var n =
+      s.n && N[s.n] ? '<div class="nb">' + esc(viL(N[s.n], c)) + "</div>" : "";
+    return (
+      '<div class="mc"' +
+      (T[c] && T[c].dir === "rtl" ? ' dir="rtl"' : "") +
+      '><div class="ml">' +
+      esc(label) +
+      '</div><div class="mt2">' +
+      esc(viL(s.l, c)) +
+      '</div><div class="mp">' +
+      esc(p ? p.n : "") +
+      '</div><div class="mh" style="color:' +
+      col +
+      '">' +
+      esc(statusIn(s, c)) +
+      "</div>" +
+      d +
+      n +
+      "</div>"
+    );
+  }
+  var o = document.createElement("div"),
+    second = lang === "fr" ? "en" : lang;
+  o.className = "ov";
+  o.innerHTML =
+    '<div class="ovt" style="background:var(--acc)"><button class="ib" data-act="close">' +
+    IC.x +
+    "</button><b>" +
+    esc(x("show")) +
+    '</b></div><div class="mw">' +
+    pan("fr", "Fran\u00e7ais") +
+    pan(second, T[second].nm) +
+    '</div><p style="text-align:center;color:var(--mut);font-size:13px;padding:12px 14px">' +
+    esc(x("hint")) +
+    "</p>";
+  document.getElementById("ovr").innerHTML = "";
+  document.getElementById("ovr").appendChild(o);
+}
+function emergency() {
+  var o = document.createElement("div");
+  o.className = "ov";
+  var h =
+    '<div class="ovt" style="background:var(--sos)"><button class="ib" data-act="close">' +
+    IC.x +
+    "</button><b>" +
+    esc(x("sosT")) +
+    '</b></div><div style="padding:14px">';
+  for (var i = 0; i < DATA.EM.length; i++) {
+    var e = DATA.EM[i];
+    h +=
+      '<a href="tel:' +
+      esc(e.t) +
+      '" class="eb"><div class="n">' +
+      esc(e.n) +
+      '</div><div><div class="l">' +
+      esc(x(e.k)) +
+      '</div><div class="g">' +
+      esc(x(e.k + "s")) +
+      "</div></div></a>";
+  }
+  h +=
+    '<div class="gps"><div style="font-weight:800;font-size:15px">' +
+    esc(x("gpsT")) +
+    '</div><div class="co" id="coD">' +
+    (pos
+      ? esc(pos.lat.toFixed(5) + " , " + pos.lng.toFixed(5))
+      : esc(x("gpsN"))) +
+    '</div><div class="acts" style="margin-top:10px"><button class="a p" data-act="gpsos">' +
+    IC.gps +
+    esc(x("gpsB")) +
+    '</button><button class="a" id="smsB" data-act="gpssms"' +
+    (pos ? "" : " disabled") +
+    ">" +
+    esc(x("gpsS")) +
+    "</button></div></div></div>";
+  o.innerHTML = h;
+  document.getElementById("ovr").innerHTML = "";
+  document.getElementById("ovr").appendChild(o);
+}
+function geoErr(e) {
+  var m = x("gpsN");
+  if (e && e.code === 1) m += " " + x("gpsDenied");
+  else if (e && e.code === 3) m += " " + x("gpsTimeout");
+  toast(m);
+}
+function locate(cb) {
+  if (!navigator.geolocation) {
+    toast(x("gpsN"));
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    function (r) {
+      pos = { lat: r.coords.latitude, lng: r.coords.longitude };
+      if (typeof cb === "function") cb();
+      else render();
+    },
+    geoErr,
+    { timeout: 30000, maximumAge: 120000, enableHighAccuracy: true },
+  );
+}
+function locEm() {
+  locate(function () {
+    var d = document.getElementById("coD"),
+      b = document.getElementById("smsB");
+    if (d) d.textContent = pos.lat.toFixed(5) + " , " + pos.lng.toFixed(5);
+    if (b) b.disabled = false;
+  });
+}
+function sms() {
+  if (!pos) {
+    locEm();
+    return;
+  }
+  window.location.href =
+    "sms:?body=" +
+    encodeURIComponent(
+      "Position GPS: " +
+        pos.lat.toFixed(6) +
+        ", " +
+        pos.lng.toFixed(6) +
+        "\nhttps://maps.google.com/?q=" +
+        pos.lat +
+        "," +
+        pos.lng,
+    );
+}
+function share(id) {
+  var s = byId(id);
+  if (!s) return;
+  var p = DATA.P[s.p],
+    st = status(s),
+    t = li(s.l) + "\n" + (p ? p.n : "") + " \u00b7 " + s.o + "\n" + st.l;
+  if (p && typeof p.la === "number")
+    t += "\nhttps://maps.google.com/?q=" + p.la + "," + p.lo;
+  t += "\n\n" + DATA.src;
+  if (navigator.share)
+    navigator.share({ title: x("bd"), text: t }).catch(function () {});
+  else if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard
+      .writeText(t)
+      .then(function () {
+        toast(x("copied"));
+      })
+      .catch(function () {
+        cpy(t);
+      });
+  else cpy(t);
+}
+function cpy(t) {
+  var a = document.createElement("textarea");
+  a.value = t;
+  a.style.position = "fixed";
+  a.style.opacity = "0";
+  document.body.appendChild(a);
+  a.select();
+  try {
+    document.execCommand("copy");
+    toast(x("copied"));
+  } catch (e) {
+    prompt(lang === "en" ? "Copy this:" : "Copiez ceci:", t);
+  }
+  document.body.removeChild(a);
+}
+function langs() {
+  var sh = document.createElement("div");
+  sh.className = "sh";
+  var h =
+    '<div class="in"><h3 style="margin:4px 0 16px;font-weight:800">' +
+    esc(x("lang")) +
+    '</h3><div class="lg">';
+  for (var i = 0; i < LANGS.length; i++) {
+    var l = LANGS[i];
+    h +=
+      '<button class="lo' +
+      (l === lang ? " on" : "") +
+      '" data-act="setlang" data-id="' +
+      l +
+      '">' +
+      esc(T[l].nm) +
+      "</button>";
+  }
+  h += "</div></div>";
+  sh.innerHTML = h;
+  sh.addEventListener("click", function (e) {
+    if (e.target === sh) sh.remove();
+  });
+  document.getElementById("shr").innerHTML = "";
+  document.getElementById("shr").appendChild(sh);
+}
+function bk() {
+  return T[lang].dir === "rtl" ? IC.bkR : IC.bkL;
+}
+function setDir() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = T[lang].dir;
+  document.documentElement.setAttribute("data-theme", theme);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", theme === "sun" ? "#f8fafc" : "#000000");
+}
+function hdr() {
+  var bt = document.getElementById("bdTxt");
+  if (bt) bt.textContent = x("bd");
+  document.getElementById("sosT").textContent = x("sos");
+  var on = navigator.onLine,
+    pl = document.getElementById("np");
+  pl.className = "pil" + (on ? " on" : "");
+  document.getElementById("npT").textContent = on ? x("on") : x("off");
+  pl.setAttribute("aria-label", on ? x("on") : x("off"));
+  var tb = document.querySelector('[data-act="theme"]');
+  if (tb) {
+    tb.setAttribute("aria-label", x("theme"));
+    tb.setAttribute("title", x("theme"));
+  }
+  var lb = document.querySelector('[data-act="lang"]');
+  if (lb) {
+    lb.setAttribute("aria-label", x("lang"));
+    lb.setAttribute("title", x("lang"));
+  }
+  document.getElementById("thI").innerHTML =
+    theme === "night"
+      ? '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>'
+      : '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+}
+function groupView() {
+  var arr = [];
+  for (var i = 0; i < grpIds.length; i++) {
+    var s = byId(grpIds[i]);
+    if (s) arr.push(s);
+  }
+  if (!arr.length) {
+    view = "home";
+    render();
+    return;
+  }
+  if (pos) arr.sort(sortD);
+  var first = arr[0],
+    h =
+      '<button class="bk" data-act="home">' +
+      bk() +
+      esc(x("back")) +
+      '</button><div class="ph">' +
+      catIcon(first.c) +
+      "<div><h1>" +
+      esc(li(first.l)) +
+      '</h1><div class="cnt">' +
+      arr.length +
+      " " +
+      esc(x("places")) +
+      "</div></div></div>";
+  for (i = 0; i < arr.length; i++) h += card(arr[i], true);
+  h += '<div class="src">' + esc(SRC_DISPLAY) + "</div>";
+  document.getElementById("app").innerHTML = h;
+}
+function render() {
+  setDir();
+  hdr();
+  if (view === "home") home();
+  else if (view === "cat") list();
+  else if (view === "det") detail();
+  else if (view === "grp") groupView();
+  else {
+    view = "home";
+    home();
+  }
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", function (e) {
+  var el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!el) return;
+  e.preventDefault();
+  var act = el.getAttribute("data-act"),
+    id = el.getAttribute("data-id");
+  if (act === "home") {
+    view = "home";
+    cat = null;
+    render();
+  } else if (act === "cat") {
+    view = "cat";
+    cat = id || null;
+    render();
+  } else if (act === "det") {
+    view = "det";
+    cur = +id;
+    render();
+  } else if (act === "grp") {
+    view = "grp";
+    grpIds = String(id).split(",").map(Number);
+    render();
+  } else if (act === "sos") {
+    emergency();
+  } else if (act === "lang") {
+    langs();
+  } else if (act === "setlang") {
+    if (LANGS.indexOf(id) >= 0) {
+      lang = id;
+      ss("cal_lang", lang);
+      document.getElementById("shr").innerHTML = "";
+      render();
+    }
+  } else if (act === "theme") {
+    theme = theme === "night" ? "sun" : "night";
+    ss("cal_theme", theme);
+    render();
+  } else if (act === "close") {
+    var l = el.closest(".ov,.sh");
+    if (l) l.remove();
+  } else if (act === "loc") {
+    locate();
+  } else if (act === "gpsos") {
+    locEm();
+  } else if (act === "gpssms") {
+    sms();
+  } else if (act === "mon") {
+    bilingual(+id);
+  } else if (act === "share") {
+    share(+id);
+  }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    var l = document.querySelector(".ov,.sh");
+    if (l) l.remove();
+  }
+});
+
+/* ====== HORS LIGNE + MISE A JOUR EN LIGNE ====== */
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+function updBanner(nv) {
+  if (document.getElementById("updB")) return;
+  var b = document.createElement("button");
+  b.id = "updB";
+  b.className = "ban nf";
+  b.style.cssText = "width:100%;text-align:start;cursor:pointer";
+  b.innerHTML =
+    IC.info +
+    "<span><b>" +
+    esc(nv) +
+    "</b> — " +
+    esc(
+      lang === "en"
+        ? "New guide available. Tap to update."
+        : lang === "ar"
+          ? "\u062f\u0644\u064a\u0644 \u062c\u062f\u064a\u062f \u0645\u062a\u0627\u062d. \u0627\u0636\u063a\u0637 \u0644\u0644\u062a\u062d\u062f\u064a\u062b."
+          : "Nouveau guide disponible. Touchez pour actualiser.",
+    ) +
+    "</span>";
+  b.onclick = function () {
+    b.textContent = lang === "en" ? "Updating..." : "Mise à jour...";
+    var done = function () {
+      location.reload();
+    };
+    if (window.caches && caches.keys)
+      caches
+        .keys()
+        .then(function (k) {
+          return Promise.all(
+            k.map(function (n) {
+              return caches.delete(n);
+            }),
+          );
+        })
+        .then(done)
+        .catch(done);
+    else done();
+  };
+  var app = document.getElementById("app");
+  app.insertBefore(b, app.firstChild);
+}
+function checkUpdate() {
+  if (!navigator.onLine || location.protocol === "file:") return;
+  fetch("data.js?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw 0;
+      return r.text();
+    })
+    .then(function (t) {
+      var m = t.match(/["']?v["']?\s*:\s*["'](\d{4}-\d{2})["']/);
+      if (m && m[1] > DATA.v) updBanner(m[1]);
+    })
+    .catch(function () {});
+}
+window.addEventListener("online", function () {
+  hdr();
+  checkUpdate();
+});
+setTimeout(checkUpdate, 2500);
+
+/* ====== ALERTES PARTENAIRES ====== */
+var ALERTS = window.NAG_ALERTS || { items: [] };
+IC.stop =
+  '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><polygon points="7.9 1 16.1 1 23 7.9 23 16.1 16.1 23 7.9 23 1 16.1 1 7.9 1"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.4" x2="12" y2="16.5"/></svg>';
+function alT(o) {
+  if (!o) return "";
+  return o[lang] || o.fr || o[Object.keys(o)[0]] || "";
+}
+function alActive() {
+  var now = Date.now(),
+    out = [],
+    it = ALERTS.items || [];
+  for (var i = 0; i < it.length; i++) {
+    var a = it[i];
+    if (a.until) {
+      var u = a.until.length <= 10 ? a.until + "T23:59" : a.until;
+      if (new Date(u).getTime() < now) continue;
+    }
+    out.push(a);
+  }
+  return out;
+}
+function alGlobal() {
+  return alActive().filter(function (a) {
+    return a.scope === "all";
+  });
+}
+function alSev(s) {
+  return s === "stop" ? "al-stop" : s === "info" ? "al-info" : "al-warn";
+}
+function alIcon(s) {
+  return s === "info" ? IC.info : s === "stop" ? IC.stop : IC.warn;
+}
+function alUntil(a) {
+  if (!a.until) return "";
+  var d = new Date(a.until.length <= 10 ? a.until + "T23:59" : a.until);
+  return iso(d) === iso()
+    ? x("tdy")
+    : d.getDate() + "/" + pad(d.getMonth() + 1);
+}
+function cardAlert(id) {
+  var s = byId(id);
+  if (!s) return null;
+  var act = alActive(),
+    best = null,
+    rank = { stop: 3, warn: 2, info: 1 };
+  for (var i = 0; i < act.length; i++) {
+    var a = act[i];
+    if (a.scope === "all") continue;
+    var hit = (a.svc && +a.svc === +id) || (a.place && a.place === s.p);
+    if (hit && (!best || (rank[a.sev] || 2) > (rank[best.sev] || 2))) best = a;
+  }
+  return best;
+}
+function alLine(a, inCard) {
+  var sm = ' style="margin:9px 0 0;padding:8px 10px;font-size:13px"';
+  var st = inCard ? sm : "";
+  var tm =
+    !inCard && a.until
+      ? '<span class="tm">' +
+        esc(alUntil(a) === x("tdy") ? x("tdy") : x("inn") + " " + alUntil(a)) +
+        "</span>"
+      : "";
+  return (
+    '<div class="alert ' +
+    alSev(a.sev) +
+    '"' +
+    st +
+    ">" +
+    alIcon(a.sev) +
+    "<span>" +
+    esc(alT(a.t)) +
+    tm +
+    "</span></div>"
+  );
+}
+function injectAlerts() {
+  var app = document.getElementById("app");
+  if (!app) return;
+  if (view === "home") {
+    var g = alGlobal();
+    for (var i = g.length - 1; i >= 0; i--) {
+      var d = document.createElement("div");
+      d.innerHTML = alLine(g[i], false);
+      app.insertBefore(d.firstChild, app.firstChild);
+    }
+  }
+  if (view === "det") {
+    var a = cardAlert(cur);
+    if (a) {
+      var first = app.querySelector(".c");
+      if (first) {
+        var w = document.createElement("div");
+        w.innerHTML = alLine(a, false);
+        first.parentNode.insertBefore(w.firstChild, first.nextSibling);
+      }
+    }
+  }
+  var cards = app.querySelectorAll(".c[data-id]");
+  for (var j = 0; j < cards.length; j++) {
+    var ca = cardAlert(cards[j].getAttribute("data-id"));
+    if (ca) {
+      var box = document.createElement("div");
+      box.innerHTML = alLine(ca, true);
+      cards[j].appendChild(box.firstChild);
+    }
+  }
+}
+var _render0 = render;
+render = function () {
+  _render0();
+  injectAlerts();
+};
+function refreshAlerts() {
+  if (!navigator.onLine || location.protocol === "file:") return;
+  fetch("alerts.js?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      return r.ok ? r.text() : Promise.reject();
+    })
+    .then(function (t) {
+      var sb = {};
+      new Function("window", t)(sb);
+      if (sb.NAG_ALERTS) {
+        ALERTS = sb.NAG_ALERTS;
+        render();
+      }
+    })
+    .catch(function () {});
+}
+window.addEventListener("online", refreshAlerts);
+setTimeout(refreshAlerts, 2600);
+if (window.matchMedia) {
+  var mq = window.matchMedia("(prefers-color-scheme: light)");
+  var onMq = function (e) {
+    if (!sg("cal_theme", "")) {
+      theme = e.matches ? "sun" : "night";
+      render();
+    }
+  };
+  if (mq.addEventListener) mq.addEventListener("change", onMq);
+  else if (mq.addListener) mq.addListener(onMq);
+}
+render();
+
+</script>
+</body>
+</html>
