@@ -6,7 +6,7 @@ var T = {
   fr: {
     nm: "Fran\u00e7ais",
     dir: "ltr",
-    bd: "Guide Calais",
+    bd: "Calais Now",
     open: "Ouvert maintenant",
     soon: "Bient\u00f4t",
     upc: "Prochainement",
@@ -114,7 +114,7 @@ var T = {
   en: {
     nm: "English",
     dir: "ltr",
-    bd: "Calais Guide",
+    bd: "Calais Now",
     open: "Open now",
     soon: "Soon",
     upc: "Coming up",
@@ -222,7 +222,7 @@ var T = {
   ar: {
     nm: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
     dir: "rtl",
-    bd: "\u062f\u0644\u064a\u0644 \u0643\u0627\u0644\u064a\u0647",
+    bd: "Calais Now",
     open: "\u0645\u0641\u062a\u0648\u062d \u0627\u0644\u0622\u0646",
     soon: "\u0642\u0631\u064a\u0628\u0627",
     upc: "\u0642\u0627\u062f\u0645",

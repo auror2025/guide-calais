@@ -1,6 +1,6 @@
-# Guide Calais NAG
+# Calais Now
 
-Application web du Guide des Nouveaux Arrivants de Calais.
+Application web Calais Now, basée sur le Guide des Nouveaux Arrivants de Calais.
 Hors ligne par défaut, enrichie quand il y a du réseau.
 HTML, CSS et JavaScript purs. Aucune dépendance, aucun build.
 
@@ -20,7 +20,7 @@ déposer le dossier sur app.netlify.com/drop.
 - data.js : données du mois (À METTRE À JOUR CHAQUE MOIS)
 - alerts.js : alertes du jour (annulations, info)
 - app.js : logique complète
-- sw.js : cache hors ligne (version actuelle : calais-v4)
+- sw.js : cache hors ligne (version actuelle : calais-v5)
 - NAG-Calais-2026-12.html : fichier unique hors ligne, à jour
 - manifest.json, icon.svg, icon-maskable.svg, icon-mono.svg, icon-192.png,
   icon-512.png, apple-touch-icon.png : installation PWA
@@ -45,7 +45,7 @@ app.js lit les variables définies par les deux autres.
 4. Corriger ce qui a changé dans le PDF source (lc.cx/calais)
 5. Cliquer "Vérifier", corriger les erreurs
 6. Cliquer "Exporter data.js", remplacer le fichier
-7. IMPORTANT : dans sw.js, incrémenter CACHE (calais-v4 vers calais-v5)
+7. IMPORTANT : dans sw.js, incrémenter CACHE (calais-v5 vers calais-v6)
 8. Redéployer
 9. Ouvrir build.html, télécharger le fichier WhatsApp, le diffuser
 

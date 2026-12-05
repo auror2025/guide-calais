@@ -1,4 +1,4 @@
-/* GUIDE CALAIS - ALERTES DU JOUR. Regenere par alerts-admin.html. */
+/* CALAIS NOW - ALERTES DU JOUR. Regenere par alerts-admin.html. */
 window.NAG_ALERTS={
 updated:"2026-12-03T18:30",
 items:[

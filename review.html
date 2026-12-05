@@ -1,96 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Validation — Guide Calais</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#0d0d0d;color:#e8e8e8;padding:16px}
-.w{max-width:760px;margin:0 auto}
-h1{font-size:21px;margin:0 0 4px}.sub{color:#888;font-size:13px;margin:0 0 18px}
-.box{background:#181818;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin-bottom:14px}
-.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.stat div{flex:1;min-width:100px;background:#111;border:1px solid #222;border-radius:10px;padding:12px;text-align:center}
-.stat b{display:block;font-size:24px;font-weight:800}
-.stat small{color:#777;font-size:12px}
-.red b{color:#ff6b6b}.green b{color:#3DDC84}.violet b{color:#a07af0}
-.ch{border-inline-start:3px solid #333;padding:10px 12px;margin-bottom:8px;background:#111;border-radius:0 8px 8px 0}
-.ch.add{border-color:#3DDC84}.ch.del{border-color:#ff6b6b}.ch.mod{border-color:#F5C542}
-.ch b{font-size:14px}.ch code{color:#888;font-size:12px;display:block;margin-top:3px;word-break:break-all}
-.alert{background:#2b0000;border:1px solid #800;border-radius:10px;padding:14px;margin-bottom:14px;color:#ff9a9a;font-weight:700}
-.ok{background:#0a2b15;border:1px solid #1a5c30;border-radius:10px;padding:14px;color:#3DDC84;font-weight:700}
-.btn{padding:13px 22px;border-radius:10px;border:none;cursor:pointer;font:800 15px system-ui,sans-serif;margin:4px 6px 0 0}
-.bp{background:#6B3FE7;color:#fff}.br{background:#0a7d33;color:#fff}.bg{background:#1e1e1e;color:#e8e8e8;border:1px solid #333}
-input[type=file]{width:100%;background:#0d0d0d;border:1px solid #333;border-radius:8px;color:#e8e8e8;padding:9px}
-pre{background:#0a0a0a;border:1px solid #222;border-radius:10px;padding:12px;overflow:auto;font-size:12px;color:#a0d0a0;max-height:260px;white-space:pre-wrap;word-break:break-all}
-label{display:block;font-size:13px;font-weight:700;color:#aaa;margin:10px 0 4px}
-</style>
-</head>
-<body>
-<div class="w">
-<h1>Validation du guide</h1>
-<p class="sub">Chargez <code>robot/check-report.json</code> et <code>robot/proposal-data.js</code> depuis la branche de proposition.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Validation — Calais Now</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        background: #0d0d0d;
+        color: #e8e8e8;
+        padding: 16px;
+      }
+      .w {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 21px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        color: #888;
+        font-size: 13px;
+        margin: 0 0 18px;
+      }
+      .box {
+        background: #181818;
+        border: 1px solid #2a2a2a;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .stat {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .stat div {
+        flex: 1;
+        min-width: 100px;
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+      }
+      .stat b {
+        display: block;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .stat small {
+        color: #777;
+        font-size: 12px;
+      }
+      .red b {
+        color: #ff6b6b;
+      }
+      .green b {
+        color: #3ddc84;
+      }
+      .violet b {
+        color: #a07af0;
+      }
+      .ch {
+        border-inline-start: 3px solid #333;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        background: #111;
+        border-radius: 0 8px 8px 0;
+      }
+      .ch.add {
+        border-color: #3ddc84;
+      }
+      .ch.del {
+        border-color: #ff6b6b;
+      }
+      .ch.mod {
+        border-color: #f5c542;
+      }
+      .ch b {
+        font-size: 14px;
+      }
+      .ch code {
+        color: #888;
+        font-size: 12px;
+        display: block;
+        margin-top: 3px;
+        word-break: break-all;
+      }
+      .alert {
+        background: #2b0000;
+        border: 1px solid #800;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 14px;
+        color: #ff9a9a;
+        font-weight: 700;
+      }
+      .ok {
+        background: #0a2b15;
+        border: 1px solid #1a5c30;
+        border-radius: 10px;
+        padding: 14px;
+        color: #3ddc84;
+        font-weight: 700;
+      }
+      .btn {
+        padding: 13px 22px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font:
+          800 15px system-ui,
+          sans-serif;
+        margin: 4px 6px 0 0;
+      }
+      .bp {
+        background: #6b3fe7;
+        color: #fff;
+      }
+      .br {
+        background: #0a7d33;
+        color: #fff;
+      }
+      .bg {
+        background: #1e1e1e;
+        color: #e8e8e8;
+        border: 1px solid #333;
+      }
+      input[type="file"] {
+        width: 100%;
+        background: #0d0d0d;
+        border: 1px solid #333;
+        border-radius: 8px;
+        color: #e8e8e8;
+        padding: 9px;
+      }
+      pre {
+        background: #0a0a0a;
+        border: 1px solid #222;
+        border-radius: 10px;
+        padding: 12px;
+        overflow: auto;
+        font-size: 12px;
+        color: #a0d0a0;
+        max-height: 260px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #aaa;
+        margin: 10px 0 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="w">
+      <h1>Validation du guide</h1>
+      <p class="sub">
+        Chargez <code>robot/check-report.json</code> et
+        <code>robot/proposal-data.js</code> depuis la branche de proposition.
+      </p>
 
-<div class="box">
-<label>1 · Rapport de controle (check-report.json)</label>
-<input type="file" id="rep" accept=".json" onchange="loadReport(this)">
-<label>2 · Donnees proposees (proposal-data.js)</label>
-<input type="file" id="prop" accept=".js" onchange="loadProp(this)">
-</div>
+      <div class="box">
+        <label>1 · Rapport de controle (check-report.json)</label>
+        <input
+          type="file"
+          id="rep"
+          accept=".json"
+          onchange="loadReport(this)"
+        />
+        <label>2 · Donnees proposees (proposal-data.js)</label>
+        <input type="file" id="prop" accept=".js" onchange="loadProp(this)" />
+      </div>
 
-<div id="out"></div>
+      <div id="out"></div>
 
-<div class="box" id="actions" style="display:none">
-<h2 style="margin:0 0 10px;font-size:15px">3 · Decision</h2>
-<button class="btn br" onclick="approve()">&#10003; Valider et telecharger data.js</button>
-<button class="btn bg" onclick="document.getElementById('raw').style.display='block'">Voir le JSON complet</button>
-<pre id="raw" style="display:none"></pre>
-</div>
-</div>
+      <div class="box" id="actions" style="display: none">
+        <h2 style="margin: 0 0 10px; font-size: 15px">3 · Decision</h2>
+        <button class="btn br" onclick="approve()">
+          &#10003; Valider et telecharger data.js
+        </button>
+        <button
+          class="btn bg"
+          onclick="document.getElementById('raw').style.display = 'block'"
+        >
+          Voir le JSON complet
+        </button>
+        <pre id="raw" style="display: none"></pre>
+      </div>
+    </div>
 
-<script>
-var REPORT=null,PROP=null,RAWJS="";
-function el(i){return document.getElementById(i);}
-function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function loadReport(input){
- var f=input.files[0]; if(!f) return;
- var r=new FileReader();
- r.onload=function(){ try{REPORT=JSON.parse(r.result);render();}catch(e){el("out").innerHTML='<div class="alert">JSON illisible : '+esc(e.message)+'</div>';} };
- r.readAsText(f,"UTF-8");
-}
-function loadProp(input){
- var f=input.files[0]; if(!f) return;
- var r=new FileReader();
- r.onload=function(){
-  RAWJS=r.result;
-  try{ var sb={}; new Function("window",RAWJS)(sb); PROP=sb.NAG_DATA; render(); }
-  catch(e){ el("out").innerHTML='<div class="alert">Fichier illisible : '+esc(e.message)+'</div>'; }
- };
- r.readAsText(f,"UTF-8");
-}
-function render(){
- if(!REPORT) return;
- var c=REPORT.changes||{},h="";
- if(REPORT.needsDoubleCheck) h+='<div class="alert">ALERTE : un numero d\'urgence a change. Verifiez-le ligne par ligne dans le PDF avant de valider.<br><br>'+(c.emergencyChanged||[]).map(esc).join("<br>")+'</div>';
- if(REPORT.blocking) h+='<div class="alert">BLOQUANT : '+REPORT.errors.length+' erreur(s). Publication interdite.<ul>'+REPORT.errors.map(function(e){return"<li>"+esc(e)+"</li>";}).join("")+'</ul></div>';
- h+='<div class="stat"><div class="green"><b>'+(c.added||[]).length+'</b><small>ajouts</small></div><div class="red"><b>'+(c.removed||[]).length+'</b><small>suppressions</small></div><div class="violet"><b>'+(c.modified||[]).length+'</b><small>modifications</small></div><div><b>'+(REPORT.services||0)+'</b><small>services</small></div></div>';
- h+='<div class="box"><h2 style="margin:0 0 10px;font-size:15px">Differences avec le mois precedent</h2>';
- (c.added||[]).forEach(function(k){h+='<div class="ch add"><b>+ Nouveau</b><code>'+esc(k)+'</code></div>';});
- (c.removed||[]).forEach(function(k){h+='<div class="ch del"><b>&minus; Disparu</b><code>'+esc(k)+'</code></div>';});
- (c.modified||[]).forEach(function(m){h+='<div class="ch mod"><b>~ Horaire modifie</b><code>'+esc(m.key)+'</code><code>AVANT '+esc(JSON.stringify(m.before))+'</code><code>APRES '+esc(JSON.stringify(m.after))+'</code></div>';});
- if(!(c.added||[]).length&&!(c.removed||[]).length&&!(c.modified||[]).length) h+='<div class="ok">Aucun changement structurel detecte.</div>';
- h+='</div>';
- if((REPORT.warnings||[]).length) h+='<div class="box"><h2 style="margin:0 0 10px;font-size:15px">Avertissements</h2><ul>'+REPORT.warnings.map(function(w){return"<li>"+esc(w)+"</li>";}).join("")+'</ul></div>';
- el("out").innerHTML=h;
- if(PROP&&!REPORT.blocking){ el("actions").style.display="block"; el("raw").textContent=JSON.stringify(PROP,null,2); }
-}
-function approve(){
- if(!RAWJS) return;
- var clean=RAWJS.replace(/\/\* A VERIFIER PAR UN HUMAIN AVANT PUBLICATION \*\/\n?/,"/* Valide le "+new Date().toISOString().slice(0,10)+" */\n");
- var b=new Blob([clean],{type:"text/javascript;charset=utf-8"});
- var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="data.js";a.click();
- el("out").insertAdjacentHTML("afterbegin",'<div class="ok">&#10003; data.js telecharge. Remplacez le fichier sur l\'hebergement, puis incrementez CACHE dans sw.js.</div>');
-}
-</script>
-</body>
+    <script>
+      var REPORT = null,
+        PROP = null,
+        RAWJS = "";
+      function el(i) {
+        return document.getElementById(i);
+      }
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+      function loadReport(input) {
+        var f = input.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            REPORT = JSON.parse(r.result);
+            render();
+          } catch (e) {
+            el("out").innerHTML =
+              '<div class="alert">JSON illisible : ' +
+              esc(e.message) +
+              "</div>";
+          }
+        };
+        r.readAsText(f, "UTF-8");
+      }
+      function loadProp(input) {
+        var f = input.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          RAWJS = r.result;
+          try {
+            var sb = {};
+            new Function("window", RAWJS)(sb);
+            PROP = sb.NAG_DATA;
+            render();
+          } catch (e) {
+            el("out").innerHTML =
+              '<div class="alert">Fichier illisible : ' +
+              esc(e.message) +
+              "</div>";
+          }
+        };
+        r.readAsText(f, "UTF-8");
+      }
+      function render() {
+        if (!REPORT) return;
+        var c = REPORT.changes || {},
+          h = "";
+        if (REPORT.needsDoubleCheck)
+          h +=
+            '<div class="alert">ALERTE : un numero d\'urgence a change. Verifiez-le ligne par ligne dans le PDF avant de valider.<br><br>' +
+            (c.emergencyChanged || []).map(esc).join("<br>") +
+            "</div>";
+        if (REPORT.blocking)
+          h +=
+            '<div class="alert">BLOQUANT : ' +
+            REPORT.errors.length +
+            " erreur(s). Publication interdite.<ul>" +
+            REPORT.errors
+              .map(function (e) {
+                return "<li>" + esc(e) + "</li>";
+              })
+              .join("") +
+            "</ul></div>";
+        h +=
+          '<div class="stat"><div class="green"><b>' +
+          (c.added || []).length +
+          '</b><small>ajouts</small></div><div class="red"><b>' +
+          (c.removed || []).length +
+          '</b><small>suppressions</small></div><div class="violet"><b>' +
+          (c.modified || []).length +
+          "</b><small>modifications</small></div><div><b>" +
+          (REPORT.services || 0) +
+          "</b><small>services</small></div></div>";
+        h +=
+          '<div class="box"><h2 style="margin:0 0 10px;font-size:15px">Differences avec le mois precedent</h2>';
+        (c.added || []).forEach(function (k) {
+          h +=
+            '<div class="ch add"><b>+ Nouveau</b><code>' +
+            esc(k) +
+            "</code></div>";
+        });
+        (c.removed || []).forEach(function (k) {
+          h +=
+            '<div class="ch del"><b>&minus; Disparu</b><code>' +
+            esc(k) +
+            "</code></div>";
+        });
+        (c.modified || []).forEach(function (m) {
+          h +=
+            '<div class="ch mod"><b>~ Horaire modifie</b><code>' +
+            esc(m.key) +
+            "</code><code>AVANT " +
+            esc(JSON.stringify(m.before)) +
+            "</code><code>APRES " +
+            esc(JSON.stringify(m.after)) +
+            "</code></div>";
+        });
+        if (
+          !(c.added || []).length &&
+          !(c.removed || []).length &&
+          !(c.modified || []).length
+        )
+          h += '<div class="ok">Aucun changement structurel detecte.</div>';
+        h += "</div>";
+        if ((REPORT.warnings || []).length)
+          h +=
+            '<div class="box"><h2 style="margin:0 0 10px;font-size:15px">Avertissements</h2><ul>' +
+            REPORT.warnings
+              .map(function (w) {
+                return "<li>" + esc(w) + "</li>";
+              })
+              .join("") +
+            "</ul></div>";
+        el("out").innerHTML = h;
+        if (PROP && !REPORT.blocking) {
+          el("actions").style.display = "block";
+          el("raw").textContent = JSON.stringify(PROP, null, 2);
+        }
+      }
+      function approve() {
+        if (!RAWJS) return;
+        var clean = RAWJS.replace(
+          /\/\* A VERIFIER PAR UN HUMAIN AVANT PUBLICATION \*\/\n?/,
+          "/* Valide le " + new Date().toISOString().slice(0, 10) + " */\n",
+        );
+        var b = new Blob([clean], { type: "text/javascript;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "data.js";
+        a.click();
+        el("out").insertAdjacentHTML(
+          "afterbegin",
+          '<div class="ok">&#10003; data.js telecharge. Remplacez le fichier sur l\'hebergement, puis incrementez CACHE dans sw.js.</div>',
+        );
+      }
+    </script>
+  </body>
 </html>

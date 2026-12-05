@@ -1,523 +1,1412 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin — Guide Calais</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0d0d0d;color:#e8e8e8;padding:20px}
-.w{max-width:860px;margin:0 auto}
-h1{font-size:22px;font-weight:800;margin:0 0 4px}
-.sub{color:#888;font-size:13px;margin:0 0 24px}
-.box{background:#181818;border:1px solid #2a2a2a;border-radius:14px;padding:18px;margin-bottom:16px}
-h2{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#888;margin:0 0 12px}
-label{display:block;font-size:13px;font-weight:700;color:#aaa;margin-bottom:4px;margin-top:10px}
-input,textarea,select{width:100%;background:#0d0d0d;border:1px solid #333;border-radius:8px;color:#e8e8e8;font:15px/1.4 system-ui,sans-serif;padding:9px 11px}
-textarea{min-height:80px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:10px;border:none;cursor:pointer;font:700 15px system-ui,sans-serif}
-.bp{background:#6B3FE7;color:#fff}
-.bg{background:#1e1e1e;color:#e8e8e8;border:1px solid #333}
-.bd{background:#c40000;color:#fff}
-.br{background:#0a7d33;color:#fff}
-.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.svc{background:#111;border:1px solid #222;border-radius:10px;padding:12px;margin-bottom:8px;position:relative}
-.svc h3{font-size:14px;font-weight:800;margin:0 0 6px}
-.svc .meta{font-size:12px;color:#666;margin-bottom:8px}
-.svc .del{position:absolute;top:10px;right:10px;background:#2b0000;color:#ff6b6b;border:1px solid #550000;border-radius:7px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
-.chip{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;margin:2px}
-.co{background:rgba(61,220,132,.15);color:#3DDC84}
-.cw{background:rgba(245,197,66,.15);color:#F5C542}
-.cc{background:rgba(107,63,231,.2);color:#a07af0}
-.ok{background:#0a2b15;border:1px solid #1a5c30;border-radius:10px;padding:12px;margin:10px 0;color:#3DDC84;font-size:14px;font-weight:700}
-.er{background:#2b0000;border:1px solid #800;border-radius:10px;padding:12px;margin:10px 0;color:#ff9a9a;font-size:14px}
-.er ul{margin:6px 0 0 16px;padding:0;font-size:13px}
-pre{background:#0a0a0a;border:1px solid #222;border-radius:10px;padding:14px;overflow-x:auto;font-size:12px;color:#a0d0a0;max-height:300px;white-space:pre-wrap;word-break:break-all}
-.sep{border:none;border-top:1px solid #222;margin:18px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;color:#666;font-weight:700;padding:6px 8px;border-bottom:1px solid #222}
-td{padding:7px 8px;border-bottom:1px solid #161616;vertical-align:top}
-</style>
-</head>
-<body>
-<div class="w">
-<h1>Guide Calais — Administration</h1>
-<p class="sub">Mettez a jour les donnees mensuelles sans toucher au code. Exportez ensuite le nouveau <code>data.js</code>.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin — Calais Now</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #0d0d0d;
+        color: #e8e8e8;
+        padding: 20px;
+      }
+      .w {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 4px;
+      }
+      .sub {
+        color: #888;
+        font-size: 13px;
+        margin: 0 0 24px;
+      }
+      .box {
+        background: #181818;
+        border: 1px solid #2a2a2a;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 14px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #888;
+        margin: 0 0 12px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #aaa;
+        margin-bottom: 4px;
+        margin-top: 10px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: #0d0d0d;
+        border: 1px solid #333;
+        border-radius: 8px;
+        color: #e8e8e8;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+        padding: 9px 11px;
+      }
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 20px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font:
+          700 15px system-ui,
+          sans-serif;
+      }
+      .bp {
+        background: #6b3fe7;
+        color: #fff;
+      }
+      .bg {
+        background: #1e1e1e;
+        color: #e8e8e8;
+        border: 1px solid #333;
+      }
+      .bd {
+        background: #c40000;
+        color: #fff;
+      }
+      .br {
+        background: #0a7d33;
+        color: #fff;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 14px;
+      }
+      .svc {
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .svc h3 {
+        font-size: 14px;
+        font-weight: 800;
+        margin: 0 0 6px;
+      }
+      .svc .meta {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 8px;
+      }
+      .svc .del {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #2b0000;
+        color: #ff6b6b;
+        border: 1px solid #550000;
+        border-radius: 7px;
+        padding: 4px 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .chip {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin: 2px;
+      }
+      .co {
+        background: rgba(61, 220, 132, 0.15);
+        color: #3ddc84;
+      }
+      .cw {
+        background: rgba(245, 197, 66, 0.15);
+        color: #f5c542;
+      }
+      .cc {
+        background: rgba(107, 63, 231, 0.2);
+        color: #a07af0;
+      }
+      .ok {
+        background: #0a2b15;
+        border: 1px solid #1a5c30;
+        border-radius: 10px;
+        padding: 12px;
+        margin: 10px 0;
+        color: #3ddc84;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .er {
+        background: #2b0000;
+        border: 1px solid #800;
+        border-radius: 10px;
+        padding: 12px;
+        margin: 10px 0;
+        color: #ff9a9a;
+        font-size: 14px;
+      }
+      .er ul {
+        margin: 6px 0 0 16px;
+        padding: 0;
+        font-size: 13px;
+      }
+      pre {
+        background: #0a0a0a;
+        border: 1px solid #222;
+        border-radius: 10px;
+        padding: 14px;
+        overflow-x: auto;
+        font-size: 12px;
+        color: #a0d0a0;
+        max-height: 300px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .sep {
+        border: none;
+        border-top: 1px solid #222;
+        margin: 18px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th {
+        text-align: left;
+        color: #666;
+        font-weight: 700;
+        padding: 6px 8px;
+        border-bottom: 1px solid #222;
+      }
+      td {
+        padding: 7px 8px;
+        border-bottom: 1px solid #161616;
+        vertical-align: top;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="w">
+      <h1>Calais Now — Administration</h1>
+      <p class="sub">
+        Mettez a jour les donnees mensuelles sans toucher au code. Exportez
+        ensuite le nouveau <code>data.js</code>.
+      </p>
 
-<div class="box">
-<h2>1 · En-tete du guide</h2>
-<div class="row">
-<div><label>Version (AAAA-MM)</label><input type="text" id="v" value="2026-05" placeholder="2026-06"></div>
-<div><label>Valide jusqu'au</label><input type="date" id="until" value="2026-05-31"></div>
-</div>
-<label>Source (texte affiche dans l'app)</label>
-<input type="text" id="src" value="Guide des Nouveaux Arrivants - Calais - mai 2026 - lc.cx/calais">
-</div>
+      <div class="box">
+        <h2>1 · En-tete du guide</h2>
+        <div class="row">
+          <div>
+            <label>Version (AAAA-MM)</label
+            ><input type="text" id="v" value="2026-05" placeholder="2026-06" />
+          </div>
+          <div>
+            <label>Valide jusqu'au</label
+            ><input type="date" id="until" value="2026-05-31" />
+          </div>
+        </div>
+        <label>Source (texte affiche dans l'app)</label>
+        <input
+          type="text"
+          id="src"
+          value="Guide des Nouveaux Arrivants - Calais - mai 2026 - lc.cx/calais"
+        />
+      </div>
 
-<div class="box">
-<h2>2 · Urgences</h2>
-<table id="emT">
-<thead><tr><th>Cle</th><th>Abrev.</th><th>Numero</th><th></th></tr></thead>
-<tbody id="emB"></tbody>
-</table>
-<div class="btns"><button class="btn bg" onclick="addEm()">+ Ajouter</button></div>
-</div>
+      <div class="box">
+        <h2>2 · Urgences</h2>
+        <table id="emT">
+          <thead>
+            <tr>
+              <th>Cle</th>
+              <th>Abrev.</th>
+              <th>Numero</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="emB"></tbody>
+        </table>
+        <div class="btns">
+          <button class="btn bg" onclick="addEm()">+ Ajouter</button>
+        </div>
+      </div>
 
-<div class="box">
-<h2>3 · Lieux</h2>
-<table id="plT">
-<thead><tr><th>ID</th><th>Nom</th><th>Lat</th><th>Lng</th><th>Bus gratuit</th><th></th></tr></thead>
-<tbody id="plB"></tbody>
-</table>
-<div class="btns"><button class="btn bg" onclick="addPl()">+ Ajouter un lieu</button></div>
-</div>
+      <div class="box">
+        <h2>3 · Lieux</h2>
+        <table id="plT">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Lat</th>
+              <th>Lng</th>
+              <th>Bus gratuit</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="plB"></tbody>
+        </table>
+        <div class="btns">
+          <button class="btn bg" onclick="addPl()">+ Ajouter un lieu</button>
+        </div>
+      </div>
 
-<div class="box">
-<h2>4 · Services</h2>
-<div id="svcList"></div>
-<div class="btns"><button class="btn bg" onclick="addSvc()">+ Ajouter un service</button></div>
-</div>
+      <div class="box">
+        <h2>4 · Services</h2>
+        <div id="svcList"></div>
+        <div class="btns">
+          <button class="btn bg" onclick="addSvc()">
+            + Ajouter un service
+          </button>
+        </div>
+      </div>
 
-<div class="box">
-<h2>5 · Fermetures exceptionnelles</h2>
-<label>Format : ID_LIEU DATE(AAAA-MM-JJ), une par ligne</label>
-<textarea id="cls" placeholder="sc 2026-06-01&#10;sc 2026-06-08"></textarea>
-</div>
-<div class="box">
-<h2>6 &middot; Langues &amp; traductions</h2>
-<label>Codes langues (ordre des colonnes, separes par des virgules)</label>
-<input type="text" id="langsIn" value="fr,en,ar" onchange="setLangs(this.value)">
-<p class="sub" style="margin:8px 0 0">La 1re langue est la langue de repli. Les cases vides afficheront le texte de repli dans l'app.</p>
-<div style="overflow-x:auto;margin-top:14px">
-<table><thead><tr id="trHead"></tr></thead><tbody id="trBody"></tbody></table>
-</div>
-</div>
+      <div class="box">
+        <h2>5 · Fermetures exceptionnelles</h2>
+        <label>Format : ID_LIEU DATE(AAAA-MM-JJ), une par ligne</label>
+        <textarea
+          id="cls"
+          placeholder="sc 2026-06-01&#10;sc 2026-06-08"
+        ></textarea>
+      </div>
+      <div class="box">
+        <h2>6 &middot; Langues &amp; traductions</h2>
+        <label
+          >Codes langues (ordre des colonnes, separes par des virgules)</label
+        >
+        <input
+          type="text"
+          id="langsIn"
+          value="fr,en,ar"
+          onchange="setLangs(this.value)"
+        />
+        <p class="sub" style="margin: 8px 0 0">
+          La 1re langue est la langue de repli. Les cases vides afficheront le
+          texte de repli dans l'app.
+        </p>
+        <div style="overflow-x: auto; margin-top: 14px">
+          <table>
+            <thead>
+              <tr id="trHead"></tr>
+            </thead>
+            <tbody id="trBody"></tbody>
+          </table>
+        </div>
+      </div>
 
-<div class="box">
-<h2>7 &middot; Importer un data.js existant</h2>
-<p class="sub" style="margin:0 0 10px">Chargez le fichier du mois precedent pour le dupliquer, puis modifiez ce qui change.</p>
-<input type="file" id="fileIn" accept=".js" onchange="importFile(this)">
-<div id="impRes"></div>
-</div>
-<hr class="sep">
-<div class="btns">
-<button class="btn bp" onclick="validate()">&#10003; Verifier</button>
-<button class="btn br" onclick="exportJS()">&#8595; Exporter data.js</button>
-<button class="btn bg" onclick="loadSample()">Charger l'exemple mai 2026</button>
-</div>
-<div id="result"></div>
-<div id="preview" style="display:none">
-<h2 style="margin-top:16px">Apercu data.js</h2>
-<pre id="prevCode"></pre>
-</div>
-</div>
+      <div class="box">
+        <h2>7 &middot; Importer un data.js existant</h2>
+        <p class="sub" style="margin: 0 0 10px">
+          Chargez le fichier du mois precedent pour le dupliquer, puis modifiez
+          ce qui change.
+        </p>
+        <input
+          type="file"
+          id="fileIn"
+          accept=".js"
+          onchange="importFile(this)"
+        />
+        <div id="impRes"></div>
+      </div>
+      <hr class="sep" />
+      <div class="btns">
+        <button class="btn bp" onclick="validate()">&#10003; Verifier</button>
+        <button class="btn br" onclick="exportJS()">
+          &#8595; Exporter data.js
+        </button>
+        <button class="btn bg" onclick="loadSample()">
+          Charger l'exemple mai 2026
+        </button>
+      </div>
+      <div id="result"></div>
+      <div id="preview" style="display: none">
+        <h2 style="margin-top: 16px">Apercu data.js</h2>
+        <pre id="prevCode"></pre>
+      </div>
+    </div>
 
-<script>
-var STATE={v:"",until:"",src:"",em:[],places:{},services:[],closures:[]};
-var CATS=["food","water","shower","charge","health","cloth","sleep","legal","women"];
-var DAYS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
-var LABELS=["brk","meal","hot","wat","tank","shw","chg","chair","clo","tent","med","dent","aid","caes","night","law","asyl","seiz","rwc","teen","minor"];
-var NOTES=["blk","jer","bus","shw2","c4c","tent","pass","dent","caes","n115","cim","seiz","rwc","teen","minor",""];
+    <script>
+      var STATE = {
+        v: "",
+        until: "",
+        src: "",
+        em: [],
+        places: {},
+        services: [],
+        closures: [],
+      };
+      var CATS = [
+        "food",
+        "water",
+        "shower",
+        "charge",
+        "health",
+        "cloth",
+        "sleep",
+        "legal",
+        "women",
+      ];
+      var DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+      var LABELS = [
+        "brk",
+        "meal",
+        "hot",
+        "wat",
+        "tank",
+        "shw",
+        "chg",
+        "chair",
+        "clo",
+        "tent",
+        "med",
+        "dent",
+        "aid",
+        "caes",
+        "night",
+        "law",
+        "asyl",
+        "seiz",
+        "rwc",
+        "teen",
+        "minor",
+      ];
+      var NOTES = [
+        "blk",
+        "jer",
+        "bus",
+        "shw2",
+        "c4c",
+        "tent",
+        "pass",
+        "dent",
+        "caes",
+        "n115",
+        "cim",
+        "seiz",
+        "rwc",
+        "teen",
+        "minor",
+        "",
+      ];
 
-function el(id){return document.getElementById(id);}
-function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+      function el(id) {
+        return document.getElementById(id);
+      }
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-function renderEm(){
-var rows=STATE.em,h="";
-for(var i=0;i<rows.length;i++){
- var r=rows[i],idx=i;
- h+="<tr>"+
-  '<td><input style="width:70px" value="'+esc(r.k)+'" onchange="STATE.em['+idx+'].k=this.value"></td>'+
-  '<td><input style="width:60px" value="'+esc(r.n)+'" onchange="STATE.em['+idx+'].n=this.value"></td>'+
-  '<td><input value="'+esc(r.t)+'" onchange="STATE.em['+idx+'].t=this.value"></td>'+
-  '<td><button class="btn bd" style="padding:4px 10px;font-size:12px" onclick="STATE.em.splice('+idx+',1);renderEm()">X</button></td>'+
-  "</tr>";
-}
-el("emB").innerHTML=h;
-}
-function addEm(){STATE.em.push({k:"e"+(STATE.em.length+1),n:"",t:""});renderEm();}
+      function renderEm() {
+        var rows = STATE.em,
+          h = "";
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i],
+            idx = i;
+          h +=
+            "<tr>" +
+            '<td><input style="width:70px" value="' +
+            esc(r.k) +
+            '" onchange="STATE.em[' +
+            idx +
+            '].k=this.value"></td>' +
+            '<td><input style="width:60px" value="' +
+            esc(r.n) +
+            '" onchange="STATE.em[' +
+            idx +
+            '].n=this.value"></td>' +
+            '<td><input value="' +
+            esc(r.t) +
+            '" onchange="STATE.em[' +
+            idx +
+            '].t=this.value"></td>' +
+            '<td><button class="btn bd" style="padding:4px 10px;font-size:12px" onclick="STATE.em.splice(' +
+            idx +
+            ',1);renderEm()">X</button></td>' +
+            "</tr>";
+        }
+        el("emB").innerHTML = h;
+      }
+      function addEm() {
+        STATE.em.push({ k: "e" + (STATE.em.length + 1), n: "", t: "" });
+        renderEm();
+      }
 
-function renderPl(){
-var ids=Object.keys(STATE.places),h="";
-for(var i=0;i<ids.length;i++){
- var id=ids[i],p=STATE.places[id];
- h+="<tr>"+
-  '<td><input style="width:70px" value="'+esc(id)+'" onchange="renamePl(\''+id+'\',this.value)"></td>'+
-  '<td><input value="'+esc(p.n)+'" onchange="STATE.places[\''+id+'\'].n=this.value"></td>'+
-  '<td><input style="width:90px" value="'+esc(p.la||"")+'" onchange="STATE.places[\''+id+'\'].la=parseFloat(this.value)||undefined"></td>'+
-  '<td><input style="width:90px" value="'+esc(p.lo||"")+'" onchange="STATE.places[\''+id+'\'].lo=parseFloat(this.value)||undefined"></td>'+
-  '<td><input type="checkbox"'+(p.far?" checked":"")+' onchange="STATE.places[\''+id+'\'].far=this.checked?1:undefined"></td>'+
-  '<td><button class="btn bd" style="padding:4px 10px;font-size:12px" onclick="deletePl(\''+id+'\')">X</button></td>'+
-  "</tr>";
-}
-el("plB").innerHTML=h;
-}
-function renamePl(old,nw){
-if(old===nw||!nw)return;
-var p=STATE.places[old];
-delete STATE.places[old];
-STATE.places[nw]=p;
-for(var i=0;i<STATE.services.length;i++)if(STATE.services[i].p===old)STATE.services[i].p=nw;
-renderPl();renderSvc();
-}
-function deletePl(id){delete STATE.places[id];renderPl();}
-function addPl(){var id="p"+(Object.keys(STATE.places).length+1);STATE.places[id]={n:"",la:0,lo:0};renderPl();}
+      function renderPl() {
+        var ids = Object.keys(STATE.places),
+          h = "";
+        for (var i = 0; i < ids.length; i++) {
+          var id = ids[i],
+            p = STATE.places[id];
+          h +=
+            "<tr>" +
+            '<td><input style="width:70px" value="' +
+            esc(id) +
+            '" onchange="renamePl(\'' +
+            id +
+            "',this.value)\"></td>" +
+            '<td><input value="' +
+            esc(p.n) +
+            '" onchange="STATE.places[\'' +
+            id +
+            "'].n=this.value\"></td>" +
+            '<td><input style="width:90px" value="' +
+            esc(p.la || "") +
+            '" onchange="STATE.places[\'' +
+            id +
+            "'].la=parseFloat(this.value)||undefined\"></td>" +
+            '<td><input style="width:90px" value="' +
+            esc(p.lo || "") +
+            '" onchange="STATE.places[\'' +
+            id +
+            "'].lo=parseFloat(this.value)||undefined\"></td>" +
+            '<td><input type="checkbox"' +
+            (p.far ? " checked" : "") +
+            " onchange=\"STATE.places['" +
+            id +
+            "'].far=this.checked?1:undefined\"></td>" +
+            '<td><button class="btn bd" style="padding:4px 10px;font-size:12px" onclick="deletePl(\'' +
+            id +
+            "')\">X</button></td>" +
+            "</tr>";
+        }
+        el("plB").innerHTML = h;
+      }
+      function renamePl(old, nw) {
+        if (old === nw || !nw) return;
+        var p = STATE.places[old];
+        delete STATE.places[old];
+        STATE.places[nw] = p;
+        for (var i = 0; i < STATE.services.length; i++)
+          if (STATE.services[i].p === old) STATE.services[i].p = nw;
+        renderPl();
+        renderSvc();
+      }
+      function deletePl(id) {
+        delete STATE.places[id];
+        renderPl();
+      }
+      function addPl() {
+        var id = "p" + (Object.keys(STATE.places).length + 1);
+        STATE.places[id] = { n: "", la: 0, lo: 0 };
+        renderPl();
+      }
 
-function renderSvc(){
-var h="";
-for(var i=0;i<STATE.services.length;i++){
- var s=STATE.services[i],idx=i;
- var slotHtml="";
- var slots=s.s||[];
- for(var j=0;j<slots.length;j++){
-  var sl=slots[j],jdx=j;
-  slotHtml+='<div style="display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap">'+
-   '<select onchange="STATE.services['+idx+'].s['+jdx+'].type=this.value;renderSvc()" style="width:100px">'+
-   '<option value="weekly"'+(sl.dt?"":"selected")+'>Hebdo</option>'+
-   '<option value="dates"'+(sl.dt?"selected":"")+'>Dates</option>'+
-   '</select>';
-  if(sl.dt){
-   slotHtml+='<input placeholder="AAAA-MM-JJ,..." value="'+esc((sl.dt||[]).join(","))+'" style="flex:1" onchange="STATE.services['+idx+'].s['+jdx+'].dt=this.value.split(\',\').map(function(v){return v.trim();}).filter(Boolean)">';
-  }else{
-   slotHtml+='<div style="display:flex;gap:3px;flex-wrap:wrap">';
-   for(var d=1;d<=7;d++){
-    var checked=sl.d&&sl.d.indexOf(d)>=0;
-    slotHtml+='<label style="font-size:11px;margin:0 1px"><input type="checkbox"'+(checked?" checked":"")+' data-idx="'+idx+'" data-jdx="'+jdx+'" data-day="'+d+'" onchange="toggleDay(this)"> '+DAYS[d-1]+"</label>";
-   }
-   slotHtml+="</div>";
-  }
-  slotHtml+='<input placeholder="debut 09:00" value="'+esc(sl.a||"")+'" style="width:80px" onchange="STATE.services['+idx+'].s['+jdx+'].a=this.value">'+
-   '<input placeholder="fin 11:00" value="'+esc(sl.b||"")+'" style="width:80px" onchange="STATE.services['+idx+'].s['+jdx+'].b=this.value">'+
-   '<button onclick="STATE.services['+idx+'].s.splice('+jdx+',1);renderSvc()" style="background:#2b0000;color:#ff6b6b;border:1px solid #550000;border-radius:5px;padding:3px 7px;cursor:pointer;font-size:11px">X</button>'+
-  "</div>";
- }
- var plOpts="";
- Object.keys(STATE.places).forEach(function(pid){plOpts+='<option value="'+esc(pid)+'"'+(s.p===pid?" selected":"")+'>'+esc(pid)+" - "+esc(STATE.places[pid].n)+"</option>";});
- var lblOpts=LABELS.map(function(l){return'<option value="'+l+'"'+(s.l===l?" selected":"")+'>'+l+"</option>";}).join("");
- var ntOpts=NOTES.map(function(n){return'<option value="'+n+'"'+(s.n===n?" selected":"")+'>'+n+"</option>";}).join("");
- h+='<div class="svc"><h3>Service #'+s.i+' &mdash; <span class="chip cc">'+esc(s.c)+'</span> <span class="chip cw">'+esc(li(s.l))+'</span></h3>'+
-  '<div class="row">'+
-  '<div><label>Lieu</label><select onchange="STATE.services['+idx+'].p=this.value">'+plOpts+"</select></div>"+
-  '<div><label>Categorie</label><select onchange="STATE.services['+idx+'].c=this.value">'+CATS.map(function(c){return'<option value="'+c+'"'+(s.c===c?" selected":"")+'>'+c+"</option>";}).join("")+"</select></div>"+
-  "</div>"+
-  '<div class="row">'+
-  '<div><label>Organisation</label><input value="'+esc(s.o)+'" onchange="STATE.services['+idx+'].o=this.value"></div>'+
-  '<div><label>Libelle (cle)</label><select onchange="STATE.services['+idx+'].l=this.value">'+lblOpts+"</select></div>"+
-  "</div>"+
-  '<div class="row">'+
-  '<div><label>Public (m/w/vide)</label><input style="width:60px" value="'+esc(s.u||"")+'" onchange="STATE.services['+idx+'].u=this.value||undefined"></div>'+
-  '<div><label>Note (cle)</label><select onchange="STATE.services['+idx+'].n=this.value||undefined"><option value="">aucune</option>'+ntOpts+"</select></div>"+
-  "</div>"+
-  '<label>Telephone / WhatsApp</label><input value="'+esc(s.t||"")+'" onchange="STATE.services['+idx+'].t=this.value||undefined">'+
-  '<label>WiFi disponible</label><input type="checkbox"'+(s.w?" checked":"")+' onchange="STATE.services['+idx+'].w=this.checked?1:undefined">'+
-  "<label>Creneaux</label>"+slotHtml+
-  '<button class="btn bg" style="font-size:12px;padding:5px 10px;margin-top:4px" onclick="addSlot('+idx+')">+ Creneau</button>'+
-  '<button class="del" onclick="STATE.services.splice('+idx+',1);renderSvc()">Supprimer</button>'+
-  "</div>";
-}
-el("svcList").innerHTML=h;
-}
-function li(key){
-var MAP={brk:"Petit-dejeuner",meal:"Repas",hot:"Repas chaud",wat:"Eau",tank:"Conteneur eau",shw:"Douches",chg:"Recharge",chair:"Recharge+coiffure",clo:"Vetements",tent:"Tentes",med:"Consultation",dent:"Dentiste",aid:"Premiers soins",caes:"CAES",night:"Hebergement urgence",law:"Conseil juridique",asyl:"Demande asile",seiz:"Recuperer affaires",rwc:"Soutien femmes",teen:"Jeunes 12-18",minor:"Mineurs"};
-return MAP[key]||key;
-}
-function toggleDay(cb){
-var idx=+cb.getAttribute("data-idx"),jdx=+cb.getAttribute("data-jdx"),day=+cb.getAttribute("data-day");
-var sl=STATE.services[idx].s[jdx];
-if(!sl.d)sl.d=[];
-if(cb.checked){if(sl.d.indexOf(day)<0)sl.d.push(day);sl.d.sort(function(a,b){return a-b;});}
-else{sl.d=sl.d.filter(function(d){return d!==day;});}
-}
-function addSlot(idx){if(!STATE.services[idx].s)STATE.services[idx].s=[];STATE.services[idx].s.push({d:[1,2,3,4,5,6,7],a:"",b:""});renderSvc();}
-function addSvc(){var id=STATE.services.length?STATE.services[STATE.services.length-1].i+1:1;STATE.services.push({i:id,p:Object.keys(STATE.places)[0]||"",c:"food",o:"",l:"meal",s:[{d:[1,2,3,4,5,6,7],a:"",b:""}]});renderSvc();}
+      function renderSvc() {
+        var h = "";
+        for (var i = 0; i < STATE.services.length; i++) {
+          var s = STATE.services[i],
+            idx = i;
+          var slotHtml = "";
+          var slots = s.s || [];
+          for (var j = 0; j < slots.length; j++) {
+            var sl = slots[j],
+              jdx = j;
+            slotHtml +=
+              '<div style="display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap">' +
+              '<select onchange="STATE.services[' +
+              idx +
+              "].s[" +
+              jdx +
+              '].type=this.value;renderSvc()" style="width:100px">' +
+              '<option value="weekly"' +
+              (sl.dt ? "" : "selected") +
+              ">Hebdo</option>" +
+              '<option value="dates"' +
+              (sl.dt ? "selected" : "") +
+              ">Dates</option>" +
+              "</select>";
+            if (sl.dt) {
+              slotHtml +=
+                '<input placeholder="AAAA-MM-JJ,..." value="' +
+                esc((sl.dt || []).join(",")) +
+                '" style="flex:1" onchange="STATE.services[' +
+                idx +
+                "].s[" +
+                jdx +
+                "].dt=this.value.split(',').map(function(v){return v.trim();}).filter(Boolean)\">";
+            } else {
+              slotHtml += '<div style="display:flex;gap:3px;flex-wrap:wrap">';
+              for (var d = 1; d <= 7; d++) {
+                var checked = sl.d && sl.d.indexOf(d) >= 0;
+                slotHtml +=
+                  '<label style="font-size:11px;margin:0 1px"><input type="checkbox"' +
+                  (checked ? " checked" : "") +
+                  ' data-idx="' +
+                  idx +
+                  '" data-jdx="' +
+                  jdx +
+                  '" data-day="' +
+                  d +
+                  '" onchange="toggleDay(this)"> ' +
+                  DAYS[d - 1] +
+                  "</label>";
+              }
+              slotHtml += "</div>";
+            }
+            slotHtml +=
+              '<input placeholder="debut 09:00" value="' +
+              esc(sl.a || "") +
+              '" style="width:80px" onchange="STATE.services[' +
+              idx +
+              "].s[" +
+              jdx +
+              '].a=this.value">' +
+              '<input placeholder="fin 11:00" value="' +
+              esc(sl.b || "") +
+              '" style="width:80px" onchange="STATE.services[' +
+              idx +
+              "].s[" +
+              jdx +
+              '].b=this.value">' +
+              '<button onclick="STATE.services[' +
+              idx +
+              "].s.splice(" +
+              jdx +
+              ',1);renderSvc()" style="background:#2b0000;color:#ff6b6b;border:1px solid #550000;border-radius:5px;padding:3px 7px;cursor:pointer;font-size:11px">X</button>' +
+              "</div>";
+          }
+          var plOpts = "";
+          Object.keys(STATE.places).forEach(function (pid) {
+            plOpts +=
+              '<option value="' +
+              esc(pid) +
+              '"' +
+              (s.p === pid ? " selected" : "") +
+              ">" +
+              esc(pid) +
+              " - " +
+              esc(STATE.places[pid].n) +
+              "</option>";
+          });
+          var lblOpts = LABELS.map(function (l) {
+            return (
+              '<option value="' +
+              l +
+              '"' +
+              (s.l === l ? " selected" : "") +
+              ">" +
+              l +
+              "</option>"
+            );
+          }).join("");
+          var ntOpts = NOTES.map(function (n) {
+            return (
+              '<option value="' +
+              n +
+              '"' +
+              (s.n === n ? " selected" : "") +
+              ">" +
+              n +
+              "</option>"
+            );
+          }).join("");
+          h +=
+            '<div class="svc"><h3>Service #' +
+            s.i +
+            ' &mdash; <span class="chip cc">' +
+            esc(s.c) +
+            '</span> <span class="chip cw">' +
+            esc(li(s.l)) +
+            "</span></h3>" +
+            '<div class="row">' +
+            '<div><label>Lieu</label><select onchange="STATE.services[' +
+            idx +
+            '].p=this.value">' +
+            plOpts +
+            "</select></div>" +
+            '<div><label>Categorie</label><select onchange="STATE.services[' +
+            idx +
+            '].c=this.value">' +
+            CATS.map(function (c) {
+              return (
+                '<option value="' +
+                c +
+                '"' +
+                (s.c === c ? " selected" : "") +
+                ">" +
+                c +
+                "</option>"
+              );
+            }).join("") +
+            "</select></div>" +
+            "</div>" +
+            '<div class="row">' +
+            '<div><label>Organisation</label><input value="' +
+            esc(s.o) +
+            '" onchange="STATE.services[' +
+            idx +
+            '].o=this.value"></div>' +
+            '<div><label>Libelle (cle)</label><select onchange="STATE.services[' +
+            idx +
+            '].l=this.value">' +
+            lblOpts +
+            "</select></div>" +
+            "</div>" +
+            '<div class="row">' +
+            '<div><label>Public (m/w/vide)</label><input style="width:60px" value="' +
+            esc(s.u || "") +
+            '" onchange="STATE.services[' +
+            idx +
+            '].u=this.value||undefined"></div>' +
+            '<div><label>Note (cle)</label><select onchange="STATE.services[' +
+            idx +
+            '].n=this.value||undefined"><option value="">aucune</option>' +
+            ntOpts +
+            "</select></div>" +
+            "</div>" +
+            '<label>Telephone / WhatsApp</label><input value="' +
+            esc(s.t || "") +
+            '" onchange="STATE.services[' +
+            idx +
+            '].t=this.value||undefined">' +
+            '<label>WiFi disponible</label><input type="checkbox"' +
+            (s.w ? " checked" : "") +
+            ' onchange="STATE.services[' +
+            idx +
+            '].w=this.checked?1:undefined">' +
+            "<label>Creneaux</label>" +
+            slotHtml +
+            '<button class="btn bg" style="font-size:12px;padding:5px 10px;margin-top:4px" onclick="addSlot(' +
+            idx +
+            ')">+ Creneau</button>' +
+            '<button class="del" onclick="STATE.services.splice(' +
+            idx +
+            ',1);renderSvc()">Supprimer</button>' +
+            "</div>";
+        }
+        el("svcList").innerHTML = h;
+      }
+      function li(key) {
+        var MAP = {
+          brk: "Petit-dejeuner",
+          meal: "Repas",
+          hot: "Repas chaud",
+          wat: "Eau",
+          tank: "Conteneur eau",
+          shw: "Douches",
+          chg: "Recharge",
+          chair: "Recharge+coiffure",
+          clo: "Vetements",
+          tent: "Tentes",
+          med: "Consultation",
+          dent: "Dentiste",
+          aid: "Premiers soins",
+          caes: "CAES",
+          night: "Hebergement urgence",
+          law: "Conseil juridique",
+          asyl: "Demande asile",
+          seiz: "Recuperer affaires",
+          rwc: "Soutien femmes",
+          teen: "Jeunes 12-18",
+          minor: "Mineurs",
+        };
+        return MAP[key] || key;
+      }
+      function toggleDay(cb) {
+        var idx = +cb.getAttribute("data-idx"),
+          jdx = +cb.getAttribute("data-jdx"),
+          day = +cb.getAttribute("data-day");
+        var sl = STATE.services[idx].s[jdx];
+        if (!sl.d) sl.d = [];
+        if (cb.checked) {
+          if (sl.d.indexOf(day) < 0) sl.d.push(day);
+          sl.d.sort(function (a, b) {
+            return a - b;
+          });
+        } else {
+          sl.d = sl.d.filter(function (d) {
+            return d !== day;
+          });
+        }
+      }
+      function addSlot(idx) {
+        if (!STATE.services[idx].s) STATE.services[idx].s = [];
+        STATE.services[idx].s.push({ d: [1, 2, 3, 4, 5, 6, 7], a: "", b: "" });
+        renderSvc();
+      }
+      function addSvc() {
+        var id = STATE.services.length
+          ? STATE.services[STATE.services.length - 1].i + 1
+          : 1;
+        STATE.services.push({
+          i: id,
+          p: Object.keys(STATE.places)[0] || "",
+          c: "food",
+          o: "",
+          l: "meal",
+          s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "", b: "" }],
+        });
+        renderSvc();
+      }
 
-function validate(){
-var errs=[];
-var vEl=el("v"),uEl=el("until");
-STATE.v=vEl.value.trim();STATE.until=uEl.value;STATE.src=el("src").value.trim();
-if(!/^\d{4}-\d{2}$/.test(STATE.v))errs.push("Version au format AAAA-MM obligatoire.");
-if(!STATE.until)errs.push("Date de fin obligatoire.");
-STATE.em=STATE.em;
-var month=STATE.until?STATE.until.slice(0,7):"";
-STATE.services.forEach(function(s,i){
- if(!s.o)errs.push("Service #"+s.i+" : organisation vide.");
- if(!STATE.places[s.p])errs.push("Service #"+s.i+" : lieu '"+s.p+"' inexistant.");
- (s.s||[]).forEach(function(sl,j){
-  if(sl.a&&!/^\d{2}:\d{2}$/.test(sl.a))errs.push("Service #"+s.i+" creneau "+(j+1)+" : heure debut invalide '"+sl.a+"'.");
-  if(sl.b&&!/^\d{2}:\d{2}$/.test(sl.b))errs.push("Service #"+s.i+" creneau "+(j+1)+" : heure fin invalide '"+sl.b+"'.");
-  if(sl.a&&sl.b&&sl.a>=sl.b)errs.push("Service #"+s.i+" creneau "+(j+1)+" : fin avant debut.");
-  if(sl.dt)sl.dt.forEach(function(dt){if(month&&dt.slice(0,7)!==month)errs.push("Service #"+s.i+" : date "+dt+" hors du mois "+month+".");});
- });
-});
-Object.keys(STATE.places).forEach(function(id){
- var p=STATE.places[id];
- if(p.la&&(p.la<50.90||p.la>51.00))errs.push("Lieu '"+id+"' : latitude "+p.la+" hors de Calais.");
- if(p.lo&&(p.lo<1.78||p.lo>1.95))errs.push("Lieu '"+id+"' : longitude "+p.lo+" hors de Calais.");
- if(p.t&&!/^\+33/.test(p.t))errs.push("Lieu '"+id+"' : telephone sans indicatif +33.");
-});
-STATE.em.forEach(function(e){if(e.t&&e.t.length>3&&!/^\+33/.test(e.t))errs.push("Urgence '"+e.k+"' : numero sans +33.");});
-var html="";
-if(errs.length){html='<div class="er"><b>'+errs.length+" erreur(s)</b><ul>"+errs.map(function(e){return"<li>"+esc(e)+"</li>";}).join("")+"</ul></div>";}
-else{html='<div class="ok">&#10003; Validation reussie — '+STATE.services.length+" services, "+Object.keys(STATE.places).length+" lieux.</div>";}
-el("result").innerHTML=html;
-return errs.length===0;
-}
+      function validate() {
+        var errs = [];
+        var vEl = el("v"),
+          uEl = el("until");
+        STATE.v = vEl.value.trim();
+        STATE.until = uEl.value;
+        STATE.src = el("src").value.trim();
+        if (!/^\d{4}-\d{2}$/.test(STATE.v))
+          errs.push("Version au format AAAA-MM obligatoire.");
+        if (!STATE.until) errs.push("Date de fin obligatoire.");
+        STATE.em = STATE.em;
+        var month = STATE.until ? STATE.until.slice(0, 7) : "";
+        STATE.services.forEach(function (s, i) {
+          if (!s.o) errs.push("Service #" + s.i + " : organisation vide.");
+          if (!STATE.places[s.p])
+            errs.push("Service #" + s.i + " : lieu '" + s.p + "' inexistant.");
+          (s.s || []).forEach(function (sl, j) {
+            if (sl.a && !/^\d{2}:\d{2}$/.test(sl.a))
+              errs.push(
+                "Service #" +
+                  s.i +
+                  " creneau " +
+                  (j + 1) +
+                  " : heure debut invalide '" +
+                  sl.a +
+                  "'.",
+              );
+            if (sl.b && !/^\d{2}:\d{2}$/.test(sl.b))
+              errs.push(
+                "Service #" +
+                  s.i +
+                  " creneau " +
+                  (j + 1) +
+                  " : heure fin invalide '" +
+                  sl.b +
+                  "'.",
+              );
+            if (sl.a && sl.b && sl.a >= sl.b)
+              errs.push(
+                "Service #" +
+                  s.i +
+                  " creneau " +
+                  (j + 1) +
+                  " : fin avant debut.",
+              );
+            if (sl.dt)
+              sl.dt.forEach(function (dt) {
+                if (month && dt.slice(0, 7) !== month)
+                  errs.push(
+                    "Service #" +
+                      s.i +
+                      " : date " +
+                      dt +
+                      " hors du mois " +
+                      month +
+                      ".",
+                  );
+              });
+          });
+        });
+        Object.keys(STATE.places).forEach(function (id) {
+          var p = STATE.places[id];
+          if (p.la && (p.la < 50.9 || p.la > 51.0))
+            errs.push(
+              "Lieu '" + id + "' : latitude " + p.la + " hors de Calais.",
+            );
+          if (p.lo && (p.lo < 1.78 || p.lo > 1.95))
+            errs.push(
+              "Lieu '" + id + "' : longitude " + p.lo + " hors de Calais.",
+            );
+          if (p.t && !/^\+33/.test(p.t))
+            errs.push("Lieu '" + id + "' : telephone sans indicatif +33.");
+        });
+        STATE.em.forEach(function (e) {
+          if (e.t && e.t.length > 3 && !/^\+33/.test(e.t))
+            errs.push("Urgence '" + e.k + "' : numero sans +33.");
+        });
+        var html = "";
+        if (errs.length) {
+          html =
+            '<div class="er"><b>' +
+            errs.length +
+            " erreur(s)</b><ul>" +
+            errs
+              .map(function (e) {
+                return "<li>" + esc(e) + "</li>";
+              })
+              .join("") +
+            "</ul></div>";
+        } else {
+          html =
+            '<div class="ok">&#10003; Validation reussie — ' +
+            STATE.services.length +
+            " services, " +
+            Object.keys(STATE.places).length +
+            " lieux.</div>";
+        }
+        el("result").innerHTML = html;
+        return errs.length === 0;
+      }
 
-function buildJS(){
-var d={v:STATE.v,until:STATE.until,src:STATE.src};
-var P={};
-Object.keys(STATE.places).forEach(function(id){
- var p=STATE.places[id],o={n:p.n};
- if(p.la)o.la=+parseFloat(p.la).toFixed(6);
- if(p.lo)o.lo=+parseFloat(p.lo).toFixed(6);
- if(p.far)o.far=1;
- if(p.ad)o.ad=p.ad;
- P[id]=o;
-});
-d.P=P;
-var S=STATE.services.map(function(s){
- var o={i:s.i,p:s.p,c:s.c,o:s.o,l:s.l};
- if(s.u)o.u=s.u;
- if(s.t)o.t=s.t;
- if(s.w)o.w=1;
- if(s.n)o.n=s.n;
- o.s=(s.s||[]).filter(function(sl){return sl.d||sl.dt;}).map(function(sl){
-  var out={};
-  if(sl.dt)out.dt=sl.dt;
-  else if(sl.d&&sl.d.length)out.d=sl.d;
-  if(sl.a)out.a=sl.a;
-  if(sl.b)out.b=sl.b;
-  if(sl.ap)out.ap=1;
-  return out;
- });
- return o;
-});
-d.S=S;
-var CL=[];
-var lines=(el("cls").value||"").split("\n").filter(function(l){return l.trim();});
-lines.forEach(function(line){
- var parts=line.trim().split(/\s+/);
- if(parts.length===2){var found=false;for(var i=0;i<CL.length;i++)if(CL[i].p===parts[0]){CL[i].dt.push(parts[1]);found=true;break;}if(!found)CL.push({p:parts[0],dt:[parts[1]]});}
-});
-d.CL=CL;
-d.EM=STATE.em;
-return "/* GUIDE CALAIS - DONNEES DU MOIS. Seul fichier a mettre a jour. */\nwindow.NAG_LANGS=[\"fr\",\"en\",\"ar\"];\nwindow.NAG_DATA="+JSON.stringify(d,null,2)+";\n/* Libelles des services : [fr, en, ar] */\nwindow.NAG_L="+JSON.stringify(window._L||{},null,2)+";\n/* Notes : [fr, en, ar] */\nwindow.NAG_N="+JSON.stringify(window._N||{},null,2)+";";
-}
+      function buildJS() {
+        var d = { v: STATE.v, until: STATE.until, src: STATE.src };
+        var P = {};
+        Object.keys(STATE.places).forEach(function (id) {
+          var p = STATE.places[id],
+            o = { n: p.n };
+          if (p.la) o.la = +parseFloat(p.la).toFixed(6);
+          if (p.lo) o.lo = +parseFloat(p.lo).toFixed(6);
+          if (p.far) o.far = 1;
+          if (p.ad) o.ad = p.ad;
+          P[id] = o;
+        });
+        d.P = P;
+        var S = STATE.services.map(function (s) {
+          var o = { i: s.i, p: s.p, c: s.c, o: s.o, l: s.l };
+          if (s.u) o.u = s.u;
+          if (s.t) o.t = s.t;
+          if (s.w) o.w = 1;
+          if (s.n) o.n = s.n;
+          o.s = (s.s || [])
+            .filter(function (sl) {
+              return sl.d || sl.dt;
+            })
+            .map(function (sl) {
+              var out = {};
+              if (sl.dt) out.dt = sl.dt;
+              else if (sl.d && sl.d.length) out.d = sl.d;
+              if (sl.a) out.a = sl.a;
+              if (sl.b) out.b = sl.b;
+              if (sl.ap) out.ap = 1;
+              return out;
+            });
+          return o;
+        });
+        d.S = S;
+        var CL = [];
+        var lines = (el("cls").value || "").split("\n").filter(function (l) {
+          return l.trim();
+        });
+        lines.forEach(function (line) {
+          var parts = line.trim().split(/\s+/);
+          if (parts.length === 2) {
+            var found = false;
+            for (var i = 0; i < CL.length; i++)
+              if (CL[i].p === parts[0]) {
+                CL[i].dt.push(parts[1]);
+                found = true;
+                break;
+              }
+            if (!found) CL.push({ p: parts[0], dt: [parts[1]] });
+          }
+        });
+        d.CL = CL;
+        d.EM = STATE.em;
+        return (
+          '/* CALAIS NOW - DONNEES DU MOIS. Seul fichier a mettre a jour. */\nwindow.NAG_LANGS=["fr","en","ar"];\nwindow.NAG_DATA=' +
+          JSON.stringify(d, null, 2) +
+          ";\n/* Libelles des services : [fr, en, ar] */\nwindow.NAG_L=" +
+          JSON.stringify(window._L || {}, null, 2) +
+          ";\n/* Notes : [fr, en, ar] */\nwindow.NAG_N=" +
+          JSON.stringify(window._N || {}, null, 2) +
+          ";"
+        );
+      }
 
-function exportJS(){
-if(!validate())return;
-var code=buildJS();
-el("prevCode").textContent=code;
-el("preview").style.display="block";
-var blob=new Blob([code],{type:"text/javascript"});
-var a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="data.js";
-a.click();
-}
+      function exportJS() {
+        if (!validate()) return;
+        var code = buildJS();
+        el("prevCode").textContent = code;
+        el("preview").style.display = "block";
+        var blob = new Blob([code], { type: "text/javascript" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "data.js";
+        a.click();
+      }
 
-function loadSample(){
-STATE.v="2026-05";STATE.until="2026-05-31";
-STATE.src="Guide des Nouveaux Arrivants - Calais - mai 2026 - lc.cx/calais";
-el("v").value=STATE.v;el("until").value=STATE.until;el("src").value=STATE.src;
-STATE.places={
-et:{n:"BD des Justes (English Toilets)",la:50.943076,lo:1.899636},
-r1:{n:"Roundabout 1",la:50.941293,lo:1.898737},
-hu:{n:"Rue des Huttes",la:50.966028,lo:1.894917},
-sc:{n:"Secours Catholique",la:0,lo:0,ad:"39 Rue de Moscou, 62100 Calais"},
-pa:{n:"PASS",la:0,lo:0,ad:"1601 Bd des Justes, 62100 Calais"}};
-STATE.em=[{k:"e1",n:"112",t:"112"},{k:"e2",n:"15",t:"15"},{k:"e3",n:"115",t:"115"},{k:"e4",n:"U56",t:"+33753918596"},{k:"e5",n:"AP",t:"+33486517161"},{k:"e6",n:"RWC",t:"+33671511815"}];
-STATE.services=[
-{i:1,p:"r1",c:"food",o:"La Vie Active",l:"brk",s:[{d:[1,2,3,4,5,6,7],a:"10:15"}]},
-{i:2,p:"r1",c:"food",o:"La Vie Active",l:"meal",s:[{d:[1,2,3,4,5,6,7],a:"14:00",b:"16:00"}]},
-{i:3,p:"et",c:"food",o:"RCK",l:"hot",s:[{d:[1,2,3,4,5,6],a:"15:45",b:"17:00"}]},
-{i:4,p:"hu",c:"water",o:"La Vie Active",l:"wat",s:[{d:[1,2,3,4,5,6,7],a:"09:00",b:"11:00"},{d:[1,2,3,4,5,6,7],a:"14:00",b:"16:00"}],n:"jer"},
-{i:5,p:"pa",c:"health",o:"PASS",l:"med",s:[{d:[1,2,3,4,5],a:"09:00",b:"12:00"}],n:"pass"},
-{i:6,p:"sc",c:"sleep",o:"SAMU 115",l:"night",t:"115",s:[],n:"n115"}];
-STATE.closures=[];el("cls").value="sc 2026-05-01\nsc 2026-05-08";
-renderEm();renderPl();renderSvc();
-el("result").innerHTML='<div class="ok">Exemple mai 2026 charge. Modifiez et exportez.</div>';
-}
+      function loadSample() {
+        STATE.v = "2026-05";
+        STATE.until = "2026-05-31";
+        STATE.src =
+          "Guide des Nouveaux Arrivants - Calais - mai 2026 - lc.cx/calais";
+        el("v").value = STATE.v;
+        el("until").value = STATE.until;
+        el("src").value = STATE.src;
+        STATE.places = {
+          et: {
+            n: "BD des Justes (English Toilets)",
+            la: 50.943076,
+            lo: 1.899636,
+          },
+          r1: { n: "Roundabout 1", la: 50.941293, lo: 1.898737 },
+          hu: { n: "Rue des Huttes", la: 50.966028, lo: 1.894917 },
+          sc: {
+            n: "Secours Catholique",
+            la: 0,
+            lo: 0,
+            ad: "39 Rue de Moscou, 62100 Calais",
+          },
+          pa: {
+            n: "PASS",
+            la: 0,
+            lo: 0,
+            ad: "1601 Bd des Justes, 62100 Calais",
+          },
+        };
+        STATE.em = [
+          { k: "e1", n: "112", t: "112" },
+          { k: "e2", n: "15", t: "15" },
+          { k: "e3", n: "115", t: "115" },
+          { k: "e4", n: "U56", t: "+33753918596" },
+          { k: "e5", n: "AP", t: "+33486517161" },
+          { k: "e6", n: "RWC", t: "+33671511815" },
+        ];
+        STATE.services = [
+          {
+            i: 1,
+            p: "r1",
+            c: "food",
+            o: "La Vie Active",
+            l: "brk",
+            s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "10:15" }],
+          },
+          {
+            i: 2,
+            p: "r1",
+            c: "food",
+            o: "La Vie Active",
+            l: "meal",
+            s: [{ d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "16:00" }],
+          },
+          {
+            i: 3,
+            p: "et",
+            c: "food",
+            o: "RCK",
+            l: "hot",
+            s: [{ d: [1, 2, 3, 4, 5, 6], a: "15:45", b: "17:00" }],
+          },
+          {
+            i: 4,
+            p: "hu",
+            c: "water",
+            o: "La Vie Active",
+            l: "wat",
+            s: [
+              { d: [1, 2, 3, 4, 5, 6, 7], a: "09:00", b: "11:00" },
+              { d: [1, 2, 3, 4, 5, 6, 7], a: "14:00", b: "16:00" },
+            ],
+            n: "jer",
+          },
+          {
+            i: 5,
+            p: "pa",
+            c: "health",
+            o: "PASS",
+            l: "med",
+            s: [{ d: [1, 2, 3, 4, 5], a: "09:00", b: "12:00" }],
+            n: "pass",
+          },
+          {
+            i: 6,
+            p: "sc",
+            c: "sleep",
+            o: "SAMU 115",
+            l: "night",
+            t: "115",
+            s: [],
+            n: "n115",
+          },
+        ];
+        STATE.closures = [];
+        el("cls").value = "sc 2026-05-01\nsc 2026-05-08";
+        renderEm();
+        renderPl();
+        renderSvc();
+        el("result").innerHTML =
+          '<div class="ok">Exemple mai 2026 charge. Modifiez et exportez.</div>';
+      }
 
-renderEm();renderPl();renderSvc();
-/* ====== ADMIN v2 : langues, traductions, import, export complet ====== */
-window._LANGS=["fr","en","ar"];
-window._L={};window._N={};
-var ALL_L=["brk","meal","hot","wat","tank","shw","chg","chair","clo","tent","med","dent","aid","caes","night","law","asyl","seiz","rwc","teen","minor"];
-var ALL_N=["blk","jer","bus","shw2","c4c","tent","pass","dent","caes","n115","cim","seiz","rwc","teen","minor"];
+      renderEm();
+      renderPl();
+      renderSvc();
+      /* ====== ADMIN v2 : langues, traductions, import, export complet ====== */
+      window._LANGS = ["fr", "en", "ar"];
+      window._L = {};
+      window._N = {};
+      var ALL_L = [
+        "brk",
+        "meal",
+        "hot",
+        "wat",
+        "tank",
+        "shw",
+        "chg",
+        "chair",
+        "clo",
+        "tent",
+        "med",
+        "dent",
+        "aid",
+        "caes",
+        "night",
+        "law",
+        "asyl",
+        "seiz",
+        "rwc",
+        "teen",
+        "minor",
+      ];
+      var ALL_N = [
+        "blk",
+        "jer",
+        "bus",
+        "shw2",
+        "c4c",
+        "tent",
+        "pass",
+        "dent",
+        "caes",
+        "n115",
+        "cim",
+        "seiz",
+        "rwc",
+        "teen",
+        "minor",
+      ];
 
-function setLangs(v){
-var arr=v.split(",").map(function(s){return s.trim();}).filter(Boolean);
-if(!arr.length)arr=["fr"];
-_LANGS=arr;renderTr();
-}
-function trCell(store,key,i){
-var val=(store[key]&&store[key][i])||"";
-return '<td><input value="'+esc(val)+'" data-st="'+(store===_L?"L":"N")+'" data-k="'+esc(key)+'" data-i="'+i+'" oninput="setTr(this)" style="min-width:150px"></td>';
-}
-function setTr(input){
-var store=input.getAttribute("data-st")==="L"?_L:_N;
-var k=input.getAttribute("data-k"),i=+input.getAttribute("data-i");
-if(!store[k])store[k]=[];
-while(store[k].length<_LANGS.length)store[k].push("");
-store[k][i]=input.value;
-}
-function renderTr(){
-var h='<th style="min-width:80px">Cle</th>';
-for(var i=0;i<_LANGS.length;i++)h+="<th>"+esc(_LANGS[i])+"</th>";
-el("trHead").innerHTML=h;
-var used={},usedN={};
-STATE.services.forEach(function(s){if(s.l)used[s.l]=1;if(s.n)usedN[s.n]=1;});
-var body='<tr><td colspan="'+(_LANGS.length+1)+'" style="color:#6B3FE7;font-weight:800;padding-top:12px">LIBELLES DE SERVICES</td></tr>';
-ALL_L.forEach(function(k){
-var mark=used[k]?' <span class="chip co">utilise</span>':"";
-body+="<tr><td><b>"+esc(k)+"</b>"+mark+"</td>";
-for(var i=0;i<_LANGS.length;i++)body+=trCell(_L,k,i);
-body+="</tr>";
-});
-body+='<tr><td colspan="'+(_LANGS.length+1)+'" style="color:#6B3FE7;font-weight:800;padding-top:16px">NOTES</td></tr>';
-ALL_N.forEach(function(k){
-var mark=usedN[k]?' <span class="chip co">utilise</span>':"";
-body+="<tr><td><b>"+esc(k)+"</b>"+mark+"</td>";
-for(var i=0;i<_LANGS.length;i++)body+=trCell(_N,k,i);
-body+="</tr>";
-});
-el("trBody").innerHTML=body;
-}
-function importFile(input){
-var f=input.files&&input.files[0];
-if(!f)return;
-var rd=new FileReader();
-rd.onload=function(){
-try{
-var sandbox={NAG_LANGS:null,NAG_DATA:null,NAG_L:null,NAG_N:null};
-new Function("window",rd.result)(sandbox);
-var d=sandbox.NAG_DATA;
-if(!d||!d.S)throw new Error("Fichier sans NAG_DATA valide.");
-STATE.v=d.v||"";STATE.until=d.until||"";STATE.src=d.src||"";
-el("v").value=STATE.v;el("until").value=STATE.until;el("src").value=STATE.src;
-STATE.places=d.P||{};
-STATE.services=d.S||[];
-STATE.em=d.EM||[];
-var cl=[];
-(d.CL||[]).forEach(function(c){(c.dt||[]).forEach(function(dt){cl.push(c.p+" "+dt);});});
-el("cls").value=cl.join("\n");
-_LANGS=sandbox.NAG_LANGS||["fr"];
-el("langsIn").value=_LANGS.join(",");
-_L=sandbox.NAG_L||{};_N=sandbox.NAG_N||{};
-renderEm();renderPl();renderSvc();renderTr();
-el("impRes").innerHTML='<div class="ok">&#10003; Importe : '+STATE.services.length+" services, "+Object.keys(STATE.places).length+" lieux, "+_LANGS.length+" langues.</div>";
-}catch(err){
-el("impRes").innerHTML='<div class="er">Import impossible : '+esc(err.message)+"</div>";
-}
-};
-rd.readAsText(f,"UTF-8");
-}
-function nextMonth(){
-if(!/^\d{4}-\d{2}$/.test(STATE.v))return;
-var y=+STATE.v.slice(0,4),m=+STATE.v.slice(5,7)+1;
-if(m>12){m=1;y++;}
-var mm=(m<10?"0":"")+m;
-var last=new Date(y,m,0).getDate();
-STATE.v=y+"-"+mm;STATE.until=y+"-"+mm+"-"+last;
-el("v").value=STATE.v;el("until").value=STATE.until;
-STATE.services.forEach(function(s){
-(s.s||[]).forEach(function(sl){if(sl.dt)sl.dt=[];});
-});
-el("cls").value="";
-renderSvc();
-el("result").innerHTML='<div class="ok">Duplique en '+STATE.v+'. Ressaisissez les dates precises et les fermetures, puis verifiez.</div>';
-}
-function validateTr(){
-var warn=[];
-var used={},usedN={};
-STATE.services.forEach(function(s){if(s.l)used[s.l]=1;if(s.n)usedN[s.n]=1;});
-Object.keys(used).forEach(function(k){
-if(!_L[k]||!_L[k][0])warn.push("Libelle '"+k+"' sans texte en "+_LANGS[0]+".");
-});
-Object.keys(usedN).forEach(function(k){
-if(!_N[k]||!_N[k][0])warn.push("Note '"+k+"' sans texte en "+_LANGS[0]+".");
-});
-return warn;
-}
-function buildJS(){
-var d={v:STATE.v,until:STATE.until,src:STATE.src,P:{},S:[],CL:[],EM:STATE.em};
-Object.keys(STATE.places).forEach(function(id){
-var p=STATE.places[id],o={n:p.n};
-if(p.la)o.la=+parseFloat(p.la).toFixed(6);
-if(p.lo)o.lo=+parseFloat(p.lo).toFixed(6);
-if(p.ad)o.ad=p.ad;
-if(p.far)o.far=1;
-d.P[id]=o;
-});
-d.S=STATE.services.map(function(s){
-var o={i:s.i,p:s.p,c:s.c,o:s.o,l:s.l};
-if(s.u)o.u=s.u;
-if(s.t)o.t=s.t;
-if(s.w)o.w=1;
-if(s.n)o.n=s.n;
-o.s=(s.s||[]).filter(function(sl){return(sl.d&&sl.d.length)||(sl.dt&&sl.dt.length);}).map(function(sl){
-var out={};
-if(sl.dt&&sl.dt.length)out.dt=sl.dt;else out.d=sl.d;
-if(sl.a)out.a=sl.a;
-if(sl.b)out.b=sl.b;
-if(sl.ap)out.ap=1;
-return out;
-});
-return o;
-});
-(el("cls").value||"").split("\n").forEach(function(line){
-var p=line.trim().split(/\s+/);
-if(p.length!==2)return;
-for(var i=0;i<d.CL.length;i++)if(d.CL[i].p===p[0]){d.CL[i].dt.push(p[1]);return;}
-d.CL.push({p:p[0],dt:[p[1]]});
-});
-var head="/* GUIDE CALAIS - DONNEES DU MOIS "+STATE.v+" */\n/* Genere par admin.html le "+new Date().toISOString().slice(0,10)+" */\n";
-return head+
-"window.NAG_LANGS="+JSON.stringify(_LANGS)+";\n\n"+
-"window.NAG_DATA="+JSON.stringify(d,null,1)+";\n\n"+
-"/* Libelles : ["+_LANGS.join(", ")+"] */\n"+
-"window.NAG_L="+JSON.stringify(_L,null,1)+";\n\n"+
-"/* Notes : ["+_LANGS.join(", ")+"] */\n"+
-"window.NAG_N="+JSON.stringify(_N,null,1)+";\n";
-}
-function exportJS(){
-if(!validate())return;
-var warn=validateTr();
-var code=buildJS();
-el("prevCode").textContent=code;
-el("preview").style.display="block";
-if(warn.length){
-el("result").innerHTML+='<div class="er"><b>'+warn.length+" avertissement(s) de traduction</b> (export quand meme possible)<ul>"+warn.map(function(w){return"<li>"+esc(w)+"</li>";}).join("")+"</ul></div>";
-}
-var blob=new Blob([code],{type:"text/javascript;charset=utf-8"});
-var a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="data.js";
-a.click();
-setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-}
-function copyJS(){
-var code=buildJS();
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(code).then(function(){
-el("result").innerHTML='<div class="ok">&#10003; data.js copie dans le presse-papier.</div>';
-});
-}else{
-el("prevCode").textContent=code;
-el("preview").style.display="block";
-}
-}
-(function(){
-var bar=document.querySelector(".btns");
-if(!bar)return;
-var b1=document.createElement("button");
-b1.className="btn bg";b1.textContent="Dupliquer pour le mois suivant";b1.onclick=nextMonth;
-var b2=document.createElement("button");
-b2.className="btn bg";b2.textContent="Copier data.js";b2.onclick=copyJS;
-bar.appendChild(b1);bar.appendChild(b2);
-})();
-renderTr();
-</script>
-</body>
+      function setLangs(v) {
+        var arr = v
+          .split(",")
+          .map(function (s) {
+            return s.trim();
+          })
+          .filter(Boolean);
+        if (!arr.length) arr = ["fr"];
+        _LANGS = arr;
+        renderTr();
+      }
+      function trCell(store, key, i) {
+        var val = (store[key] && store[key][i]) || "";
+        return (
+          '<td><input value="' +
+          esc(val) +
+          '" data-st="' +
+          (store === _L ? "L" : "N") +
+          '" data-k="' +
+          esc(key) +
+          '" data-i="' +
+          i +
+          '" oninput="setTr(this)" style="min-width:150px"></td>'
+        );
+      }
+      function setTr(input) {
+        var store = input.getAttribute("data-st") === "L" ? _L : _N;
+        var k = input.getAttribute("data-k"),
+          i = +input.getAttribute("data-i");
+        if (!store[k]) store[k] = [];
+        while (store[k].length < _LANGS.length) store[k].push("");
+        store[k][i] = input.value;
+      }
+      function renderTr() {
+        var h = '<th style="min-width:80px">Cle</th>';
+        for (var i = 0; i < _LANGS.length; i++)
+          h += "<th>" + esc(_LANGS[i]) + "</th>";
+        el("trHead").innerHTML = h;
+        var used = {},
+          usedN = {};
+        STATE.services.forEach(function (s) {
+          if (s.l) used[s.l] = 1;
+          if (s.n) usedN[s.n] = 1;
+        });
+        var body =
+          '<tr><td colspan="' +
+          (_LANGS.length + 1) +
+          '" style="color:#6B3FE7;font-weight:800;padding-top:12px">LIBELLES DE SERVICES</td></tr>';
+        ALL_L.forEach(function (k) {
+          var mark = used[k] ? ' <span class="chip co">utilise</span>' : "";
+          body += "<tr><td><b>" + esc(k) + "</b>" + mark + "</td>";
+          for (var i = 0; i < _LANGS.length; i++) body += trCell(_L, k, i);
+          body += "</tr>";
+        });
+        body +=
+          '<tr><td colspan="' +
+          (_LANGS.length + 1) +
+          '" style="color:#6B3FE7;font-weight:800;padding-top:16px">NOTES</td></tr>';
+        ALL_N.forEach(function (k) {
+          var mark = usedN[k] ? ' <span class="chip co">utilise</span>' : "";
+          body += "<tr><td><b>" + esc(k) + "</b>" + mark + "</td>";
+          for (var i = 0; i < _LANGS.length; i++) body += trCell(_N, k, i);
+          body += "</tr>";
+        });
+        el("trBody").innerHTML = body;
+      }
+      function importFile(input) {
+        var f = input.files && input.files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var sandbox = {
+              NAG_LANGS: null,
+              NAG_DATA: null,
+              NAG_L: null,
+              NAG_N: null,
+            };
+            new Function("window", rd.result)(sandbox);
+            var d = sandbox.NAG_DATA;
+            if (!d || !d.S) throw new Error("Fichier sans NAG_DATA valide.");
+            STATE.v = d.v || "";
+            STATE.until = d.until || "";
+            STATE.src = d.src || "";
+            el("v").value = STATE.v;
+            el("until").value = STATE.until;
+            el("src").value = STATE.src;
+            STATE.places = d.P || {};
+            STATE.services = d.S || [];
+            STATE.em = d.EM || [];
+            var cl = [];
+            (d.CL || []).forEach(function (c) {
+              (c.dt || []).forEach(function (dt) {
+                cl.push(c.p + " " + dt);
+              });
+            });
+            el("cls").value = cl.join("\n");
+            _LANGS = sandbox.NAG_LANGS || ["fr"];
+            el("langsIn").value = _LANGS.join(",");
+            _L = sandbox.NAG_L || {};
+            _N = sandbox.NAG_N || {};
+            renderEm();
+            renderPl();
+            renderSvc();
+            renderTr();
+            el("impRes").innerHTML =
+              '<div class="ok">&#10003; Importe : ' +
+              STATE.services.length +
+              " services, " +
+              Object.keys(STATE.places).length +
+              " lieux, " +
+              _LANGS.length +
+              " langues.</div>";
+          } catch (err) {
+            el("impRes").innerHTML =
+              '<div class="er">Import impossible : ' +
+              esc(err.message) +
+              "</div>";
+          }
+        };
+        rd.readAsText(f, "UTF-8");
+      }
+      function nextMonth() {
+        if (!/^\d{4}-\d{2}$/.test(STATE.v)) return;
+        var y = +STATE.v.slice(0, 4),
+          m = +STATE.v.slice(5, 7) + 1;
+        if (m > 12) {
+          m = 1;
+          y++;
+        }
+        var mm = (m < 10 ? "0" : "") + m;
+        var last = new Date(y, m, 0).getDate();
+        STATE.v = y + "-" + mm;
+        STATE.until = y + "-" + mm + "-" + last;
+        el("v").value = STATE.v;
+        el("until").value = STATE.until;
+        STATE.services.forEach(function (s) {
+          (s.s || []).forEach(function (sl) {
+            if (sl.dt) sl.dt = [];
+          });
+        });
+        el("cls").value = "";
+        renderSvc();
+        el("result").innerHTML =
+          '<div class="ok">Duplique en ' +
+          STATE.v +
+          ". Ressaisissez les dates precises et les fermetures, puis verifiez.</div>";
+      }
+      function validateTr() {
+        var warn = [];
+        var used = {},
+          usedN = {};
+        STATE.services.forEach(function (s) {
+          if (s.l) used[s.l] = 1;
+          if (s.n) usedN[s.n] = 1;
+        });
+        Object.keys(used).forEach(function (k) {
+          if (!_L[k] || !_L[k][0])
+            warn.push("Libelle '" + k + "' sans texte en " + _LANGS[0] + ".");
+        });
+        Object.keys(usedN).forEach(function (k) {
+          if (!_N[k] || !_N[k][0])
+            warn.push("Note '" + k + "' sans texte en " + _LANGS[0] + ".");
+        });
+        return warn;
+      }
+      function buildJS() {
+        var d = {
+          v: STATE.v,
+          until: STATE.until,
+          src: STATE.src,
+          P: {},
+          S: [],
+          CL: [],
+          EM: STATE.em,
+        };
+        Object.keys(STATE.places).forEach(function (id) {
+          var p = STATE.places[id],
+            o = { n: p.n };
+          if (p.la) o.la = +parseFloat(p.la).toFixed(6);
+          if (p.lo) o.lo = +parseFloat(p.lo).toFixed(6);
+          if (p.ad) o.ad = p.ad;
+          if (p.far) o.far = 1;
+          d.P[id] = o;
+        });
+        d.S = STATE.services.map(function (s) {
+          var o = { i: s.i, p: s.p, c: s.c, o: s.o, l: s.l };
+          if (s.u) o.u = s.u;
+          if (s.t) o.t = s.t;
+          if (s.w) o.w = 1;
+          if (s.n) o.n = s.n;
+          o.s = (s.s || [])
+            .filter(function (sl) {
+              return (sl.d && sl.d.length) || (sl.dt && sl.dt.length);
+            })
+            .map(function (sl) {
+              var out = {};
+              if (sl.dt && sl.dt.length) out.dt = sl.dt;
+              else out.d = sl.d;
+              if (sl.a) out.a = sl.a;
+              if (sl.b) out.b = sl.b;
+              if (sl.ap) out.ap = 1;
+              return out;
+            });
+          return o;
+        });
+        (el("cls").value || "").split("\n").forEach(function (line) {
+          var p = line.trim().split(/\s+/);
+          if (p.length !== 2) return;
+          for (var i = 0; i < d.CL.length; i++)
+            if (d.CL[i].p === p[0]) {
+              d.CL[i].dt.push(p[1]);
+              return;
+            }
+          d.CL.push({ p: p[0], dt: [p[1]] });
+        });
+        var head =
+          "/* CALAIS NOW - DONNEES DU MOIS " +
+          STATE.v +
+          " */\n/* Genere par admin.html le " +
+          new Date().toISOString().slice(0, 10) +
+          " */\n";
+        return (
+          head +
+          "window.NAG_LANGS=" +
+          JSON.stringify(_LANGS) +
+          ";\n\n" +
+          "window.NAG_DATA=" +
+          JSON.stringify(d, null, 1) +
+          ";\n\n" +
+          "/* Libelles : [" +
+          _LANGS.join(", ") +
+          "] */\n" +
+          "window.NAG_L=" +
+          JSON.stringify(_L, null, 1) +
+          ";\n\n" +
+          "/* Notes : [" +
+          _LANGS.join(", ") +
+          "] */\n" +
+          "window.NAG_N=" +
+          JSON.stringify(_N, null, 1) +
+          ";\n"
+        );
+      }
+      function exportJS() {
+        if (!validate()) return;
+        var warn = validateTr();
+        var code = buildJS();
+        el("prevCode").textContent = code;
+        el("preview").style.display = "block";
+        if (warn.length) {
+          el("result").innerHTML +=
+            '<div class="er"><b>' +
+            warn.length +
+            " avertissement(s) de traduction</b> (export quand meme possible)<ul>" +
+            warn
+              .map(function (w) {
+                return "<li>" + esc(w) + "</li>";
+              })
+              .join("") +
+            "</ul></div>";
+        }
+        var blob = new Blob([code], { type: "text/javascript;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "data.js";
+        a.click();
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+        }, 2000);
+      }
+      function copyJS() {
+        var code = buildJS();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            el("result").innerHTML =
+              '<div class="ok">&#10003; data.js copie dans le presse-papier.</div>';
+          });
+        } else {
+          el("prevCode").textContent = code;
+          el("preview").style.display = "block";
+        }
+      }
+      (function () {
+        var bar = document.querySelector(".btns");
+        if (!bar) return;
+        var b1 = document.createElement("button");
+        b1.className = "btn bg";
+        b1.textContent = "Dupliquer pour le mois suivant";
+        b1.onclick = nextMonth;
+        var b2 = document.createElement("button");
+        b2.className = "btn bg";
+        b2.textContent = "Copier data.js";
+        b2.onclick = copyJS;
+        bar.appendChild(b1);
+        bar.appendChild(b2);
+      })();
+      renderTr();
+    </script>
+  </body>
 </html>

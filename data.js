@@ -1,4 +1,4 @@
-/* GUIDE CALAIS - DONNEES DU MOIS. Seul fichier a mettre a jour.
+/* CALAIS NOW - DONNEES DU MOIS. Seul fichier a mettre a jour.
    Source : New Arrival Guide (NAG) Calais, decembre 2026.
    Les traductions FR/AR sont provisoires : a relire par un locuteur natif. */
 window.NAG_LANGS = ["fr", "en", "ar"];

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Generateur fichier unique — Guide Calais</title>
+    <title>Generateur fichier unique — Calais Now</title>
     <style>
       * {
         box-sizing: border-box;
@@ -232,7 +232,7 @@
       // Markup du body, stable (repris de index.html, sans les <script src>)
       var BODY =
         '<header class="top"><div class="w">' +
-        '<div class="bd" id="bdT"><img src="__LOGO__" width="26" height="26" alt=""><span id="bdTxt">Guide Calais</span></div>' +
+        '<div class="bd" id="bdT"><img src="__LOGO__" width="26" height="26" alt=""><span id="bdTxt">Calais Now</span></div>' +
         '<span class="pil" id="np" role="status"><i></i><span id="npT">-</span></span>' +
         '<button class="ib" data-act="theme" aria-label="Changer de theme"><span id="thI"></span></button>' +
         '<button class="ib" data-act="lang" aria-label="Langue"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></button>' +
@@ -263,7 +263,7 @@
           '<meta name="theme-color" content="#000000">\n' +
           '<meta name="description" content="Guide hors ligne et gratuit pour les nouveaux arrivants a Calais : nourriture, eau, douches, sante, hebergement, droits et urgences.">\n' +
           '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
-          "<title>Guide Calais" +
+          "<title>Calais Now" +
           (version ? " " + version : "") +
           "</title>\n" +
           "<style>\n" +
@@ -389,7 +389,7 @@
           var file = new File([RESULT], FILENAME, { type: "text/html" });
           if (navigator.canShare({ files: [file] })) {
             navigator
-              .share({ files: [file], title: "Guide Calais" })
+              .share({ files: [file], title: "Calais Now" })
               .catch(function () {
                 download();
               });

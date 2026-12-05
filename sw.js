@@ -1,4 +1,4 @@
-var CACHE = "calais-v4";
+var CACHE = "calais-v5";
 var FILES = [
   "./",
   "./index.html",
