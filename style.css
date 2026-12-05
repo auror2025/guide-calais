@@ -1290,3 +1290,9 @@ a:focus-visible {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* ── Badge Netlify (plan gratuit) ────────────────────────────── */
+/* L'iframe est injectée dans la page : on masque l'élément hôte. */
+#nl-badge-frame {
+  display: none !important;
+}
