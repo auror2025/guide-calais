@@ -78,7 +78,7 @@
       clear: "Tout effacer",
       clearAsk: "Effacer la langue, la liste et les données de l'application ?",
       ecouter: "Écouter",
-      ecouter: "Écouter",
+      orienteur: "Orienteur",
       glossTitle: "Glossaire",
       aboutTitle: "À propos",
       aboutBody:
@@ -765,6 +765,8 @@
         return menuScreen();
       case "neutral":
         return neutralScreen();
+      case "orienteur":
+        return orienteurScreen();
       default:
         return homeScreen();
     }
@@ -1257,6 +1259,19 @@
       '<p class="mini">' +
       esc(x("source")) +
       " : Guide des Nouveaux Arrivants de Calais.</p>";
+    return h;
+  }
+
+  function orienteurScreen() {
+    var h = backBar();
+    h += '<h1 class="h1">' + esc(x("orienteur")) + "</h1>";
+    h += '<p class="muted">Orienteur : pose 5 questions pour orienter</p>';
+    h +=
+      '<p class="muted">Ce fonctionnalité sera disponible dans la version finale.</p>';
+    h +=
+      '<button class="btn primary" data-act="back">' +
+      esc(x("back")) +
+      "</button>";
     return h;
   }
 
