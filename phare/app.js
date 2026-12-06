@@ -1008,7 +1008,9 @@
         esc(x("adultTitle")) +
         "</b><p>" +
         esc(x("adultBody")) +
-        '</p><a class="btn ghost" href="https://calais-now-netlify.app/" target="_blank">' +
+        '</p><a class="btn ghost" href="' +
+        esc(D.CALAIS_NOW_URL) +
+        '">' +
         esc(x("openCalaisNow")) +
         "</a></div>";
     }
@@ -1246,7 +1248,9 @@
       esc(x("about")) +
       "</b></button>";
     h +=
-      '<a class="mi" href="https://calais-now-netlify.app/" target="_blank"><b>' +
+      '<a class="mi" href="' +
+      esc(D.CALAIS_NOW_URL) +
+      '"><b>' +
       esc(x("calaisNow")) +
       "</b><span>" +
       esc(x("calaisNowSub")) +
