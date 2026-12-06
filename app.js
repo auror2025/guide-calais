@@ -2,6 +2,8 @@ var LANGS = window.NAG_LANGS,
   DATA = window.NAG_DATA,
   L = window.NAG_L,
   N = window.NAG_N;
+/* Adresse de PHARE. A remplacer par l'adresse publique avant publication. */
+var PHARE_URL = "phare/index.html";
 var T = {
   fr: {
     nm: "Fran\u00e7ais",
@@ -49,6 +51,9 @@ var T = {
     none: "Rien d'ouvert en ce moment.",
     all: "Tous les services",
     seeAll: "Tout voir",
+    phareT: "Tu as moins de 18 ans et tu es seul ?",
+    phareB: "D\u00e9couvre tes droits en France avec PHARE.",
+    phareA: "Ouvrir PHARE",
     food: "Nourriture",
     water: "Eau",
     shower: "Douches",
@@ -157,6 +162,9 @@ var T = {
     none: "Nothing open right now.",
     all: "All services",
     seeAll: "See all",
+    phareT: "Under 18 and on your own?",
+    phareB: "Learn your rights in France with PHARE.",
+    phareA: "Open PHARE",
     food: "Food",
     water: "Water",
     shower: "Showers",
@@ -272,6 +280,11 @@ var T = {
     none: "\u0644\u0627 \u0634\u064a\u0621 \u0645\u0641\u062a\u0648\u062d \u0627\u0644\u0622\u0646.",
     all: "\u0643\u0644 \u0627\u0644\u062e\u062f\u0645\u0627\u062a",
     seeAll: "\u0639\u0631\u0636 \u0627\u0644\u0643\u0644",
+    phareT:
+      "\u0647\u0644 \u0639\u0645\u0631\u0643 \u0623\u0642\u0644 \u0645\u0646 18 \u0633\u0646\u0629 \u0648\u0623\u0646\u062a \u0648\u062d\u062f\u0643\u061f",
+    phareB:
+      "\u0627\u0639\u0631\u0641 \u062d\u0642\u0648\u0642\u0643 \u0641\u064a \u0641\u0631\u0646\u0633\u0627 \u0645\u0639 PHARE.",
+    phareA: "\u0627\u0641\u062a\u062d PHARE",
     food: "\u0637\u0639\u0627\u0645",
     water: "\u0645\u0627\u0621",
     shower: "\u062d\u0645\u0627\u0645\u0627\u062a",
@@ -821,6 +834,17 @@ function home() {
       "</b></button>";
   }
   h += "</div>";
+  if (PHARE_URL)
+    h +=
+      '<a class="phare" href="' +
+      esc(PHARE_URL) +
+      '"><img src="phare-icon.png" width="44" height="44" alt="" loading="lazy" /><span class="ph-b"><b>' +
+      esc(x("phareT")) +
+      "</b><span>" +
+      esc(x("phareB")) +
+      '</span></span><span class="ph-a">' +
+      esc(x("phareA")) +
+      " \u203a</span></a>";
   var open = [],
     soon = [];
   for (i = 0; i < DATA.S.length; i++) {

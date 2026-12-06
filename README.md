@@ -20,10 +20,13 @@ déposer le dossier sur app.netlify.com/drop.
 - data.js : données du mois (À METTRE À JOUR CHAQUE MOIS)
 - alerts.js : alertes du jour (annulations, info)
 - app.js : logique complète
-- sw.js : cache hors ligne (version actuelle : calais-v5)
+- sw.js : cache hors ligne (version actuelle : calais-v6)
 - NAG-Calais-2026-12.html : fichier unique hors ligne, à jour
 - manifest.json, icon.svg, icon-maskable.svg, icon-mono.svg, icon-192.png,
   icon-512.png, apple-touch-icon.png : installation PWA
+- phare/ : seconde application PHARE (droits des mineurs isolés), voir
+  phare/README.md
+- phare-icon.png : icône de la passerelle PHARE dans Calais Now
 
 Outils, à ouvrir dans un navigateur :
 
@@ -48,6 +51,13 @@ app.js lit les variables définies par les deux autres.
 7. IMPORTANT : dans sw.js, incrémenter CACHE (calais-v5 vers calais-v6)
 8. Redéployer
 9. Ouvrir build.html, télécharger le fichier WhatsApp, le diffuser
+
+## Passerelle PHARE
+
+L'accueil de Calais Now affiche un bandeau vers `phare/index.html`.
+Avant publication, remplacer `PHARE_URL` dans `app.js` par l'adresse
+publique de PHARE. Le snapshot désactive ce lien (`PHARE_URL = ""`),
+car un fichier unique ne peut pas ouvrir l'autre application.
 
 ## Robot de veille (proposition, pas publication)
 

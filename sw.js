@@ -1,4 +1,4 @@
-var CACHE = "calais-v5";
+var CACHE = "calais-v6";
 var FILES = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ var FILES = [
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
+  "./phare-icon.png",
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(
