@@ -69,6 +69,11 @@ window.PHARE_RIGHTS = {
         "Ne laisse pas passer les jours. Demande de l'aide tout de suite.",
       legal:
         "À valider : article 388 du Code civil, délais, aide juridictionnelle.",
+      help: [
+        { label: "Les avocats", kind: "cat", value: "legal" },
+        { label: "Le Défenseur des droits", kind: "cat", value: "legal" },
+        { label: "Les permanences juridiques", kind: "cat", value: "legal" },
+      ],
       status: "a_valider",
     },
     {
@@ -185,6 +190,12 @@ window.PHARE_RIGHTS = {
       ],
       warning: "Tu n'es pas responsable. Demande de l'aide.",
       legal: "À valider : protection des victimes de traite.",
+      help: [
+        { label: "Le 3919 (violences faites aux femmes)", tel: "3919" },
+        { label: "Le 119 (enfants en danger)", tel: "119" },
+        { label: "Le 17 (Police)", tel: "17" },
+        { label: "Le Défenseur des droits", kind: "cat", value: "legal" },
+      ],
       status: "a_valider",
     },
     {
@@ -205,6 +216,11 @@ window.PHARE_RIGHTS = {
       ],
       warning: "L'application informe. Elle ne décide pas à ta place.",
       legal: "À valider avec les acteurs du secours en mer.",
+      help: [
+        { label: "Le CROSS maritime", kind: "cat", value: "emergency" },
+        { label: "Le 196 (urgence en mer)", tel: "196" },
+        { label: "Le 112 (numéro d'urgence)", tel: "112" },
+      ],
       status: "a_valider",
     },
   ],
