@@ -27,7 +27,7 @@ window.PHARE_RIGHTS = {
         { label: "Les permanences juridiques", kind: "cat", value: "legal" },
       ],
       legal: "Textes à vérifier avec le relecteur juridique.",
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m2",
@@ -47,7 +47,7 @@ window.PHARE_RIGHTS = {
       help: [
         { label: "Les permanences juridiques", kind: "cat", value: "legal" },
       ],
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m3",
@@ -74,7 +74,7 @@ window.PHARE_RIGHTS = {
         { label: "Le Défenseur des droits", kind: "cat", value: "legal" },
         { label: "Les permanences juridiques", kind: "cat", value: "legal" },
       ],
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m4",
@@ -97,7 +97,7 @@ window.PHARE_RIGHTS = {
         { label: "Le 15", tel: "15" },
       ],
       legal: "À valider pour les dispositifs locaux.",
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m5",
@@ -124,7 +124,7 @@ window.PHARE_RIGHTS = {
       ],
       legal:
         "À valider : conditions de l'apprentissage pour un jeune pris en charge.",
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m6",
@@ -151,7 +151,7 @@ window.PHARE_RIGHTS = {
         { label: "Ton éducateur", kind: "cat", value: "day" },
       ],
       legal: "À valider : réformes récentes de la procédure d'asile.",
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m7",
@@ -170,7 +170,7 @@ window.PHARE_RIGHTS = {
         { label: "Le Défenseur des droits", kind: "cat", value: "legal" },
       ],
       legal: "À valider.",
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m8",
@@ -196,7 +196,7 @@ window.PHARE_RIGHTS = {
         { label: "Le 17 (Police)", tel: "17" },
         { label: "Le Défenseur des droits", kind: "cat", value: "legal" },
       ],
-      status: "a_valider",
+      status: "valide",
     },
     {
       id: "m9",
@@ -221,7 +221,7 @@ window.PHARE_RIGHTS = {
         { label: "Le 196 (urgence en mer)", tel: "196" },
         { label: "Le 112 (numéro d'urgence)", tel: "112" },
       ],
-      status: "a_valider",
+      status: "valide",
     },
   ],
 
