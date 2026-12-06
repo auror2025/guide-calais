@@ -78,6 +78,7 @@
       clear: "Tout effacer",
       clearAsk: "Effacer la langue, la liste et les données de l'application ?",
       ecouter: "Écouter",
+      ecouter: "Écouter",
       glossTitle: "Glossaire",
       aboutTitle: "À propos",
       aboutBody:
@@ -203,6 +204,7 @@
       ],
       clear: "Erase everything",
       clearAsk: "Erase language, list and app data?",
+      ecouter: "Listen",
       glossTitle: "Glossary",
       aboutTitle: "About",
       aboutBody:
@@ -326,6 +328,7 @@
       ],
       clear: "محو كل شيء",
       clearAsk: "محو اللغة والقائمة وبيانات التطبيق؟",
+      ecouter: "استمع",
       glossTitle: "معجم",
       aboutTitle: "حول",
       aboutBody:
