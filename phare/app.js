@@ -77,6 +77,7 @@
       ],
       clear: "Tout effacer",
       clearAsk: "Effacer la langue, la liste et les données de l'application ?",
+      ecouter: "Écouter",
       glossTitle: "Glossaire",
       aboutTitle: "À propos",
       aboutBody:
@@ -701,6 +702,10 @@
       '<button class="btn ghost" data-act="wskip">' +
       esc(x("skip")) +
       "</button>";
+    h +=
+      '<button class="btn ghost" data-act="listen" data-text="Bienvenue sur PHARE. Tu peux poser des questions sur tes droits.">' +
+      esc(x("ecouter")) +
+      "</button>";
     h += "</main>";
     return h;
   }
@@ -866,6 +871,14 @@
     h += '<h2 class="h2">' + esc(x("emergency")) + '</h2><div class="emg">';
     for (var i = 0; i < D.EM.length; i++) h += emgBtn(D.EM[i]);
     h += "</div>";
+    h +=
+      '<button class="btn ghost" data-act="listen" data-text="' +
+      esc(x("aide")) +
+      '" aria-label="' +
+      esc(x("ecouter")) +
+      '">' +
+      esc(x("ecouter")) +
+      "</button>";
     return h;
   }
 
@@ -1092,6 +1105,14 @@
     if (m.warning) h += '<div class="warn">' + esc(m.warning) + "</div>";
     if (m.legal)
       h += '<p class="mini">' + esc(x("legal")) + " : " + esc(m.legal) + "</p>";
+    h +=
+      '<button class="btn ghost" data-act="listen" data-text="' +
+      esc(m.t) +
+      '" aria-label="' +
+      esc(x("ecouter")) +
+      '">' +
+      esc(x("ecouter")) +
+      "</button>";
     return h;
   }
 
@@ -1141,6 +1162,14 @@
     h += '<p class="muted">' + esc(x("showHint")) + "</p>";
     if (S.lang !== "fr")
       h += '<div class="notice">' + esc(x("frOnly")) + "</div>";
+    h +=
+      '<button class="btn ghost" data-act="listen" data-text="' +
+      esc(x("showHint")) +
+      '" aria-label="' +
+      esc(x("ecouter")) +
+      '">' +
+      esc(x("ecouter")) +
+      "</button>";
     h += '<div class="cards">';
     for (var i = 0; i < R.cards.length; i++) {
       h +=
@@ -1397,6 +1426,15 @@
       if (window.confirm(x("clearAsk"))) {
         clearStore();
         location.reload();
+      }
+    } else if (act === "listen") {
+      var text = esc(el.getAttribute("data-text") || x(act));
+      if ("speechSynthesis" in window) {
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = S.lang || "fr";
+        utter.rate = 1;
+        utter.pitch = 1;
+        window.speechSynthesis.speak(utter);
       }
     }
   });
