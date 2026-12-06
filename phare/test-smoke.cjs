@@ -175,6 +175,7 @@ click("about");
 ok(text().indexOf("PHARE ne remplace pas un avocat") >= 0, "écran 16 à propos");
 click("menu");
 ok(text().indexOf("Texte plus grand") >= 0, "menu accessible");
+ok(text().indexOf("Calais Now") >= 0, "menu avec lien Calais Now");
 click("big");
 ok(document.documentElement.className === "big", "texte plus grand actif");
 click("big");

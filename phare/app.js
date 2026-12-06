@@ -1244,6 +1244,10 @@
       esc(x("glossTitle")) +
       "</b></button>";
     h +=
+      '<button class="mi" data-act="about"><b>' +
+      esc(x("about")) +
+      "</b></button>";
+    h +=
       '<a class="mi" href="' +
       esc(D.CALAIS_NOW_URL) +
       '"><b>' +
@@ -1251,10 +1255,6 @@
       "</b><span>" +
       esc(x("calaisNowSub")) +
       "</span></a>";
-    h +=
-      '<button class="mi" data-act="about"><b>' +
-      esc(x("about")) +
-      "</b></button>";
     return h + "</div>";
   }
 
