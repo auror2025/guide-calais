@@ -22,7 +22,7 @@ Le service worker ne s'active qu'en HTTPS ou sur `localhost`.
   Tous les modules sont au statut `a_valider`
 - `app.js` : navigation, langues FR / EN / AR, horaires, « ouvert maintenant »,
   texte plus grand, Quitter vite
-- `sw.js` : cache `phare-v5`
+- `sw.js` : cache `phare-v6`
 - `manifest.json` : installation PWA
 - `icons/` : icônes dérivées du logo validé (192, 512, maskable, Apple,
   favicons)

@@ -3,7 +3,7 @@ var LANGS = window.NAG_LANGS,
   L = window.NAG_L,
   N = window.NAG_N;
 /* Adresse de PHARE. A remplacer par l'adresse publique avant publication. */
-var PHARE_URL = "phare/index.html";
+var PHARE_URL = "https://phare-calais.netlify.app/";
 var T = {
   fr: {
     nm: "Fran\u00e7ais",
