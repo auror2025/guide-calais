@@ -1,5 +1,5 @@
 /* PHARE - service worker. Un cache par application. */
-var CACHE = "phare-v6";
+var CACHE = "phare-v7";
 
 var FILES = [
   "./",
