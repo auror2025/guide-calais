@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const BODY = `<header class="top"><div class="w">
 <button class="ib" data-act="theme" aria-label="Theme"><span id="thI"></span></button>
-<div class="bd" id="bdT">Guide Calais</div>
+<div class="bd" id="bdT">Calais Now</div>
 <span class="pil" id="np"><i></i><span id="npT">-</span></span>
 <button class="ib" data-act="lang" aria-label="Langue"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></button>
 </div></header>
@@ -31,7 +31,7 @@ async function main() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Guide Calais ${version}</title>
+<title>Calais Now ${version}</title>
 <style>
 ${css}
 </style>

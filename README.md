@@ -49,6 +49,27 @@ app.js lit les variables définies par les deux autres.
 8. Redéployer
 9. Ouvrir build.html, télécharger le fichier WhatsApp, le diffuser
 
+## Robot de veille (proposition, pas publication)
+
+`.github/workflows/watch-nag.yml` tourne chaque jour à 07:00 UTC.
+
+1. `robot/watch.mjs` liste le dossier Drive et détecte un PDF plus récent.
+2. Il télécharge la référence dans `robot/downloads/` (non versionné).
+3. `robot/extract.mjs` extrait le texte et produit `robot/proposal-data.js` au format `data.js`.
+4. `robot/check.mjs` bloque la proposition si : schéma invalide, catégorie inconnue, moins de 60 % des services actuels, plus de 25 % de suppressions, ou numéros d'urgence modifiés.
+5. Le workflow pousse une branche `proposition/<mois>` et ouvre une issue de validation.
+
+Le robot ne modifie jamais `data.js`, `sw.js` ni le snapshot. Après validation humaine :
+
+1. comparer la proposition au PDF source ;
+2. reporter les changements utiles dans `data.js` ;
+3. incrémenter `sw.js` ;
+4. régénérer le snapshot (`build.html`) ;
+5. commit puis déploiement.
+
+Variables GitHub : `GDRIVE_API_KEY` (optionnel), `LLM_API_KEY`, `LLM_API_URL`, `LLM_MODEL`.
+Si les numéros d'urgence changent réellement, relancer le contrôle avec `ALLOW_EMERGENCY_CHANGE=1` après vérification du PDF.
+
 ## Accueil « Ma journée »
 
 L'accueil ne répète plus l'heure dans chaque ligne. Il affiche :

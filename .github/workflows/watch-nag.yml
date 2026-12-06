@@ -56,19 +56,6 @@ jobs:
           git add robot/ && git commit -m "Guide ${{ steps.report.outputs.month }} a valider" || exit 0
           git push -f origin "proposition/${{ steps.report.outputs.month }}"
 
-      - name: Generer le fichier unique WhatsApp
-        if: steps.report.outputs.new == 'true'
-        run: |
-          node robot/bundle.mjs
-          mkdir -p dist
-          mv NAG-Calais-*.html dist/ 2>/dev/null || true
-
-      - name: Joindre le fichier unique a la proposition
-        if: steps.report.outputs.new == 'true'
-        run: |
-          git add dist/ && git commit -m "Fichier unique ${{ steps.report.outputs.month }}" || exit 0
-          git push -f origin "proposition/${{ steps.report.outputs.month }}"
-
       - name: Ouvrir l'issue de validation
         if: steps.report.outputs.new == 'true'
         uses: actions/github-script@v7
