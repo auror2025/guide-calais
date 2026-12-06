@@ -1010,7 +1010,7 @@
         esc(x("adultBody")) +
         '</p><a class="btn ghost" href="' +
         esc(D.CALAIS_NOW_URL) +
-        '">' +
+        '" target="_blank">' +
         esc(x("openCalaisNow")) +
         "</a></div>";
     }
@@ -1250,7 +1250,7 @@
     h +=
       '<a class="mi" href="' +
       esc(D.CALAIS_NOW_URL) +
-      '"><b>' +
+      '" target="_blank"><b>' +
       esc(x("calaisNow")) +
       "</b><span>" +
       esc(x("calaisNowSub")) +
