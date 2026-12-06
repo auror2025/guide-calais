@@ -1,11 +1,11 @@
 {
-  "runAt": "2026-12-03T19:40:18.050Z",
+  "runAt": "2026-12-06T16:09:46.125Z",
   "folderId": "1Qh2J7BmFZ1PEFPhCCnhKuedH4inxbtAg",
   "totalGuides": 14,
   "latestMonth": "2026-12",
   "referenceFile": "English Calais NAG December 2026.pdf",
-  "currentManifestMonth": "2026-10",
-  "isNewMonth": true,
+  "currentManifestMonth": "2026-12",
+  "isNewMonth": false,
   "changed": [],
   "languages": [
     {
@@ -64,7 +64,5 @@
       "lang": "አማርኛ Ahmaric",
       "month": "2026-11"
     }
-  ],
-  "downloaded": "robot/downloads/reference-2026-12.pdf",
-  "sha256": "5f46e7358e4fae1f0861cb1a7516a6ac8864fc525ea9eb80b0849fe6305d33b3"
+  ]
 }
