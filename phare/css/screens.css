@@ -109,6 +109,25 @@
   gap: 10px;
 }
 
+.tilerow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--tap-gap);
+}
+
+.tilerow .tile {
+  flex: 1;
+  min-width: 0;
+}
+
+.tileaudio {
+  align-self: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 20px;
+}
+
 .tile {
   min-height: 104px;
   border: 1px solid var(--line);
@@ -329,7 +348,29 @@
 .term p {
   margin: 4px 0 0;
   color: var(--mut);
-  font-size: 15px;
+  font-size: var(--fs-base);
+}
+
+/* Mot du glossaire dans une fiche : souligné, ouvre la définition. */
+.glink {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.glink:hover,
+.glink:focus-visible {
+  text-decoration-style: solid;
+  background: var(--jaune-soft, #fdf3d0);
+  color: var(--ink);
 }
 
 /* Menu */

@@ -6,7 +6,7 @@
 
   function neutral() {
     return (
-      '<main class="w pad neutral"><p class="kicker">' +
+      '<main class="w pad neutral" tabindex="-1" id="neutral-page"><p class="kicker">' +
       esc(t("panicTitle")) +
       '</p><div class="wx">☁</div><h1 class="h1">Calais</h1><p class="lead">' +
       esc(t("panicBody")) +
@@ -24,12 +24,18 @@
     s.ori = null;
     s.sos = false;
     try {
-      history.replaceState(null, "", location.pathname);
+      history.replaceState(
+        { screen: "neutral", params: {}, stack: [] },
+        "",
+        location.pathname,
+      );
     } catch (e) {}
     var app = document.getElementById("app");
     if (app) app.innerHTML = neutral();
     document.title = t("panicTitle");
     window.scrollTo(0, 0);
+    var page = document.getElementById("neutral-page");
+    if (page && page.focus) page.focus();
   }
 
   window.PHARE = window.PHARE || {};

@@ -9,11 +9,29 @@
 }
 
 .top .w {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--tap-gap);
   min-height: 58px;
   direction: ltr;
+}
+
+.ht {
+  text-align: center;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.hr {
+  display: flex;
+  align-items: center;
+  gap: var(--tap-gap);
 }
 
 .bd {
@@ -391,6 +409,19 @@
   font-size: 72px;
   line-height: 1;
   color: var(--mut);
+}
+
+.picto {
+  font-size: 48px;
+  margin: 0;
+}
+
+.mt {
+  margin-top: 16px;
+}
+
+.mt-sm {
+  margin-top: 12px;
 }
 
 #nl-badge-frame {

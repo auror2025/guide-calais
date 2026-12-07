@@ -42,6 +42,60 @@
     return l === "ar" || l === "ps" || l === "prs" ? "rtl" : "ltr";
   }
 
+  /* Souligne les mots du glossaire dans un texte et les rend cliquables
+     (C.17). Le texte est échappé au passage. */
+  var linkRe = null;
+  var linkMap = null;
+  var linkLang = null;
+
+  function buildLinks() {
+    if (linkRe && linkLang === lang()) return;
+    linkRe = null;
+    linkMap = null;
+    linkLang = lang();
+    var glossary = window.PHARE.glossary || [];
+    var parts = [];
+    var map = {};
+    for (var i = 0; i < glossary.length; i++) {
+      var term = content(glossary[i].term).text;
+      if (!term) continue;
+      map[term.toLowerCase()] = glossary[i].id;
+      parts.push(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    }
+    if (!parts.length) return;
+    try {
+      linkRe = new RegExp(
+        "(?<![\\p{L}\\p{N}])(" + parts.join("|") + ")(?![\\p{L}\\p{N}])",
+        "giu",
+      );
+      linkMap = map;
+    } catch (e) {
+      linkRe = null;
+    }
+  }
+
+  function glink(text) {
+    var esc = window.PHARE.dom.esc;
+    var raw = String(text == null ? "" : text);
+    buildLinks();
+    if (!linkRe) return esc(raw);
+    var pieces = raw.split(linkRe);
+    var out = "";
+    for (var i = 0; i < pieces.length; i++) {
+      var piece = pieces[i];
+      var id = i % 2 === 1 ? linkMap[String(piece).toLowerCase()] : null;
+      if (id)
+        out +=
+          '<button class="glink" data-act="gloss-term" data-id="' +
+          esc(id) +
+          '">' +
+          esc(piece) +
+          "</button>";
+      else out += esc(piece);
+    }
+    return out;
+  }
+
   function count() {
     return fallbacks;
   }
@@ -58,4 +112,5 @@
   window.PHARE.i18n.lang = lang;
   window.PHARE.i18n.fallbackCount = count;
   window.PHARE.i18n.resetFallbackCount = resetCount;
+  window.PHARE.i18n.glink = glink;
 })();

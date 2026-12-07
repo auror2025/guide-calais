@@ -3,6 +3,7 @@
   "use strict";
   var t = window.PHARE.i18n.t;
   var content = window.PHARE.i18n.content;
+  var glink = window.PHARE.i18n.glink;
   var esc = window.PHARE.dom.esc;
 
   function listBlock(title, items, cls) {
@@ -10,7 +11,7 @@
     var h = '<h2 class="h2">' + esc(title) + "</h2>";
     h += '<ul class="list ' + (cls || "") + '">';
     for (var i = 0; i < items.length; i++) {
-      h += "<li>" + esc(items[i]) + "</li>";
+      h += "<li>" + glink(items[i]) + "</li>";
     }
     return h + "</ul>";
   }
@@ -54,15 +55,28 @@
       h += '<p class="notice">' + esc(t("fallbackBanner")) + "</p>";
     h += '<p class="kicker">' + esc(t("step")) + " " + esc(mod.number) + "</p>";
     h += '<h1 class="h1">' + esc(title.text) + "</h1>";
-    h += '<p class="key">' + esc(key.text) + "</p>";
+    h += '<p class="key">' + glink(key.text) + "</p>";
     h += listBlock(t("points"), content(mod.know).text);
     h += listBlock(t("askBlock"), content(mod.canAsk).text);
     var helps = (mod.whoHelps || []).map(helpButton).join("");
     if (helps) h += '<h2 class="h2">' + esc(t("helpBlock")) + "</h2>" + helps;
     if (mod.warning) {
       var w = content(mod.warning);
-      if (w.text) h += '<p class="warn">' + esc(w.text) + "</p>";
+      if (w.text) h += '<p class="warn">' + glink(w.text) + "</p>";
     }
+    h +=
+      '<button class="btn ghost" data-act="speak" data-id="module-' +
+      esc(mod.id) +
+      '">' +
+      esc(t("listen")) +
+      "</button>";
+    if (mod.id === "mod-04")
+      h +=
+        '<a class="btn ghost" href="' +
+        esc(window.PHARE.calaisNowUrl) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        esc(t("calaisHealth")) +
+        "</a>";
     if (mod.cards && mod.cards.length) {
       h += '<h2 class="h2">' + esc(t("resultCards")) + "</h2>";
       h += '<div class="chips">';

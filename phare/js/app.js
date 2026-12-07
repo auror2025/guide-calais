@@ -30,20 +30,52 @@
 
   /* ── Coque ─────────────────────────────────────────────── */
 
+  function shortTitle() {
+    var map = {
+      home: t("tabNow"),
+      aide: t("shortAide"),
+      minor: t("minorShort"),
+      major: t("shortMajor"),
+      show: t("tabShow"),
+      card: t("shortCard"),
+      ori: t("situation"),
+      oriResults: t("situation"),
+      p72: t("shortP72"),
+      parcours: t("shortParcours"),
+      rights: t("tabRights"),
+      module: t("tabRights"),
+      where: t("tabWhere"),
+      place: t("shortPlace"),
+      docs: t("docsMenu"),
+      gloss: t("glossMenu"),
+      glossTerm: t("glossMenu"),
+      sea: t("shortSea"),
+      about: t("about"),
+      team: t("teamAccess"),
+      menu: t("menu"),
+      adult: t("shortAdult"),
+      neutral: t("panicTitle"),
+    };
+    return map[S.screen] || t("app");
+  }
+
   function header() {
     return (
       '<header class="top"><div class="w">' +
       '<button class="ib" data-act="lang" aria-label="' +
       esc(t("langMenu")) +
       '">🌐</button>' +
-      '<span class="bd"><span class="mark"></span>PHARE</span>' +
+      '<span class="ht">' +
+      esc(shortTitle()) +
+      "</span>" +
+      '<span class="hr">' +
       '<button class="ib" data-act="menu" aria-label="' +
       esc(t("menu")) +
       '">☰</button>' +
       '<button class="ib quit" data-act="quit" aria-label="' +
       esc(t("quit")) +
       '">✕</button>' +
-      "</div></header>"
+      "</span></div></header>"
     );
   }
 
@@ -144,8 +176,11 @@
       ["welcome2t", "welcome2d"],
       ["welcome3t", "welcome3d"],
     ];
+    var icons = ["⚖️", "🔒", "✕"];
     var h =
-      '<main class="w pad welcome"><div class="brand small"><span class="mark big"></span></div><div class="wicon">✦</div><h1 class="h1">' +
+      '<main class="w pad welcome"><div class="brand small"><span class="mark big"></span></div><div class="wicon" aria-hidden="true">' +
+      icons[step] +
+      '</div><h1 class="h1">' +
       esc(t(keys[step][0])) +
       '</h1><p class="lead">' +
       esc(t(keys[step][1])) +
@@ -165,20 +200,28 @@
     return h;
   }
 
-  function tile(act, id, icon, label, sub, danger) {
+  function tile(act, id, icon, label, sub, danger, speakId) {
     return (
-      '<button class="tile' +
+      '<div class="tilerow"><button class="tile' +
       (danger ? " danger" : "") +
       '" data-act="' +
       act +
       '" data-id="' +
       esc(id) +
-      '"><span class="ticon">' +
+      '"><span class="ticon" aria-hidden="true">' +
       icon +
       "</span><span>" +
       esc(label) +
       (sub ? '<br><span class="sub">' + esc(sub) + "</span>" : "") +
-      "</span></button>"
+      "</span></button>" +
+      (speakId
+        ? '<button class="ib tileaudio" data-act="speak" data-id="' +
+          esc(speakId) +
+          '" aria-label="' +
+          esc(t("listen")) +
+          '">🔊</button>'
+        : "") +
+      "</div>"
     );
   }
 
@@ -189,10 +232,42 @@
       '</h1><p class="muted">' +
       esc(t("homeSub")) +
       '</p><div class="tiles">' +
-      tile("go", "aide", "🤝", t("tileAide"), t("tileAideSub")) +
-      tile("go", "minor", "🛡️", t("tileMinor"), t("tileMinorSub")) +
-      tile("go", "major", "⚖️", t("tileMajor"), t("tileMajorSub")) +
-      tile("go", "show", "💬", t("tileShow"), t("tileShowSub")) +
+      tile(
+        "go",
+        "aide",
+        "🤝",
+        t("tileAide"),
+        t("tileAideSub"),
+        false,
+        "home-aide",
+      ) +
+      tile(
+        "go",
+        "minor",
+        "🛡️",
+        t("tileMinor"),
+        t("tileMinorSub"),
+        false,
+        "home-minor",
+      ) +
+      tile(
+        "go",
+        "major",
+        "⚖️",
+        t("tileMajor"),
+        t("tileMajorSub"),
+        false,
+        "home-major",
+      ) +
+      tile(
+        "go",
+        "show",
+        "💬",
+        t("tileShow"),
+        t("tileShowSub"),
+        false,
+        "home-show",
+      ) +
       '</div><button class="btn ghost tonight" data-act="ori-start">' +
       esc(t("tonight")) +
       '</button><p class="mini">' +
@@ -253,12 +328,31 @@
       "</button>";
     h += '<a class="btn ghost" href="tel:112">📞 ' + esc(t("callBtn")) + "</a>";
     h += "</div>";
-    if (!openSleep.length)
+    if (!openSleep.length) {
       h += '<p class="notice">' + esc(t("noOpenSleep")) + "</p>";
+      var closedSleep = rp.filtered("", "sleep").slice(0, 3);
+      if (closedSleep.length)
+        h +=
+          '<div class="cards mt-sm">' +
+          closedSleep.map(rp.card).join("") +
+          "</div>";
+      var e115 = D.emergency.filter(function (x) {
+        return x.id === "num-115";
+      })[0];
+      if (e115)
+        h +=
+          '<a class="btn ghost" href="tel:' +
+          esc(e115.number) +
+          '"><b>' +
+          esc(e115.number) +
+          "</b> · " +
+          esc(content(e115.label).text) +
+          "</a>";
+    }
     h += '<h2 class="h2">' + esc(t("emergencyTitle")) + "</h2>";
     h += '<p class="mini">' + esc(t("emergencySub")) + "</p>" + emgButtons();
     h +=
-      '<p class="mini" style="margin-top:16px"><a href="' +
+      '<p class="mini mt"><a href="' +
       esc(D.calaisNowUrl) +
       '" target="_blank" rel="noopener noreferrer">' +
       esc(t("calaisMore")) +
@@ -409,13 +503,13 @@
       esc(t("orTitle")) +
       '</h1><p class="muted">' +
       esc(t("orIntro")) +
-      '</p><div class="or-progress"><i style="width:' +
-      Math.round((n / 5) * 100) +
-      '%"></i></div><p class="kicker">' +
+      '</p><div class="or-progress"><i></i></div><p class="kicker">' +
       esc(t("orProgress", { n: n })) +
       '</p><h2 class="or-q">' +
       esc(content(q.q).text) +
-      '</h2><div class="or-opts">';
+      '</h2><button class="btn ghost" data-act="speak" data-id="ori-q">' +
+      esc(t("listen")) +
+      '</button><div class="or-opts">';
     for (var i = 0; i < q.options.length; i++) {
       var o = q.options[i];
       h +=
@@ -433,8 +527,7 @@
         '<button class="btn ghost" data-act="ori-back">' +
         esc(t("orBack")) +
         "</button>";
-    h +=
-      '<p class="mini" style="margin-top:14px">' + esc(t("orPrivacy")) + "</p>";
+    h += '<p class="mini mt-sm">' + esc(t("orPrivacy")) + "</p>";
     return h;
   }
 
@@ -546,7 +639,9 @@
       esc(t("p72Title")) +
       '</h1><p class="muted">' +
       esc(t("p72Hint")) +
-      "</p>";
+      '</p><button class="btn ghost" data-act="speak" data-id="p72">' +
+      esc(t("listen")) +
+      "</button>";
     h += '<div class="path72">';
     for (var i = 0; i < D.parcours72.length; i++) {
       var phase = D.parcours72[i];
@@ -576,7 +671,9 @@
       esc(t("pathTitle")) +
       '</h1><p class="muted">' +
       esc(t("pathHint")) +
-      "</p>";
+      '</p><button class="btn ghost" data-act="speak" data-id="parcours">' +
+      esc(t("listen")) +
+      "</button>";
     h += '<div class="path">';
     for (var i = 0; i < D.parcoursMna.length; i++) {
       var st = D.parcoursMna[i];
@@ -685,13 +782,10 @@
         "</button>";
       h += emgButtons();
     } else {
-      h +=
-        '<div class="cards" style="margin-top:12px">' +
-        list.map(rp.card).join("") +
-        "</div>";
+      h += '<div class="cards mt-sm">' + list.map(rp.card).join("") + "</div>";
     }
     h +=
-      '<p class="mini" style="margin-top:16px"><a href="' +
+      '<p class="mini mt"><a href="' +
       esc(D.calaisNowUrl) +
       '" target="_blank" rel="noopener noreferrer">' +
       esc(t("calaisNowCta")) +
@@ -761,11 +855,35 @@
       h +=
         '<div class="term"><b>' +
         esc(content(g.term).text) +
-        "</b><p>" +
+        '</b> <button class="ib" data-act="speak" data-id="gloss-' +
+        esc(g.id) +
+        '" aria-label="' +
+        esc(t("listen")) +
+        '">🔊</button><p>' +
         esc(content(g.def).text) +
         "</p></div>";
     }
     return h + "</div>";
+  }
+
+  function glossTermScreen() {
+    var g = D.glossary.filter(function (x) {
+      return x.id === S.params.id;
+    })[0];
+    if (!g) return '<p class="empty">' + esc(t("noResults")) + "</p>";
+    return (
+      '<p class="kicker">' +
+      esc(t("glossTitle")) +
+      '</p><h1 class="h1">' +
+      esc(content(g.term).text) +
+      '</h1><p class="lead">' +
+      esc(content(g.def).text) +
+      '</p><button class="btn primary" data-act="speak" data-id="gloss-' +
+      esc(g.id) +
+      '">' +
+      esc(t("listen")) +
+      "</button>"
+    );
   }
 
   function seaScreen() {
@@ -855,8 +973,7 @@
     h += '<button data-act="code" data-id="0">0</button>';
     h += '<button data-act="code-ok">OK</button>';
     h += "</div>";
-    h +=
-      '<p class="mini" style="margin-top:16px">' + esc(t("teamWarn")) + "</p>";
+    h += '<p class="mini mt">' + esc(t("teamWarn")) + "</p>";
     return h;
   }
 
@@ -874,7 +991,13 @@
     h +=
       '<h2 class="h2">' + esc(t("teamDelays")) + '</h2><ul class="team-list">';
     h +=
-      "<li>Relecture juridique : tous les 3 mois.</li><li>Horaires et contacts : chaque mois.</li><li>Relecture complète : chaque année.</li>";
+      "<li>" +
+      esc(t("teamDelay1")) +
+      "</li><li>" +
+      esc(t("teamDelay2")) +
+      "</li><li>" +
+      esc(t("teamDelay3")) +
+      "</li>";
     h += "</ul>";
     h += '<h2 class="h2">' + esc(t("teamModules")) + "</h2>";
     var re = D.team.toRecheck();
@@ -908,13 +1031,17 @@
       " · " +
       esc(v.cacheName) +
       "</p>";
+    h +=
+      '<p class="mini">' +
+      esc(t("teamFallbacks", { n: D.i18n.fallbackCount() })) +
+      "</p>";
     h += '<h2 class="h2">' + esc(t("teamJournal")) + "</h2>";
     var inv = D.team.invalidModules();
     if (!inv.length) h += '<p class="mini">' + esc(t("teamNoInvalid")) + "</p>";
     else {
       h += '<ul class="team-list">';
       for (var m = 0; m < inv.length; m++)
-        h += "<li>" + esc(inv[m].id || "sans id") + "</li>";
+        h += "<li>" + esc(inv[m].id || t("teamNoId")) + "</li>";
       h += "</ul>";
     }
     h +=
@@ -1029,6 +1156,8 @@
         return docsScreen();
       case "gloss":
         return glossScreen();
+      case "glossTerm":
+        return glossTermScreen();
       case "sea":
         return seaScreen();
       case "about":
@@ -1071,6 +1200,19 @@
       app.innerHTML = shell(inner());
     }
     window.scrollTo(0, 0);
+
+    /* Barre de progression de l'orienteur (sans style inline, CSP stricte). */
+    if (S.screen === "ori" && app.querySelector) {
+      var bar = app.querySelector(".or-progress i");
+      var st = D.orienteur.current();
+      if (bar) bar.style.width = Math.round(((st.step + 1) / 5) * 100) + "%";
+    }
+
+    /* Carte plein écran : le focus part sur le bouton de fermeture. */
+    if (S.screen === "card" && app.querySelector) {
+      var close = app.querySelector('[data-act="back"]');
+      if (close && close.focus) close.focus();
+    }
   }
 
   /* ── Parole (Web Speech API, hors ligne) ───────────────── */
@@ -1115,6 +1257,34 @@
       return keys ? t(keys[0]) + ". " + t(keys[1]) : "";
     }
     if (id === "aide") return t("aideTitle") + ". " + t("aideSub");
+    if (id === "p72") {
+      var parts72 = [t("p72Title")];
+      for (var pi = 0; pi < D.parcours72.length; pi++) {
+        parts72.push(content(D.parcours72[pi].title).text);
+        for (var ii = 0; ii < D.parcours72[pi].items.length; ii++)
+          parts72.push(content(D.parcours72[pi].items[ii]).text);
+      }
+      return parts72.join(". ");
+    }
+    if (id === "parcours") {
+      var partsMna = [t("pathTitle")];
+      for (var si = 0; si < D.parcoursMna.length; si++)
+        partsMna.push(
+          content(D.parcoursMna[si].title).text +
+            ". " +
+            content(D.parcoursMna[si].desc).text,
+        );
+      return partsMna.join(". ");
+    }
+    if (id === "ori-q") {
+      var st = D.orienteur.current();
+      var qq = D.orienteurQuestions[st.step];
+      if (!qq) return "";
+      var parts = [content(qq.q).text];
+      for (var oi = 0; oi < qq.options.length; oi++)
+        parts.push(content(qq.options[oi].label).text);
+      return parts.join(". ");
+    }
     if (id && id.indexOf("place-") === 0) {
       var place = D.places.filter(function (p) {
         return p.id === id.slice(6);
@@ -1125,6 +1295,21 @@
         ". " +
         content(place.desc).text
       );
+    }
+    if (id && id.indexOf("home-") === 0) {
+      var homeKeys = {
+        "home-aide": ["tileAide", "tileAideSub"],
+        "home-minor": ["tileMinor", "tileMinorSub"],
+        "home-major": ["tileMajor", "tileMajorSub"],
+        "home-show": ["tileShow", "tileShowSub"],
+      }[id];
+      return homeKeys ? t(homeKeys[0]) + ". " + t(homeKeys[1]) : "";
+    }
+    if (id && id.indexOf("gloss-") === 0) {
+      var g = D.glossary.filter(function (x) {
+        return x.id === id.slice(6);
+      })[0];
+      return g ? content(g.term).text + ". " + content(g.def).text : "";
     }
     if (id === "minor") {
       var m1 = D.modules.filter(function (m) {
@@ -1259,6 +1444,9 @@
         break;
       case "card":
         router.go("card", { id: id });
+        break;
+      case "gloss-term":
+        router.go("glossTerm", { id: id });
         break;
       case "cat":
         S.filters.cat = id || "";
