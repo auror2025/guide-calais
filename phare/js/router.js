@@ -59,7 +59,8 @@
     s.params = params || {};
     leaveOri(prev, screen);
     paint();
-    historyWrite("push", snapshot(s));
+    /* D.2 : un écran sensible s'ouvre avec replace, jamais avec push. */
+    historyWrite(isSensitive(screen) ? "replace" : "push", snapshot(s));
   }
 
   function replace(screen, params) {
@@ -97,6 +98,21 @@
     paint();
     historyWrite("replace", snapshot(s));
   }
+
+  /* Bouton retour du navigateur : on restaure l'écran enregistré, jamais
+     un écran sensible (ils ne sont pas empilés dans l'historique). */
+  if (typeof window.addEventListener === "function")
+    window.addEventListener("popstate", function (e) {
+      var st = e.state;
+      if (!st || !st.screen || isSensitive(st.screen)) return;
+      var s = window.PHARE.store.state;
+      var prev = s.screen;
+      s.screen = st.screen;
+      s.params = st.params || {};
+      s.stack = (st.stack || []).slice();
+      leaveOri(prev, s.screen);
+      paint();
+    });
 
   window.PHARE = window.PHARE || {};
   window.PHARE.router = {

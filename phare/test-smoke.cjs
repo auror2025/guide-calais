@@ -151,6 +151,7 @@ ok(text().indexOf("Qu&#39;est-ce qu&#39;il se passe") >= 0, "accueil");
 
 ok(count(/class="tab[ "]/g) === 4, "quatre onglets");
 ok(count(/class="tile"/g) === 4, "quatre tuiles d'accueil");
+ok(text().indexOf('class="ht"') >= 0, "titre court dans l'en-tête");
 ok(
   text().indexOf('aria-label="Quitter vite"') >= 0,
   "bouton quitter vite accessible",
@@ -168,6 +169,13 @@ ok(
   ),
   "les sept numéros d'urgence sont affichés",
 );
+click("sea");
+ok(
+  text().indexOf("196") >= 0 && text().indexOf("196") < text().indexOf("112"),
+  "mer : 196 avant 112 (H-8)",
+);
+ok(text().indexOf("Ta vie compte") >= 0, "mer : message factuel");
+click("back");
 click("back");
 
 /* ── Mineur / majeur ───────────────────────────────────── */
@@ -202,7 +210,15 @@ for (const m of P.modules) {
   click("back");
 }
 
-/* ── Parcours ──────────────────────────────────────────── */
+click("module", "mod-01");
+const gl = text().match(/data-act="gloss-term" data-id="([^"]+)"/);
+ok(!!gl, "mot du glossaire souligné dans une fiche (C.17)");
+if (gl) {
+  click("gloss-term", gl[1]);
+  ok(text().indexOf("Glossaire") >= 0, "définition du glossaire ouverte");
+  click("back");
+}
+click("back");
 
 click("go", "parcours");
 ok(text().indexOf("Le parcours MNA") >= 0, "parcours MNA");
@@ -363,6 +379,10 @@ click("code", "6");
 click("code-ok");
 ok(text().indexOf("Trame d&#39;accueil en maraude") >= 0, "mode équipe ouvert");
 ok(text().indexOf("1.0.0") >= 0, "version en mode équipe");
+ok(
+  text().indexOf("Replis de traduction") >= 0,
+  "compteur de replis en mode équipe (D.3)",
+);
 click("team-exit");
 ok(text().indexOf("À propos") >= 0, "sortie du mode équipe");
 

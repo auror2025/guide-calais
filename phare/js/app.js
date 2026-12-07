@@ -900,13 +900,29 @@
       esc(t("seaSay")) +
       "</p>";
     h += '<p class="desc">' + esc(t("seaChannel")) + "</p>";
-    h += '<h2 class="h2">' + esc(t("seaNumbers")) + "</h2>";
     h +=
-      '<div class="emg"><a class="emgbtn" href="tel:196"><b>196</b><span>' +
-      esc(content(D.emergency[5].label).text) +
-      '</span></a><a class="emgbtn" href="tel:112"><b>112</b><span>' +
-      esc(content(D.emergency[4].label).text) +
-      "</span></a></div>";
+      '<button class="btn ghost" data-act="speak" data-id="sea">' +
+      esc(t("listen")) +
+      "</button>";
+    h += '<h2 class="h2">' + esc(t("seaNumbers")) + "</h2>";
+    var nums = ["num-196", "num-112"]
+      .map(function (id) {
+        return D.emergency.filter(function (e) {
+          return e.id === id;
+        })[0];
+      })
+      .filter(Boolean);
+    h += '<div class="emg">';
+    for (var i = 0; i < nums.length; i++)
+      h +=
+        '<a class="emgbtn" href="tel:' +
+        esc(nums[i].number) +
+        '"><b>' +
+        esc(nums[i].number) +
+        "</b><span>" +
+        esc(content(nums[i].label).text) +
+        "</span></a>";
+    h += "</div>";
     return h;
   }
 
@@ -1257,6 +1273,8 @@
       return keys ? t(keys[0]) + ". " + t(keys[1]) : "";
     }
     if (id === "aide") return t("aideTitle") + ". " + t("aideSub");
+    if (id === "sea")
+      return t("seaKey") + ". " + t("seaSay") + ". " + t("seaChannel");
     if (id === "p72") {
       var parts72 = [t("p72Title")];
       for (var pi = 0; pi < D.parcours72.length; pi++) {
@@ -1562,6 +1580,26 @@
     document.addEventListener("pointerup", function () {
       if (press) window.clearTimeout(press);
       press = null;
+    });
+
+    /* Vue plein écran d'une carte : le focus reste dans la carte. */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || S.screen !== "card") return;
+      var box = document.querySelector(".fullcard");
+      if (!box || !box.querySelectorAll) return;
+      var items = box.querySelectorAll(
+        'button, a[href], [tabindex]:not([tabindex="-1"])',
+      );
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     document.addEventListener("click", function (e) {

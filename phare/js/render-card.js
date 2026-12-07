@@ -54,7 +54,10 @@
       "</p>";
     if (tr.text && tr.text !== card.text.fr)
       h += '<p class="desc" dir="auto">' + esc(tr.text) + "</p>";
-    h += '<p class="muted picto">' + esc(pic(card.pictogram)) + "</p>";
+    h +=
+      '<p class="muted picto" aria-hidden="true">' +
+      esc(pic(card.pictogram)) +
+      "</p>";
     h +=
       '<button class="btn primary" data-act="speak" data-id="' +
       esc(card.id) +
