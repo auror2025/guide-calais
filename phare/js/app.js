@@ -152,7 +152,11 @@
       '</p><div class="dots">';
     for (var i = 0; i < 3; i++)
       h += '<i class="' + (i === step ? "on" : "") + '"></i>';
-    h += '</div><button class="btn primary" data-act="wnext">';
+    h +=
+      '</div><button class="btn ghost" data-act="speak" data-id="welcome">' +
+      esc(t("listen")) +
+      "</button>";
+    h += '<button class="btn primary" data-act="wnext">';
     h += esc(step === 2 ? t("start") : t("next"));
     h +=
       '</button><button class="btn ghost" data-act="wskip">' +
@@ -223,7 +227,9 @@
       esc(t("aideTitle")) +
       '</h1><p class="muted">' +
       esc(t("aideSub")) +
-      "</p>";
+      '</p><button class="btn ghost" data-act="speak" data-id="aide">' +
+      esc(t("listen")) +
+      "</button>";
     h += '<div class="grid2">';
     h +=
       '<button class="btn primary" data-act="catgo" data-id="sleep">🛏️ ' +
@@ -698,7 +704,14 @@
       return x.id === S.params.id;
     })[0];
     if (!p) return '<p class="empty">' + esc(t("noResults")) + "</p>";
-    return rp.screen(p);
+    return (
+      rp.screen(p) +
+      '<button class="btn primary" data-act="speak" data-id="place-' +
+      esc(p.id) +
+      '">' +
+      esc(t("listen")) +
+      "</button>"
+    );
   }
 
   function docItems() {
@@ -1092,6 +1105,27 @@
       })[0];
       return l ? l.label : "";
     }
+    if (id === "welcome") {
+      var step = S.params.step || 0;
+      var keys = [
+        ["welcome1t", "welcome1d"],
+        ["welcome2t", "welcome2d"],
+        ["welcome3t", "welcome3d"],
+      ][step];
+      return keys ? t(keys[0]) + ". " + t(keys[1]) : "";
+    }
+    if (id === "aide") return t("aideTitle") + ". " + t("aideSub");
+    if (id && id.indexOf("place-") === 0) {
+      var place = D.places.filter(function (p) {
+        return p.id === id.slice(6);
+      })[0];
+      if (!place) return "";
+      return (
+        content(place.nameI18n || place.name).text +
+        ". " +
+        content(place.desc).text
+      );
+    }
     if (id === "minor") {
       var m1 = D.modules.filter(function (m) {
         return m.id === "mod-01";
@@ -1321,12 +1355,8 @@
   function start() {
     var app = $("app");
     if (!app) return;
-    var seen = S.seenWelcome;
-    S.screen = seen ? "home" : "lang";
-    S.stack = [];
-    paint();
-    if (seen) return;
 
+    /* Appui long sur le logo (écran À propos) : ouvre le mode équipe. */
     var press = null;
     document.addEventListener("pointerdown", function (e) {
       var el =
@@ -1355,6 +1385,10 @@
       if (act === "none") return;
       handle(act, id);
     });
+
+    S.screen = S.seenWelcome ? "home" : "lang";
+    S.stack = [];
+    paint();
   }
 
   D.app = { paint: paint, start: start, handle: handle, speak: speak };

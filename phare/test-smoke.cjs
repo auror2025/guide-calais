@@ -139,6 +139,7 @@ ok(text().indexOf('data-act="speak"') >= 0, "bouton Écouter sur les langues");
 
 click("setlang", "fr");
 ok(text().indexOf("Tu as des droits.") >= 0, "écran bienvenue");
+ok(text().indexOf('data-id="welcome"') >= 0, "bouton Écouter sur la bienvenue");
 click("wnext");
 ok(text().indexOf("Rien n&#39;est enregistré.") >= 0, "bienvenue étape 2");
 click("wnext");
@@ -159,6 +160,7 @@ ok(
 
 click("go", "aide");
 ok(text().indexOf("Aide maintenant") >= 0, "écran aide maintenant");
+ok(text().indexOf('data-id="aide"') >= 0, "bouton Écouter sur l'aide");
 ok(text().indexOf("Numéros d&#39;urgence") >= 0, "bloc numéros d'urgence");
 ok(
   ["119", "114", "15", "17", "112", "196", "115"].every(
@@ -244,6 +246,12 @@ ok(
   "fiches lieux sans undefined/null" +
     (missing.length ? " -> " + missing.slice(0, 5).join(", ") : ""),
 );
+click("place", P.places[0].id);
+ok(
+  text().indexOf('data-id="place-' + P.places[0].id + '"') >= 0,
+  "bouton Écouter sur une fiche lieu",
+);
+click("tab", "where");
 
 /* ── Cartes à montrer ──────────────────────────────────── */
 
@@ -470,6 +478,87 @@ ok(
 ok(typeof P.app.speak === "function", "bouton Écouter câblé");
 ok(typeof P.orienteur.results === "function", "orienteur hors ligne");
 ok(P.version.cacheName === "phare-v1-0-0", "cache versionné");
+
+/* ── Retour d'un utilisateur déjà passé par la bienvenue ── */
+
+function freshContext(prefill) {
+  const l = {};
+  const local = {
+    getItem: (k) => (k in l ? l[k] : null),
+    setItem: (k, v) => {
+      l[k] = String(v);
+    },
+    removeItem: (k) => {
+      delete l[k];
+    },
+    get length() {
+      return Object.keys(l).length;
+    },
+    key: (i) => Object.keys(l)[i] || null,
+  };
+  Object.assign(l, prefill || {});
+  const doc = {
+    getElementById: (id) => (id === "app" ? app2 : null),
+    documentElement: { lang: "", dir: "", className: "" },
+    addEventListener: (t, f) => {
+      l2[t] = f;
+    },
+    title: "",
+    readyState: "complete",
+  };
+  const app2 = { innerHTML: "" };
+  const l2 = {};
+  const c = {
+    console,
+    document: doc,
+    localStorage: local,
+    navigator: {},
+    location: { protocol: "file:", pathname: "/phare/index.html" },
+    history: { replaceState() {} },
+    scrollTo() {},
+    confirm: () => true,
+    setTimeout,
+    clearTimeout,
+  };
+  c.window = c;
+  c.globalThis = c;
+  vm.createContext(c);
+  for (const f of FILES)
+    vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), c, {
+      filename: f,
+    });
+  return { ctx: c, app: app2, listeners: l2, doc };
+}
+
+const back = freshContext({ "phare.seenWelcome": "1", "phare.lang": "fr" });
+ok(
+  back.app.innerHTML.indexOf("Qu&#39;est-ce qu&#39;il se passe") >= 0,
+  "retour : accueil direct",
+);
+back.listeners.click({
+  target: {
+    closest: () => ({
+      getAttribute: (k) =>
+        k === "data-act" ? "tab" : k === "data-id" ? "rights" : null,
+    }),
+  },
+});
+ok(
+  back.app.innerHTML.indexOf("Comprendre mes droits") >= 0,
+  "retour : les actions répondent",
+);
+back.listeners.click({
+  target: {
+    closest: () => ({
+      getAttribute: (k) =>
+        k === "data-act" ? "menu" : k === "data-id" ? null : null,
+    }),
+  },
+});
+ok(
+  back.app.innerHTML.indexOf("Texte plus grand") >= 0,
+  "retour : menu accessible",
+);
 
 console.log(failures ? failures + " échec(s)" : "tout passe");
 process.exit(failures ? 1 : 0);
