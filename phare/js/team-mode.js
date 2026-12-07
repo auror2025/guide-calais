@@ -40,37 +40,41 @@
   }
 
   function checklist() {
+    var t = window.PHARE.i18n.t;
     return [
-      "Est-ce que tu es en sécurité maintenant ?",
-      "Est-ce que tu as moins de 18 ans ?",
-      "Est-ce que tu es seul ?",
-      "Est-ce que tu as besoin de dormir ce soir ?",
-      "Est-ce que tu as besoin d'un médecin ?",
-      "Est-ce que tu comprends le français ?",
-      "Est-ce que tu veux voir tes droits dans ta langue ?",
+      t("teamQ1"),
+      t("teamQ2"),
+      t("teamQ3"),
+      t("teamQ4"),
+      t("teamQ5"),
+      t("teamQ6"),
+      t("teamQ7"),
     ];
   }
 
   function exportText() {
+    var t = window.PHARE.i18n.t;
     var lines = [];
     lines.push("PHARE " + window.PHARE.version.appVersion);
-    lines.push("Publication : " + window.PHARE.version.publishedAt);
+    lines.push(
+      t("teamExpPublished") + " : " + window.PHARE.version.publishedAt,
+    );
     lines.push("");
-    lines.push("Fiches à revérifier :");
+    lines.push(t("teamExpRecheck"));
     toRecheck().forEach(function (m) {
       lines.push("- " + m.id + " " + (m.title.fr || ""));
     });
     lines.push("");
-    lines.push("Lieux non vérifiés depuis 90 jours :");
+    lines.push(t("teamExpStale"));
     stale().forEach(function (p) {
       lines.push(
         "- " + p.id + " " + (p.name || "") + " (" + p.verifiedAt + ")",
       );
     });
     lines.push("");
-    lines.push("Journal des fiches invalides :");
+    lines.push(t("teamExpJournal"));
     invalidModules().forEach(function (m) {
-      lines.push("- " + (m.id || "sans id"));
+      lines.push("- " + (m.id || t("teamNoId")));
     });
     return lines.join("\n");
   }
