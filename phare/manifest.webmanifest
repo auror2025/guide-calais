@@ -10,6 +10,7 @@
   "background_color": "#13203F",
   "theme_color": "#13203F",
   "lang": "fr",
+  "dir": "ltr",
   "icons": [
     {
       "src": "icons/icon-192.png",

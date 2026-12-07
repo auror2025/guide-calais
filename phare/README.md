@@ -4,28 +4,36 @@ Seconde application du projet, à côté de Calais Now. Elle explique les droits
 des mineurs isolés et des personnes en transit à Calais. HTML, CSS et
 JavaScript purs, hors ligne, sans compte et sans collecte.
 
-Version 0.1 (coque + contenus à valider). Rien n'est publié avant relecture
-juridique.
+Version 1.0.0. Reconstruction complète d'après les deux documents de
+conception et de spécification technique.
 
 ## Ouvrir en local
 
 Double-cliquer sur `phare/index.html` suffit pour tester l'interface.
 Le service worker ne s'active qu'en HTTPS ou sur `localhost`.
 
-## Fichiers
+## Arborescence
 
-- `index.html` : coquille, ordre de chargement `data.js`, `rights.js`, `app.js`
-- `style.css` : thème marine / indigo / jaune, mode sombre automatique, RTL
-- `data.js` : annuaire extrait de Calais Now (78 services, 24 lieux),
-  généré depuis `../data.js` ; à migrer vers `shared/data/` (étape S3)
-- `rights.js` : 9 modules, 7 étapes, cartes à montrer, glossaire, documents.
-  Tous les modules sont au statut `a_valider`
-- `app.js` : navigation, langues FR / EN / AR, horaires, « ouvert maintenant »,
-  texte plus grand, Quitter vite
-- `sw.js` : cache `phare-v6`
-- `manifest.json` : installation PWA
-- `icons/` : icônes dérivées du logo validé (192, 512, maskable, Apple,
-  favicons)
+- `index.html` : coquille et ordre de chargement des scripts
+- `css/` : `tokens`, `base`, `components`, `screens`, `rtl`
+- `shared/` : socle commun réutilisable
+  - `css/reset.css`
+  - `js/storage.js` (clés `phare.*` uniquement), `js/dom.js`
+  - `data/cities.js`, `data/categories.js`, `data/emergency.js` (7 numéros),
+    `data/places.js` (78 lieux, contrat B.3)
+- `data/` : contenus PHARE
+  - `version.js` : version publiée et nom de cache
+  - `modules.js` : 9 fiches juridiques (contrat B.1)
+  - `cards.js` : 12 cartes à montrer (contrat B.2)
+  - `glossary.js`, `parcours.js` (72 h + 7 étapes MNA)
+  - `orienteur-rules.js` : 5 questions, règles sans verdict d'âge
+- `i18n/` : `fr`, `en`, `ar` complets ; `ps`, `prs`, `ti` partiels avec repli
+  documenté sur le français
+- `js/` : `store`, `i18n`, `router`, `render-place`, `render-card`,
+  `render-module`, `orienteur`, `panic`, `freshness`, `team-mode`, `app`
+- `sw.js` : cache `phare-v1-0-0`
+- `manifest.webmanifest` : installation PWA
+- `icons/` : icônes du logo validé
 - `test-smoke.cjs` : test hors navigateur, sans dépendance
 
 ## Test
@@ -34,46 +42,39 @@ Le service worker ne s'active qu'en HTTPS ou sur `localhost`.
 node phare/test-smoke.cjs
 ```
 
-Le test charge les vrais fichiers, simule les clics et vérifie : écrans 0 à 16,
-9 modules, 77 fiches de services, cartes, documents, glossaire, arabe RTL,
-texte plus grand, Quitter vite.
+Le test charge les vrais fichiers, simule les actions et vérifie les écrans,
+les 9 modules, les 78 lieux, les 12 cartes, l'orienteur, l'arabe RTL, le repli
+de langue, le mode équipe, Quitter vite, ainsi que les garde-fous H-1 à H-10
+(aucune ressource externe, aucune donnée nominative, cibles 48 px, texte 18 px,
+fraîcheur 90 jours, etc.).
+
+## Choix techniques
+
+- Scripts classiques et espace de noms global `window.PHARE` plutôt que modules
+  ES : `index.html` reste ouvrable par double-clic (`file://`) et le harnais de
+  test `vm` continue de fonctionner. Seule déviation assumée par rapport à
+  l'arborescence de la spécification.
+- Aucune dépendance, aucune police distante, aucune ressource réseau.
+- La langue, l'échelle de texte, le thème, la liste de documents et l'état de
+  bienvenue sont les seules données locales. « Tout effacer » les supprime.
+- L'orienteur calcule sur l'appareil et ne conserve aucune réponse.
+- Le mode équipe s'ouvre par appui long sur le logo ou par le menu, puis un
+  code à 4 chiffres. Aucune donnée nominative n'y est affichée.
+- L'audio utilise la synthèse vocale du système (Web Speech API), hors ligne.
 
 ## Mise en ligne
 
 1. Faire relire les 9 modules par un professionnel du droit.
-2. Passer chaque module validé de `a_valider` à `valide` dans `rights.js`.
-3. Renseigner les traductions validées par un locuteur (FR seulement pour v0).
-4. Incrémenter `CACHE` dans `sw.js`.
-5. Déployer sur une adresse distincte de Calais Now (sous-domaine ou site
-   statique séparé). Ne pas partager le stockage local.
+2. Passer les modules validés de `a_reverifier` à `publie` dans `data/modules.js`.
+3. Renseigner les traductions validées par un locuteur.
+4. Mettre à jour `data/version.js` puis `CACHE` dans `sw.js`.
+5. Déployer sur une adresse distincte de Calais Now.
 6. Mettre à jour `PHARE_URL` dans `../app.js` avec l'adresse publique.
-
-## Choix de la version 0
-
-- Trois langues : français, anglais, arabe. Les autres langues arrivent après
-  relecture par un locuteur.
-- « Où aller » : Calais seulement. Les autres villes sont annoncées.
-- Pas de carte dessinée : bouton Itinéraire vers OpenStreetMap, qui exige du
-  réseau. Les adresses restent lisibles hors ligne.
-- Le menu secondaire contient : texte plus grand, documents, glossaire,
-  Calais Now, à propos.
-- Aucun historique de navigation n'est créé : Quitter vite remplace l'écran
-  par une page météo neutre.
 
 ## Règles non négociables
 
-- Aucun traqueur, cookie, compte, police externe ni ressource distante.
-- La langue et la liste de documents sont les seules données locales.
-  « Tout effacer » les supprime.
+- Aucun traqueur, cookie, compte ni ressource distante.
 - Aucune promesse : l'application informe et oriente, elle ne décide pas.
-- Les fiches non validées affichent un bandeau de validation.
+- Aucune sortie ne donne un verdict sur l'âge d'une personne.
+- Les fiches non vérifiées affichent un bandeau.
 - Le logo et le nom restent neutres.
-
-## Reste à faire
-
-- Orienteur « Ma situation » (5 questions, sans stockage)
-- Parcours « situation incertaine ou adulte »
-- Mode équipe (sans données nominatives)
-- Traductions pachto, dari, tigrinya + audio
-- Annuaire Boulogne-sur-Mer, Dunkerque, Grande-Synthe
-- Socle commun `shared/` et extraction de Calais Now (étapes S1 à S9)

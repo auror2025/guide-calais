@@ -1,0 +1,36 @@
+/* PHARE — mise en page miroir pour ar, ps et prs. */
+[dir="rtl"] .bd {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+[dir="rtl"] .back {
+  text-align: right;
+}
+
+[dir="rtl"] .list {
+  padding-inline-start: 20px;
+}
+
+[dir="rtl"] .wk b {
+  text-align: left;
+}
+
+[dir="rtl"] .cardl .ttl,
+[dir="rtl"] .fullcard .fc {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .tile,
+[dir="rtl"] .card,
+[dir="rtl"] .mi,
+[dir="rtl"] .step,
+[dir="rtl"] .or-opt {
+  text-align: right;
+}
+
+[dir="rtl"] .emgbtn span {
+  font-size: 13px;
+}

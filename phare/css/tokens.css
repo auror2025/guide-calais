@@ -1,0 +1,75 @@
+/* PHARE — jetons de design (palette validée, tailles, arrondis). */
+:root {
+  /* Palette PHARE — document de conception, partie 15.3 */
+  --marine: #13203f;
+  --indigo: #2e2a7a;
+  --jaune: #f6b93b;
+  --blanc-casse: #faf7f0;
+  --sable: #efe6d4;
+  --rouge: #c0392b;
+  --vert: #1e7b4f;
+  /* Variantes assombries pour le texte sur fond teinté (contraste ≥ 4,5:1). */
+  --rouge-ink: #a93226;
+  --vert-ink: #1a6b45;
+
+  /* Rôles */
+  --ink: var(--marine);
+  --mut: #5c6272;
+  --line: #ddd4c2;
+  --card: #ffffff;
+  --bg: var(--blanc-casse);
+  --shadow: 0 1px 2px rgba(19, 32, 63, 0.08), 0 6px 18px rgba(19, 32, 63, 0.06);
+
+  /* Typographie — 18 px de base, 1,5 d'interligne */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-base: 18px;
+  --fs-title: 26px;
+  --fs-card-title: 22px;
+  --fs-key: 20px;
+  --fs-small: 14px;
+  --fs-card-show: 32px;
+  --lh: 1.5;
+
+  /* Zones tactiles */
+  --tap: 48px;
+  --tap-gap: 8px;
+
+  --r: 14px;
+  --r-sm: 12px;
+}
+
+/* Mode sombre : fond marine, cartes indigo, texte blanc cassé, accents jaunes. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1528;
+    --card: #18244a;
+    --sable: #1d2b55;
+    --ink: #faf7f0;
+    --mut: #b9c0d4;
+    --line: #2b3a68;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --rouge-ink: #ff9d90;
+    --vert-ink: #7ee0b0;
+  }
+}
+
+/* Bascule manuelle persistée dans phare.theme */
+html.theme-dark {
+  --bg: #0d1528;
+  --card: #18244a;
+  --sable: #1d2b55;
+  --ink: #faf7f0;
+  --mut: #b9c0d4;
+  --line: #2b3a68;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --rouge-ink: #ff9d90;
+  --vert-ink: #7ee0b0;
+}
+html.theme-light {
+  --bg: var(--blanc-casse);
+  --card: #ffffff;
+  --sable: var(--sable);
+  --ink: var(--marine);
+  --mut: #5c6272;
+  --line: #ddd4c2;
+}

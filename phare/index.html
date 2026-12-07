@@ -13,15 +13,47 @@
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>PHARE</title>
-    <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="shared/css/reset.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/screens.css" />
+    <link rel="stylesheet" href="css/rtl.css" />
   </head>
   <body>
     <div id="app"></div>
-    <script src="data.js"></script>
-    <script src="rights.js"></script>
-    <script src="app.js"></script>
+
+    <script src="shared/js/storage.js"></script>
+    <script src="shared/js/dom.js"></script>
+    <script src="shared/data/cities.js"></script>
+    <script src="shared/data/categories.js"></script>
+    <script src="shared/data/emergency.js"></script>
+    <script src="shared/data/places.js"></script>
+    <script src="data/version.js"></script>
+    <script src="data/modules.js"></script>
+    <script src="data/cards.js"></script>
+    <script src="data/glossary.js"></script>
+    <script src="data/parcours.js"></script>
+    <script src="data/orienteur-rules.js"></script>
+    <script src="i18n/fr.js"></script>
+    <script src="i18n/en.js"></script>
+    <script src="i18n/ar.js"></script>
+    <script src="i18n/ps.js"></script>
+    <script src="i18n/prs.js"></script>
+    <script src="i18n/ti.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/freshness.js"></script>
+    <script src="js/render-place.js"></script>
+    <script src="js/render-card.js"></script>
+    <script src="js/render-module.js"></script>
+    <script src="js/orienteur.js"></script>
+    <script src="js/panic.js"></script>
+    <script src="js/team-mode.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
