@@ -767,7 +767,9 @@
         return neutralScreen();
       case "orienteur":
         return orienteurScreen();
-      default:
+
+      case "modequipe":
+        return modequipeScreen();      default:
         return homeScreen();
     }
   }
@@ -1293,6 +1295,14 @@
     h +=
       '<button class="mi" data-act="about"><b>' +
       esc(x("about")) +
+      "</b></button>";
+    h +=
+      '<button class="mi" data-act="orienteur"><b>' +
+      esc(x("orienteur")) +
+      "</b></button>";
+    h +=
+      '<button class="mi" data-act="modequipe"><b>' +
+      esc(x("modequipe")) +
       "</b></button>";
     h +=
       '<a class="mi" href="' +
