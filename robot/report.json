@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-07T20:31:48.722Z",
+  "runAt": "2026-12-08T19:20:26.720Z",
   "folderId": "1Qh2J7BmFZ1PEFPhCCnhKuedH4inxbtAg",
   "totalGuides": 14,
   "latestMonth": "2026-12",
@@ -8,8 +8,8 @@
   "isNewMonth": false,
   "changed": [
     {
-      "name": "English Calais NAG December 2026.pdf",
-      "lang": "English",
+      "name": "Français Calais NAG December 2026.pdf",
+      "lang": "Français",
       "month": "2026-12"
     }
   ],
@@ -24,7 +24,7 @@
     },
     {
       "lang": "Français",
-      "month": "2026-11"
+      "month": "2026-12"
     },
     {
       "lang": "Italiano",
