@@ -1,23 +1,12 @@
 {
-  "runAt": "2026-12-12T00:12:15.180Z",
+  "runAt": "2026-12-12T22:56:33.377Z",
   "folderId": "1Qh2J7BmFZ1PEFPhCCnhKuedH4inxbtAg",
   "totalGuides": 14,
   "latestMonth": "2026-12",
   "referenceFile": "Deutsch German Calais NAG December 2026.pdf",
   "currentManifestMonth": "2026-12",
   "isNewMonth": false,
-  "changed": [
-    {
-      "name": "Türkçe Calais NAG December 2026.pdf",
-      "lang": "Türkçe",
-      "month": "2026-12"
-    },
-    {
-      "name": "فارسی Farsi Calais NAG December 2026.pdf",
-      "lang": "فارسی Farsi",
-      "month": "2026-12"
-    }
-  ],
+  "changed": [],
   "languages": [
     {
       "lang": "Deutsch German",
