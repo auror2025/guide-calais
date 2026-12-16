@@ -1,12 +1,38 @@
 {
-  "runAt": "2026-12-16T02:49:01.618Z",
+  "runAt": "2026-12-16T17:47:44.407Z",
   "folderId": "1Qh2J7BmFZ1PEFPhCCnhKuedH4inxbtAg",
   "totalGuides": 14,
   "latestMonth": "2026-12",
   "referenceFile": "Deutsch German Calais NAG December 2026.pdf",
   "currentManifestMonth": "2026-12",
   "isNewMonth": false,
-  "changed": [],
+  "changed": [
+    {
+      "name": "Italiano Calais NAG December 2026.pdf",
+      "lang": "Italiano",
+      "month": "2026-12"
+    },
+    {
+      "name": "Soomali Calais NAG December 2026.pdf",
+      "lang": "Soomali",
+      "month": "2026-12"
+    },
+    {
+      "name": "عربي Arabic Calais NAG December 2026.pdf",
+      "lang": "عربي Arabic",
+      "month": "2026-12"
+    },
+    {
+      "name": "فارسی Farsi Calais NAG December 2026.pdf",
+      "lang": "فارسی Farsi",
+      "month": "2026-12"
+    },
+    {
+      "name": "አማርኛ Ahmaric Calais NAG December 2026.pdf",
+      "lang": "አማርኛ Ahmaric",
+      "month": "2026-12"
+    }
+  ],
   "languages": [
     {
       "lang": "Deutsch German",
@@ -22,11 +48,11 @@
     },
     {
       "lang": "Italiano",
-      "month": "2026-11"
+      "month": "2026-12"
     },
     {
       "lang": "Soomali",
-      "month": "2026-11"
+      "month": "2026-12"
     },
     {
       "lang": "Tiếng Việt Vietnamese",
@@ -62,7 +88,7 @@
     },
     {
       "lang": "አማርኛ Ahmaric",
-      "month": "2026-11"
+      "month": "2026-12"
     }
   ]
 }
